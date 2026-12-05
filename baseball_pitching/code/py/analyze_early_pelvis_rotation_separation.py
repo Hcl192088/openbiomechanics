@@ -55,6 +55,8 @@ def main():
             k = below[-1]
             tc = t[k] + (q / 100 * w[ip] - w[k]) / (w[k + 1] - w[k]) * (t[k + 1] - t[k])
             r[f"t{q}_fp"], r[f"t{q}_pkh"] = 1e3 * (tc - fp), 1e3 * (tc - pkh)
+        for k in [80, 60, 40, 20, 10, 0]:
+            r[f"w_m{k}f"] = np.interp(fp - k / 360, t, w)       # pelvis_velo_z k frames before FP
         rows.append(r)
     P = pd.DataFrame(rows)
     poi = pd.read_csv(DATA / "poi/poi_metrics.csv", usecols=["session_pitch", "pelvis_rotation_fp", "torso_rotation_fp",
@@ -71,7 +73,7 @@ def main():
     sep = A.rotation_hip_shoulder_separation_fp.to_numpy()
     one = np.ones(len(A))
     idx = np.random.default_rng(0).integers(0, len(A), (NB, len(A)))
-    feats = ["t30_fp", "t50_fp", "t70_fp", "t30_pkh", "t50_pkh", "t70_pkh", "ang_m100", "ang_m50", "rot_by_fp",
+    feats = ["w_m40f", "w_m20f", "w_m10f", "t30_fp", "t50_fp", "t70_fp", "t30_pkh", "t50_pkh", "t70_pkh", "ang_m100", "ang_m50", "rot_by_fp",
              "pkh_fp_ms", "t_peak_fp", "peak_w", "pelvis_rotation_fp", "torso_rotation_fp",
              "rotation_hip_shoulder_separation_fp", "max_rotation_hip_shoulder_separation"]
     out = []
@@ -90,6 +92,26 @@ def main():
     for r in S.itertuples():
         print(f"{r.metric:38s} mean {r.mean:7.1f} | r spd {r.r_speed:+.2f} ({r.lo:+.2f},{r.hi:+.2f}) | r sep {r.r_sep_fp:+.2f} "
               f"| spd|sep {r.partial_speed_given_sep:+.2f} | within {r.r_within:+.2f}")
+
+    # Reconcile with the FP-aligned SPM in 骨盆旋轉速度時序分析 (pitch-level top vs bottom speed quartile, pelvis
+    # velocity higher before FP): same quantity (pelvis_velo_z k frames before FP), pitch level vs athlete level,
+    # quartile difference vs continuous r.  Pitch-level p ignores repeated pitches per athlete.
+    from scipy import stats
+    rec = []
+    for k in [80, 60, 40, 20, 10, 0]:
+        c = f"w_m{k}f"
+        for lvl, T in [("pitch", P), ("athlete", A.reset_index())]:
+            q1, q3 = T.pitch_speed_mph.quantile([.25, .75])
+            hi, lo = T.loc[T.pitch_speed_mph >= q3, c], T.loc[T.pitch_speed_mph <= q1, c]
+            rr, pr = stats.pearsonr(T[c], T.pitch_speed_mph)
+            rec.append({"frames_before_fp": k, "level": lvl, "n": len(T), "top_q_mean": hi.mean(), "bottom_q_mean": lo.mean(),
+                        "diff": hi.mean() - lo.mean(), "p_quartile": stats.ttest_ind(hi, lo, equal_var=False).pvalue,
+                        "r": rr, "p_r": pr})
+    Rc = pd.DataFrame(rec)
+    Rc.to_csv(OUT / "velocity_before_fp_levels.csv", index=False)
+    for r in Rc.itertuples():
+        print(f"FP-{r.frames_before_fp:2d}f {r.level:7s} n {r.n:3d} | top {r.top_q_mean:6.0f} bottom {r.bottom_q_mean:6.0f} "
+              f"diff {r.diff:+5.0f} p {r.p_quartile:.3g} | r {r.r:+.2f} p {r.p_r:.3g}")
 
     # which side of separation carries the speed link: pelvis open vs torso closed (standardized betas)
     z = lambda v: (v - v.mean()) / v.std()
