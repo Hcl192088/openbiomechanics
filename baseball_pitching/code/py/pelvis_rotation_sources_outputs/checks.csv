@@ -1,0 +1,15 @@
+,value
+rows,114183
+pitches,403
+lead_R_signs,"(-1, -1, -1)"
+lead_R_jfp_sign,1
+lead_R_r,0.9964
+lead_L_signs,"(-1, -1, 1)"
+lead_L_jfp_sign,1
+lead_L_r,0.9972
+rear_R_signs,"(-1, 1, -1)"
+rear_R_jfp_sign,1
+rear_R_r,0.9991
+rear_L_signs,"(-1, 1, 1)"
+rear_L_jfp_sign,1
+rear_L_r,0.9991
