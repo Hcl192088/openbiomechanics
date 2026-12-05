@@ -1,0 +1,26 @@
+,value
+pitches,403
+omega_z_vs_official_R_r,0.9999
+omega_z_vs_official_L_r,-0.9999
+rear_R_jfp_r_all_pitches,0.9832
+rear_R_force_signs,"(1, 1, -1)"
+rear_R_jfp_sign,1
+rear_R_jfp_r,0.9832
+rear_L_jfp_r_all_pitches,0.9813
+rear_L_force_signs,"(1, -1, -1)"
+rear_L_jfp_sign,1
+rear_L_jfp_r,0.9813
+lead_R_jfp_r_all_pitches,0.5598
+lead_R_force_signs,"(-1, 1, -1)"
+lead_R_jfp_sign,1
+lead_R_jfp_r,0.9863
+lead_R_after_contact_r_diag,0.9082
+lead_R_after_contact_scale_diag,1.595
+lead_L_jfp_r_all_pitches,0.9846
+lead_L_force_signs,"(-1, -1, -1)"
+lead_L_jfp_sign,1
+lead_L_jfp_r,0.9846
+lead_L_after_contact_r_diag,0.9247
+lead_L_after_contact_scale_diag,1.477
+excluded_pitches,5
+decomp_residual_median_rel,0.0099
