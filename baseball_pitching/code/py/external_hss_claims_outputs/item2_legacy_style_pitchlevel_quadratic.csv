@@ -1,0 +1,4 @@
+﻿variable,n_pitch,quad_coef,vertex,note
+legacy_max_abs_sep,411,-0.023951787174207966,37.515511613205135,pitch-level np.polyfit deg2 (legacy method); sep_fp100_debug uses fp_100_time = debug only
+sep_fp_poi,411,-0.01164078923483377,38.26312193159159,pitch-level np.polyfit deg2 (legacy method); sep_fp100_debug uses fp_100_time = debug only
+sep_fp100_debug,403,-0.002958290924693945,53.28314967044206,pitch-level np.polyfit deg2 (legacy method); sep_fp100_debug uses fp_100_time = debug only

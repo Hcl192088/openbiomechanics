@@ -1,0 +1,17 @@
+﻿item,check,value,status
+0,n pitches in POI,411,PASS
+0,POI speed == metadata speed (max abs diff),0.0,PASS
+0,mass/height null count,0,PASS
+0,n athletes / n short,100 / 29,PASS
+2,n pitches in joint_angles,411,PASS
+3,sep at fp_poi_time vs POI sep_fp max abs diff (deg),0.0,PASS
+3,max fp_poi_time distance to nearest sample (s),0.0,PASS
+3,"window [fp,BR] max sep vs POI max: r / median diff",0.920 / -1.18,FAIL
+3,"window [pkh,BR] max sep vs POI max: r / median diff",1.000 / 0.00,PASS
+3,"units sanity: median -trapz(torso_pelvis_velo_z over [t_max,BR]) / (sep(t_max)-sep(BR)) (not exactly 1: velo is not the Euler-angle derivative)",1.28,PASS
+3,pitches with dt<=0,0,PASS
+4,closed = negative torso_angle_z (BR median > pkh median),pkh -29.8 / BR 118.5,PASS
+4,"POI torso_rotation_min matches the closed extreme of torso_angle_z in [pkh,fp]",min 0.00 vs max 41.73,PASS
+4,pitches with lead GRF (of 411),403,PASS
+6,pitches in energy_flow,411,PASS
+6,net_J vs POI pelvis_lumbar_transfer_fp_br: r (expected strongly NEGATIVE: opposite sign convention) / median |net_J+POI| J / n_nan_POI,-0.973 / 10.5 / 8,PASS
