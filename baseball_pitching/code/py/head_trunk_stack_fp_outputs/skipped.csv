@@ -1,0 +1,5 @@
+session_pitch,reason
+1031_3,c3d time axis != landmarks (c3d n=367 end=1.4417; landmarks n=367 end=1.0167)
+1759_1,"missing markers ['LASI', 'RASI', 'LPSI', 'RPSI']"
+1759_2,"missing markers ['LASI', 'RASI', 'LPSI', 'RPSI']"
+1759_3,"missing markers ['LASI', 'RASI', 'LPSI', 'RPSI']"
