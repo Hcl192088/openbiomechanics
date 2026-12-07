@@ -86,6 +86,13 @@ def main() -> None:
     energy_cols = list(feat.columns.drop("pelvis_E_peak_time_rel_fp_ms"))
     for c in energy_cols:
         df[c + "_per_kg"] = df[c] / df["session_mass_kg"]
+    meta_h = pd.read_csv(DATA / "metadata.csv", usecols=["session_pitch", "session_height_m"])
+    df = df.merge(meta_h, on="session_pitch")
+    w2 = np.deg2rad(df["max_pelvis_rotational_velo"]) ** 2
+    df["pelvis_omega_sq"] = w2                                  # rad^2/s^2
+    df["mass_x_omega_sq"] = df["session_mass_kg"] * w2           # KE proxy, I ~ m
+    df["mass_h2_x_omega_sq"] = df["session_mass_kg"] * df["session_height_m"] ** 2 * w2
+    energy_cols += ["pelvis_omega_sq", "mass_x_omega_sq", "mass_h2_x_omega_sq"]
     df.to_csv(OUT / "pelvis_energy_per_pitch.csv", index=False)
 
     # Sanity: our to_thorax_fp_br vs official POI column
@@ -97,7 +104,8 @@ def main() -> None:
           "pelvis_E_peak_time_rel_fp_ms", "hips_in_pkh_fp", "to_thorax_pkh_br"]].median()))
 
     preds = (["max_pelvis_rotational_velo", "session_mass_kg"]
-             + [c for c in energy_cols] + [c + "_per_kg" for c in energy_cols])
+             + [c for c in energy_cols]
+             + [c + "_per_kg" for c in energy_cols if c + "_per_kg" in df])
     rows = []
     for outcome in ["pitch_speed_mph", "max_torso_rotational_velo"]:
         for c in preds:
@@ -111,7 +119,14 @@ def main() -> None:
                              r_within=w[c].corr(w[outcome])))
     res = pd.DataFrame(rows)
     res.to_csv(OUT / "pelvis_energy_correlations.csv", index=False)
-    show = res[res.predictor.isin(["max_pelvis_rotational_velo", "session_mass_kg", "pelvis_E_fp",
+    # Partial: does m*w^2 add anything beyond body mass?
+    for c in ["mass_x_omega_sq", "mass_h2_x_omega_sq"]:
+        rx = df[c] - np.polyval(np.polyfit(df["session_mass_kg"], df[c], 1), df["session_mass_kg"])
+        ry = df["pitch_speed_mph"] - np.polyval(
+            np.polyfit(df["session_mass_kg"], df["pitch_speed_mph"], 1), df["session_mass_kg"])
+        print(f"partial r({c}, speed | mass) = {rx.corr(ry):+.3f}")
+    show = res[res.predictor.isin(["pelvis_omega_sq", "mass_x_omega_sq", "mass_h2_x_omega_sq",
+                                   "max_pelvis_rotational_velo", "session_mass_kg", "pelvis_E_fp",
                                    "pelvis_E_peak", "pelvis_E_fp_per_kg", "pelvis_E_peak_per_kg",
                                    "hips_in_pkh_fp_per_kg", "rear_hip_in_pkh_fp_per_kg",
                                    "lead_hip_in_pkh_fp_per_kg", "to_thorax_fp_br",
