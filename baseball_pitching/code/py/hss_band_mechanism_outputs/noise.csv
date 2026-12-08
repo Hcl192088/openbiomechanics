@@ -1,0 +1,11 @@
+test,value
+observed R2 <30/30-40/>40,[ 2.6 21.8  7.6]
+bootstrap P(30-40 is top band),0.6838
+bootstrap P(R2 30-40 <= R2 <30),0.1722
+permutation P(spread >= observed),0.4562
+cutpoints 25/35 R2 %,[ 8.6 32.4  3.3]
+cutpoints 25/40 R2 %,[ 8.6 23.5  7.6]
+cutpoints 30/45 R2 %,[ 2.6 12.5 10.5]
+cutpoints 35/45 R2 %,[11.6  1.1 10.5]
+cutpoints 28/38 R2 %,[ 4.4 37.9  4. ]
+cutpoints 32/42 R2 %,[ 4.4 19.4  5.6]
