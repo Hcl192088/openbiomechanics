@@ -1,0 +1,16 @@
+test,value
+between r with pitch_speed_mph,0.36787640641355135
+between r with max_torso_rotational_velo,0.2584138883788855
+between r with max_shoulder_external_rotation,0.1828824451301688
+between r with mer_ms,0.28597255409644046
+between r with torso_rotation_fp,-0.31900766358552374
+between r with shoulder_horizontal_abduction_fp,0.3662135163972347
+between r with session_mass_kg,0.19365014127816732
+speed ~ mtp + torso velo + mass: mtp coef (mph/ms),0.02175007091785535
+speed ~ mtp + torso velo + mass: mtp p,0.01797035296591996
+within r speed,-0.023060007601073487
+within mph per SD,-0.012352552711634084
+within p,0.6846642028975735
+within SD ms,36.80444620652655
+median ms rel FP,36.10000000000002
+median MER ms,108.29999999999984

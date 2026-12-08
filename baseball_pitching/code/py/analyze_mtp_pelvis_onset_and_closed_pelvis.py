@@ -157,5 +157,31 @@ def main():
               f"<30 {z.mean_lt30:7.1f} 30-40 {z.mean_30_40:7.1f} >40 {z.mean_gt40:7.1f}")
 
 
+def elbow_behind_shoulder_checks():
+    """Follow-up (2026-12-08) on mtp_elb_sh (time of elbow furthest behind throwing shoulder along lab x, ms rel FP):
+    between-pitcher r with speed and co-moving metrics; speed ~ mtp_elb_sh + max torso velo + mass (pitcher means);
+    within-pitcher mixed model with speed.  Run main() first (reads mtp_pelvis_onset_outputs/per_pitch.csv)."""
+    import statsmodels.api as sm
+    from analyze_shoulder_transfer_within_cues import mixed
+    P = pd.read_csv(OUT / "per_pitch.csv")
+    c = ["mtp_elb_sh", "pitch_speed_mph", "max_torso_rotational_velo", "max_shoulder_external_rotation", "mer_ms",
+         "torso_rotation_fp", "shoulder_horizontal_abduction_fp", "session_mass_kg"]
+    A = P.groupby("session")[c].mean()
+    rows = [dict(test=f"between r with {k}", value=A.mtp_elb_sh.corr(A[k])) for k in c[1:]]
+    m = sm.OLS(A.pitch_speed_mph, sm.add_constant(A[["mtp_elb_sh", "max_torso_rotational_velo",
+                                                    "session_mass_kg"]])).fit()
+    rows += [dict(test="speed ~ mtp + torso velo + mass: mtp coef (mph/ms)", value=m.params["mtp_elb_sh"]),
+             dict(test="speed ~ mtp + torso velo + mass: mtp p", value=m.pvalues["mtp_elb_sh"])]
+    w = mixed(P, "pitch_speed_mph", "mtp_elb_sh")
+    rows += [dict(test="within r speed", value=w["within_r"]), dict(test="within mph per SD", value=w["per_sd"]),
+             dict(test="within p", value=w["p"]), dict(test="within SD ms", value=w["x_within_sd"]),
+             dict(test="median ms rel FP", value=P.mtp_elb_sh.median()), dict(test="median MER ms", value=P.mer_ms.median())]
+    R = pd.DataFrame(rows)
+    R.to_csv(OUT / "q3_elbow_behind_shoulder.csv", index=False)
+    for r in R.itertuples():
+        print(f"Q3 {r.test:50s} {r.value:+.3f}")
+
+
 if __name__ == "__main__":
     main()
+    elbow_behind_shoulder_checks()
