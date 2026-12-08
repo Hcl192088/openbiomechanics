@@ -74,6 +74,16 @@ bootstrap CI; outputs in `torso_over_rotation_label_outputs/`):
   [-0.20, +0.19]; within p = 0.09). Lower arm slot is faster (r = -0.34) while a
   less open pelvis at FP leans slower (r = +0.18), so the cues cancel.
 
+### hip_extension re-screen (2026-12-08, 30 pitches: good 21 / bad 9, 18 pitchers)
+
+Uncorrected AUC screen over 80 POI metrics (good = 1). Top: lead GRF magnitude
+0.84 (2300 vs 1874 N), FP hip-shoulder separation 0.82 (33.0 vs 25.2 deg; from
+pelvis more open 38.1 vs 32.3 rather than torso more closed 4.6 vs 7.4), max
+separation 0.80, lead hip transfer FP->BR 0.79, max rear hip flexion 0.20
+(72.6 vs 84.5 deg: good sits less deep into the rear hip), rear hip absorption
+PKH->FP 0.21. Earlier notes: good also has head less behind the pelvis at FP and
+a more downward COM path before FP. Speed +2.5 mph (n.s., matches GRF gap).
+
 ## Pilot Statistics Method
 
 Use this only as a pilot screen. The current analysis is descriptive, not a
