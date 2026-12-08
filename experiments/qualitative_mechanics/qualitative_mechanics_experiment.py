@@ -1027,6 +1027,8 @@ def main() -> None:
     parser.add_argument("--patch-field", action="append", default=[])
     parser.add_argument("--pilot-stats", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--host", default="127.0.0.1", help="bind address, e.g. the Tailscale IP for phone access")
+    parser.add_argument("--port", type=int, default=0, help="0 = pick a free port")
     args = parser.parse_args()
 
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
@@ -1055,8 +1057,8 @@ def main() -> None:
         )
         return
 
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    url = f"http://127.0.0.1:{server.server_address[1]}"
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    url = f"http://{args.host}:{server.server_address[1]}"
     print(f"Qualitative Mechanics Experiment -> {url}")
     print(f"Pilot dashboard -> {url}/dashboard")
     print(f"Manifest: {MANIFEST_PATH}")
