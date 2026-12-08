@@ -27,6 +27,7 @@ Pitch and pitcher identifiers are hidden by default for blind labeling. Use
 - `hip_extension`: good, bad, unclear
 - `heel_connection`: connected, early_extension, unclear
 - `drift`: good, average, bad, unclear
+- `torso_over_rotation`: over, normal, unclear (torso rotated clearly past home at release)
 
 ## Sampling
 

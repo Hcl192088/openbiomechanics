@@ -291,3 +291,40 @@ Open decision:
 
 - Decide whether this label should describe lead-knee extension only, or the
   broader blocking pattern that includes lead-leg force and trunk transfer.
+
+## torso_over_rotation
+
+Status:
+
+- Added 2026-12-08 to the local Python UI (`qualitative_mechanics_experiment.py`).
+  Not yet in the Cloudflare UI.
+
+Options:
+
+- `over`
+- `normal`
+- `unclear`
+
+Draft definition:
+
+Judge whether, at ball release, the torso has rotated clearly past square to
+home plate, so the chest faces well toward the glove-side foul line (first
+base for a right-hander) and the trunk appears to spin off the target line.
+
+Operational cue:
+
+- `over`: at release the chest is visibly turned past home toward the
+  glove-side foul line, more than in a typical delivery.
+- `normal`: at release the chest is square to home or only modestly past it.
+- `unclear`: release frame or trunk orientation cannot be judged from the view.
+
+Note: most pitchers are already past square at release (project median
+`torso_rotation_br` 118.5 deg, where 90 deg = chest square to home), so
+`normal` includes a typical amount of rotation past home.
+
+Post-submit primary POI metric:
+
+- `torso_rotation_br`
+
+Pilot comparison metrics: `pitch_speed_mph`, `torso_rotation_mer`,
+`max_torso_rotational_velo`.

@@ -62,6 +62,7 @@ LABEL_FIELDS = [
     "hip_extension",
     "heel_connection",
     "drift",
+    "torso_over_rotation",
 ]
 
 FIELD_ALLOWED_VALUES = {
@@ -73,6 +74,7 @@ FIELD_ALLOWED_VALUES = {
     "hip_extension": {"good", "bad", "unclear"},
     "heel_connection": {"connected", "early_extension", "unclear"},
     "drift": {"good", "average", "bad", "unclear"},
+    "torso_over_rotation": {"over", "normal", "unclear"},
 }
 
 FIELD_VALUE_ORDER = {
@@ -84,6 +86,7 @@ FIELD_VALUE_ORDER = {
     "hip_extension": ["good", "bad", "unclear"],
     "heel_connection": ["connected", "early_extension", "unclear"],
     "drift": ["good", "average", "bad", "unclear"],
+    "torso_over_rotation": ["over", "normal", "unclear"],
 }
 
 PILOT_FIELD_METRICS = {
@@ -132,6 +135,12 @@ PILOT_FIELD_METRICS = {
         "lead_grf_z_max",
     ],
     "drift": ["pitch_speed_mph", "cog_velo_pkh", "max_cog_velo_x", "stride_angle"],
+    "torso_over_rotation": [
+        "pitch_speed_mph",
+        "torso_rotation_br",
+        "torso_rotation_mer",
+        "max_torso_rotational_velo",
+    ],
 }
 
 PILOT_INTERPRETATION = {
@@ -161,6 +170,11 @@ PILOT_INTERPRETATION = {
     "drift": (
         "More consistent with center-of-mass velocity at PKH than with max COM "
         "velocity or pitch speed."
+    ),
+    "torso_over_rotation": (
+        "Added 2026-12-08, no pilot labels yet. Primary check: torso_rotation_br (chest square to home ~90 deg, "
+        "project median 118.5 deg). Quantitatively, 'over-rotation is slower' is only a hypothesis carried by two "
+        "pitchers at ~143 deg (see BR軀幹旋轉角度與球速)."
     ),
 }
 
@@ -556,6 +570,7 @@ textarea { min-height:64px; resize:vertical; }
       <label>Hip Extension<select name="hip_extension"><option>unclear</option><option>good</option><option>bad</option></select></label>
       <label>Heel connection<select name="heel_connection"><option>unclear</option><option>connected</option><option>early_extension</option></select></label>
       <label>Drift<select name="drift"><option>unclear</option><option>good</option><option>average</option><option>bad</option></select></label>
+      <label>Torso over-rotation (at release)<select name="torso_over_rotation"><option>unclear</option><option>over</option><option>normal</option></select></label>
       <label>Skip reason<input name="skip_reason" placeholder="only when skipped"></label>
       <label>Notes<textarea name="notes"></textarea></label>
     </form>
