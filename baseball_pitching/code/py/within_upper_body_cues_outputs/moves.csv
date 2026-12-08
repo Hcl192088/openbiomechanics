@@ -1,0 +1,10 @@
+cue,y,within_r,deg_per_within_sd
+shoulder_horizontal_abduction_fp,pelvis_rotation_fp,-0.08211241784374151,-0.3510417014828355
+shoulder_horizontal_abduction_fp,torso_rotation_fp,-0.20372971505829987,-0.9857275540788019
+shoulder_horizontal_abduction_fp,sep_fp,0.4274560704948134,0.6346858525959668
+shoulder_ha_max_pkh_fp,pelvis_rotation_fp,0.2675525726831223,1.1438234656483455
+shoulder_ha_max_pkh_fp,torso_rotation_fp,0.1809720314281628,0.8756165876210388
+shoulder_ha_max_pkh_fp,sep_fp,0.18063528230905274,0.26820687802730675
+glove_shoulder_abduction_fp,pelvis_rotation_fp,-0.6291730424260868,-2.689799924789575
+glove_shoulder_abduction_fp,torso_rotation_fp,-0.664736693992521,-3.216267569451852
+glove_shoulder_abduction_fp,sep_fp,0.3545719346185833,0.5264676446622769
