@@ -1,0 +1,41 @@
+level,y,x,r,n
+between (pitchers n>=3),rel_sd_y_cm,com_glute_mean,0.007389288969838574,91
+between (pitchers n>=3),rel_sd_y_cm,com_toes_mean,0.048057299870883634,91
+between (pitchers n>=3),rel_sd_y_cm,top_glute_mean,0.10824669204276434,91
+between (pitchers n>=3),rel_sd_y_cm,top_toes_mean,-0.028133970140177645,91
+between (pitchers n>=3),rel_sd_y_cm,drift_abs_mean,0.02738221285847877,91
+between (pitchers n>=3),rel_sd_y_cm,stack_fp_abs_mean,0.06504842619376926,91
+between (pitchers n>=3),rel_sd_y_cm,com_drift_fp_sd,0.5338151970375276,91
+between (pitchers n>=3),rel_sd_y_cm,top_glute_sd,0.5205621060603296,91
+between (pitchers n>=3),rel_sd_y_cm,top_toes_sd,0.10017226131949664,91
+between (pitchers n>=3),rel_sd_y_cm,stack_fp_sd,0.31269666818263797,91
+between (pitchers n>=3),rel_sd_z_cm,com_glute_mean,0.12529560801809128,91
+between (pitchers n>=3),rel_sd_z_cm,com_toes_mean,-0.09852427839129825,91
+between (pitchers n>=3),rel_sd_z_cm,top_glute_mean,0.16819441773128055,91
+between (pitchers n>=3),rel_sd_z_cm,top_toes_mean,-0.1339551017663982,91
+between (pitchers n>=3),rel_sd_z_cm,drift_abs_mean,0.0981110299745149,91
+between (pitchers n>=3),rel_sd_z_cm,stack_fp_abs_mean,0.050216295005427965,91
+between (pitchers n>=3),rel_sd_z_cm,com_drift_fp_sd,0.24507659779864718,91
+between (pitchers n>=3),rel_sd_z_cm,top_glute_sd,0.4576899578297089,91
+between (pitchers n>=3),rel_sd_z_cm,top_toes_sd,0.054068192649316546,91
+between (pitchers n>=3),rel_sd_z_cm,stack_fp_sd,0.4616645735950247,91
+between (pitchers n>=3),fp_br_sd_ms,com_glute_mean,0.01610039131950417,91
+between (pitchers n>=3),fp_br_sd_ms,com_toes_mean,-0.03734368777058475,91
+between (pitchers n>=3),fp_br_sd_ms,top_glute_mean,-0.032272491998763496,91
+between (pitchers n>=3),fp_br_sd_ms,top_toes_mean,0.09718800860738078,91
+between (pitchers n>=3),fp_br_sd_ms,drift_abs_mean,-0.008284594802175749,91
+between (pitchers n>=3),fp_br_sd_ms,stack_fp_abs_mean,-0.08703611113415918,91
+between (pitchers n>=3),fp_br_sd_ms,com_drift_fp_sd,0.21150022690775158,91
+between (pitchers n>=3),fp_br_sd_ms,top_glute_sd,0.2737041409332048,91
+between (pitchers n>=3),fp_br_sd_ms,top_toes_sd,0.1646206703811184,91
+between (pitchers n>=3),fp_br_sd_ms,stack_fp_sd,0.41560000632108623,91
+within |deviation|,rel_dist_cm,com_drift_fp_dev,0.4565454087393003,393
+within signed,rel_y_dev,com_drift_fp_dev,0.6521803754767731,393
+within |deviation|,rel_dist_cm,stack_fp_dev,0.3440746878046845,393
+within signed,rel_y_dev,stack_fp_dev,0.4234777692016473,393
+within |deviation|,rel_dist_cm,top_glute_dev,0.37700607740988556,393
+within signed,rel_y_dev,top_glute_dev,0.5603676380482666,393
+within |deviation|,rel_dist_cm,top_toes_dev,0.12092705073541064,393
+within signed,rel_y_dev,top_toes_dev,-0.3221436131375048,393
+within slope (m/m),rel_y_dev,com_drift_fp_dev,1.4085811024431951,393
+within slope (m/m),rel_y_dev,top_glute_dev,1.311172021925148,393
