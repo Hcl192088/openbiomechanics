@@ -56,6 +56,20 @@ Exploratory only: 1 rater, 30 pitches, 18 pitchers, patched onto existing labels
   rotation. Screen is uncorrected and pitch-level; needs a second rater and
   pitcher-level checks before any claim.
 
+Follow-up cue screen (`analyze_torso_over_rotation_label.py`, 16 pre-chosen cues, pitcher-cluster
+bootstrap CI; outputs in `torso_over_rotation_label_outputs/`):
+
+- Clear: trunk more upright at FP (`torso_anterior_tilt_fp` AUC 0.96 [0.85, 1.00]),
+  pelvis less open at FP (0.08 [0.01, 0.23]), glove hand farther out to the side
+  at BR (`glove_out_br` 15.0 vs 5.7 cm, AUC 0.85 [0.64, 0.97]), lower arm slot
+  (0.18 [0.03, 0.41]).
+- Elbow ahead of the throwing shoulder toward home (lab x): moderate at MER
+  (AUC 0.77 [0.54, 0.97]), unclear at BR (0.66 [0.39, 0.89]).
+- Not it: axial rotation at BR (0.23), shoulder-line yaw at BR (0.49).
+- Working read: `over` = a trunk that stays upright and turns flat (less
+  forward flexion FP->BR, lower slot, glove flying open) rather than more
+  rotation degrees. Still 1 rater / 30 pitches.
+
 ## Pilot Statistics Method
 
 Use this only as a pilot screen. The current analysis is descriptive, not a
