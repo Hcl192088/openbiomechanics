@@ -1,0 +1,9 @@
+source_csv,rows_raw,pitchers_raw,columns_loaded
+data/poi/poi_metrics.csv,411,100.0,max_torso_rotational_velo
+code/py/pitching_batch_u_outputs/u7_pitches.csv,410,,advance_ms
+code/py/pitching_batch_def_outputs/e_pitches.csv,411,,vx_sagittal_lean
+code/py/pitching_batch_t_outputs/glove_pitches.csv,403,,pre_Wkg
+code/py/pitching_batch_t_outputs/mer_pitches.csv,403,,"pre_Jkg,mer_deg"
+code/py/pitching_batch_v_outputs/v2_pitches.csv,410,,"torso_advance_ms,base_advance_ms"
+code/py/shoulder_speed_sources_outputs/per_pitch.csv,411,,"jfp_trunk_base_rel_com,speed_trunk_base_rel_com,speed_com"
+INNER_JOIN_FINAL,402,100.0,dropped_na=0
