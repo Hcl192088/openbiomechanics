@@ -1,0 +1,4 @@
+column,poi,plus,minus
+pelvis_velo_z,max_pelvis_rotational_velo,0.9963811680146829,0.22554074321081619
+torso_velo_z,max_torso_rotational_velo,1.0,0.010220797927527905
+lead_knee_velo_x,lead_knee_extension_angular_velo_max,0.944856512015124,-0.09190184226013379

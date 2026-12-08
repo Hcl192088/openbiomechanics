@@ -1,0 +1,13 @@
+hand,level,contrast,lo,hi
+L,pooled,at_mir_minus_own_peak,-0.4982056302034881,0.42000657075489234
+L,pooled,at_joint_peak_minus_own_peak,-0.04895013410869128,0.11368397702674501
+L,between,at_mir_minus_own_peak,-0.543221615095369,0.5163375595275629
+L,between,at_joint_peak_minus_own_peak,-0.06071641083728675,0.12598632987802041
+L,within,at_mir_minus_own_peak,-0.516507438612077,0.2602491280902469
+L,within,at_joint_peak_minus_own_peak,-0.01068374627668912,0.09471804902282879
+R,pooled,at_mir_minus_own_peak,-0.48676034205678814,-0.08297738318850903
+R,pooled,at_joint_peak_minus_own_peak,-0.02269145709411739,0.04274557299619471
+R,between,at_mir_minus_own_peak,-0.467147512189494,-0.027067161339296337
+R,between,at_joint_peak_minus_own_peak,-0.019098858816299046,0.054387269550821314
+R,within,at_mir_minus_own_peak,-0.40033267337046674,0.024366147626290524
+R,within,at_joint_peak_minus_own_peak,-0.08681045844158952,0.032178526599405816
