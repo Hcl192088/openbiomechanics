@@ -1,0 +1,10 @@
+,value
+knee_peak_r,0.944856512015124
+opposite_peak_r,-0.09190184226013379
+median_knee_vs_angle_rate_r,-0.9999459384980738
+braking_positive_peak_vs_poi_r,0.8232616963171887
+braking_negative_peak_vs_poi_r,-0.12438142200188962
+vertical_peak_vs_poi_r,0.8890878309998331
+combined_force_x_vs_com_accel_r,-0.27145621937838477
+lag_at_limit_n,88.0
+nearest_max_ms,0.0
