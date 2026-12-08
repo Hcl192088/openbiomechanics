@@ -1,0 +1,4 @@
+comparison,level_before,college_before,level_n,college_n,session_height_m_lo,session_mass_kg_lo,pitch_speed_mph_lo,session_height_m_hi,session_mass_kg_hi,pitch_speed_mph_hi,estimate_Nkg,low,high,status
+high_school minus college,7,75,7,19,1.8288,73.4832,74.325,1.9304,97.524,86.60000000000001,-2.3353029849284717,-4.327396197533792,-0.34395593662230406,estimated
+independent minus college,12,75,9,33,1.6764,88.452,71.7,2.0066,111.13200000000002,92.25,0.011491855475163959,-1.6991057392315738,1.7056026218503553,estimated
+milb minus college,6,75,5,8,1.8034,83.4624,87.44000000000001,1.9304,111.13200000000002,91.02,1.817377359007498,-1.7336213976690726,5.674145247804995,estimated

@@ -1,0 +1,3 @@
+term,estimate,low,high,mode,pitchers,pitches
+candidate_vs_official_absorption_r,0.7683758096420409,0.623362706958818,0.8751643908523995,between,100,411
+candidate_vs_official_absorption_r,0.9045680532347066,0.8602586876033786,0.9358464111393656,within,100,411
