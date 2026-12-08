@@ -1,0 +1,15 @@
+outcome,predictor,between_r
+tr_fp_br_kg,pitch_speed_mph,0.6847872842803344
+tr_fp_br_kg,torso_rotation_fp,-0.32054159194706955
+tr_fp_br_kg,pelvis_rotation_fp,-0.08622066841514607
+tr_fp_br_kg,sep_fp,0.4268276919070515
+tr_fp_br_kg,shoulder_horizontal_abduction_fp,0.4383630847510067
+tr_fp_br_kg,glove_shoulder_abduction_fp,0.29348774674217354
+tr_fp_br_kg,fp_br_ms,0.2028794564848103
+tr_pkh_br_kg,pitch_speed_mph,0.7664574157163814
+tr_pkh_br_kg,torso_rotation_fp,-0.02262173446040935
+tr_pkh_br_kg,pelvis_rotation_fp,0.18148533682263132
+tr_pkh_br_kg,sep_fp,0.33474263378941044
+tr_pkh_br_kg,shoulder_horizontal_abduction_fp,0.33513997236548826
+tr_pkh_br_kg,glove_shoulder_abduction_fp,0.22056837506163607
+tr_pkh_br_kg,fp_br_ms,-0.10267606137696174
