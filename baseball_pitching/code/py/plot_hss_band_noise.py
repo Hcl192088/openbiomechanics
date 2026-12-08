@@ -93,5 +93,50 @@ def main():
     print(f"saved {IMG.name}; observed spread {spread_obs:.1f}, permutation p {p_perm:.2f}")
 
 
+IMG2 = HERE.parents[1] / "imgs" / "hss_pelvis_band_r2_by_cutpoint.png"
+EXTERNAL = (2.4, 19.2, 5.8)  # values read off the external chart (J. Thorne, 2025-12-27), pitch-level
+
+
+def bars_by_cutpoint():
+    """Same form as the external chart (three bars of R^2 per FP pelvis band), one panel per cutpoint pair."""
+    plt.rcParams.update({"font.family": ["Microsoft JhengHei", "DejaVu Sans"], "axes.unicode_minus": False})
+    A = load()
+    cols = ["#f47230", "#008a17", "#257de0"]  # closed / middle / open, fixed per position
+    fig, axes = plt.subplots(2, 4, figsize=(16, 8), sharey=True)
+    panels = [("外部原圖（30° / 40°，逐球）", EXTERNAL, None, (30, 40))] + \
+             [(f"OBP {lo}° / {hi}°" + ("（同原圖切點）" if (lo, hi) == (30, 40) else ""),
+               r2_by_band(A, [lo, hi]) * 100, np.bincount(np.digitize(A.pelvis, [lo, hi]), minlength=3), (lo, hi))
+              for lo, hi in CUTS]
+    for ax, (title, r2, n, (lo, hi)) in zip(axes.flat, panels):
+        x = np.arange(3)
+        ax.bar(x, r2, width=0.62, color=cols, edgecolor="white", linewidth=2)
+        for i, v in enumerate(r2):
+            ax.text(i, v + 0.8, f"{v:.1f}%", ha="center", va="bottom", fontsize=11, color=INK, fontweight="bold")
+        ticks = [f"關\n(<{lo}°)", f"中\n({lo}–{hi}°)", f"開\n(>{hi}°)"]
+        if n is not None:
+            ticks = [f"{t}\n{k} 人" for t, k in zip(ticks, n)]
+        ax.set_xticks(x)
+        ax.set_xticklabels(ticks, fontsize=9, color=INK2)
+        ax.set_title(title, fontsize=11, color=INK, fontweight="bold" if n is None or (lo, hi) == (30, 40) else None)
+        if n is None:
+            ax.set_facecolor("#f6f6f6")
+        ax.set_ylim(0, 44)
+        ax.grid(axis="y", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        for s in ("left", "bottom"):
+            ax.spines[s].set_color("#bdbdbd")
+        ax.tick_params(colors=INK2)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("R²（%，最大肩髖分離 → 球速）", color=INK2)
+    fig.suptitle("同一種畫法換切點：FP 骨盆角分三組，最大肩髖分離對球速的 R²"
+                 "（OBP 為 100 位投手平均；FP = fp_poi_time）", x=0.01, ha="left", fontsize=13, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(IMG2, dpi=150)
+    print(f"saved {IMG2.name}")
+
+
 if __name__ == "__main__":
     main()
+    bars_by_cutpoint()
