@@ -69,6 +69,10 @@ bootstrap CI; outputs in `torso_over_rotation_label_outputs/`):
 - Working read: `over` = a trunk that stays upright and turns flat (less
   forward flexion FP->BR, lower slot, glove flying open) rather than more
   rotation degrees. Still 1 rater / 30 pitches.
+- Speed (all 411 pitches / 100 pitchers, `baseball_pitching/code/py/analyze_spin_off_cues_speed.py`):
+  a signed composite of these cues is unrelated to speed (between r = -0.00
+  [-0.20, +0.19]; within p = 0.09). Lower arm slot is faster (r = -0.34) while a
+  less open pelvis at FP leans slower (r = +0.18), so the cues cancel.
 
 ## Pilot Statistics Method
 
