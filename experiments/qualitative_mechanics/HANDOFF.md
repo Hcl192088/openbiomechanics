@@ -83,6 +83,10 @@ separation 0.80, lead hip transfer FP->BR 0.79, max rear hip flexion 0.20
 (72.6 vs 84.5 deg: good sits less deep into the rear hip), rear hip absorption
 PKH->FP 0.21. Earlier notes: good also has head less behind the pelvis at FP and
 a more downward COM path before FP. Speed +2.5 mph (n.s., matches GRF gap).
+Separation source (`analyze_hip_extension_label_separation.py`): the +7.9 deg gap
+(pelvis +5.9, torso 2.8 more closed) is a pitcher trait. Mostly-good pitchers have
+31.3 vs 24.3 deg mean FP separation over ALL their pitches; only 2 pitchers got both
+labels (within good - bad +0.6, +1.2 deg). Known drivers absorb at most 17%.
 
 ## Pilot Statistics Method
 
