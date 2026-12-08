@@ -18,7 +18,7 @@ Peak arm speed 23 m/s、ball path length 172% 與 PK→BR 825 ms 在目前 POI �
 
 將畫面數值疊在按競技層級著色的 411 球散布圖後，45°髖肩分離與 99% 身高跨步位於極高端，但沒有對應到單一球速層級；171°肩外旋與 402°/s 膝伸速度則位於多層級重疊區。真正把六指標模型預測往低處拉的是 8°肩水平外展與 32 Nm 肘力矩，兩者均落在相應 OpenBiomechanics 欄位的觀測範圍之外。因此，利用這兩項直接得到較低球速，較可能反映跨系統定義不相容，而非該投手必然只能投低球速。
 
-![PitchAI screenshot values by playing level](../imgs/pitchai_demo_level_scatter.png)
+![PitchAI screenshot values by playing level](../../imgs/pitchai_demo_level_scatter.png)
 
 ## 驗證範圍與方法
 

@@ -330,7 +330,7 @@ transfer magnitude = min(abs(thorax_stp), abs(upper_arm_stp))
 
 單線圖的Y軸是從FP起一路累加的正向STP能量，因此只會上升；線段顏色表示該正規化時間點100位投手中哪一側較常限制，綠色為上臂、橘色為軀幹。軀幹旋轉速度 `abs(torso_velo_z)` 的個人峰值中位在FP–BR 38.8%（IQR 34.1–45.3%），此時曲線仍為上臂限制主導；群體主要限制端約在70%附近轉為軀幹，最後持續交接中位為72.3%，MER中位77.1%（IQR 74.5–79.0%）。到BR時累積正向STP為159.99 J，其中上臂限制87.63 J、軀幹限制72.36 J；因此前段與整體略偏上臂限制，接近MER及後段則偏軀幹限制。顏色是群體多數狀態，不代表每位投手都在同一瞬間切換。
 
-![STP cumulative bottleneck timeline](../imgs/stp_bottleneck_cumulative_timeline.png)
+![STP cumulative bottleneck timeline](../../imgs/stp_bottleneck_cumulative_timeline.png)
 
 #### 上臂限制時軀幹是否仍在加速
 
@@ -361,7 +361,7 @@ P_arm_STP = P_arm_x + P_arm_y + P_arm_z
 
 此分析將「能量增加」操作化為瞬時正向STP功率，而預測量仍是每位投手峰值至BR的整段總下降量。顯著區間早於MER中位77.18%（IQR 74.66–78.83%），也正位於上臂限制比例及整體transfer power都較高的中段。它只能解讀為：最終總下降量較大的投手，在FP–BR約53–64%的上臂限制階段具有更高STP功率；不能解讀為該時間點的瞬時減速與功率同步增加。
 
-![Trunk deceleration proxy and STP timing](../imgs/trunk_deceleration_stp_spm.png)
+![Trunk deceleration proxy and STP timing](../../imgs/trunk_deceleration_stp_spm.png)
 
 ### 瞬時減速與瞬時STP功率
 
@@ -377,7 +377,7 @@ P_arm_STP = P_arm_x + P_arm_y + P_arm_z
 
 因此沒有證據顯示真正減速期內「瞬時減速較大」會在同一時間點伴隨更高STP功率。FP–BR未以峰值對齊的分析只在0–2%的總STP與1–10%的軀幹限制功率出現顯著正相關，但這些區間早於典型峰值轉速，且包含FP邊界導數，不應當作峰值後減速傳能的證據。較合理的整理是：整段總下降量帶有投手層級的動作／容量訊號，但瞬時減速與肩部STP並未呈現直接同步耦合。
 
-![Instantaneous trunk deceleration and STP after peak speed](../imgs/postpeak_trunk_deceleration_stp_correlation.png)
+![Instantaneous trunk deceleration and STP after peak speed](../../imgs/postpeak_trunk_deceleration_stp_correlation.png)
 
 ## 限制端分組與球速
 

@@ -4,7 +4,7 @@
 
 全 POI 關聯網收錄目前 `poi_metrics.csv` 的全部 79 個可分析數值欄。明示 FP、MER、BR 或計算區間的欄位直接按定義排序；沒有事件標記的峰值則回到 full-signal 重建每球峰值時間，再按全體投球的中位時間放到最近階段。這張圖目前只能解讀為「動作共同變化」，不能解讀為前一動作造成後一動作。
 
-![All-POI motion relationship network](../imgs/all_poi_motion_relationship_network.png)
+![All-POI motion relationship network](../../imgs/all_poi_motion_relationship_network.png)
 
 ## 第一版結果
 

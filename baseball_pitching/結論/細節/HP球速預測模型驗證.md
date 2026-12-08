@@ -24,7 +24,7 @@ up: "[[高體能測試與球速分析]]"
 
 在相同 1075 列、734 位選手及相同 5-fold `GroupKFold` 下公平比較，CMJ-only Extra Trees 的 MAE 為 4.82 mph、RMSE 6.21 mph、R² 0.673；單純線性迴歸的 MAE 為 4.93 mph、RMSE 6.27 mph、R² 0.667。Extra Trees 整體略優，但 MAE 只改善 0.11 mph（0.18 km/h），實務差異很小。線性模型對此個案較接近實際值，不代表其在未見選手上的整體預測效果較好。
 
-![CMJ 分層級個案預測](../imgs/cmj_power_level_user_prediction.png)
+![CMJ 分層級個案預測](../../imgs/cmj_power_level_user_prediction.png)
 
 ## 驗證設計
 

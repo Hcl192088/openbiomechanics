@@ -46,9 +46,9 @@
 
 ## 可重現輸出
 
-- 分析腳本：[analyze_er90_mer_hand_height_speed.py](../code/py/analyze_er90_mer_hand_height_speed.py)
-- 逐球指標：[er90_mer_hand_height_speed_metrics.csv](../code/py/er90_mer_hand_height_speed_outputs/er90_mer_hand_height_speed_metrics.csv)
-- 排除清單：[er90_mer_exclusions.csv](../code/py/er90_mer_hand_height_speed_outputs/er90_mer_exclusions.csv)
-- 摘要 JSON：[er90_mer_hand_height_speed_summary.json](../code/py/er90_mer_hand_height_speed_outputs/er90_mer_hand_height_speed_summary.json)
+- 分析腳本：[analyze_er90_mer_hand_height_speed.py](../../code/py/analyze_er90_mer_hand_height_speed.py)
+- 逐球指標：[er90_mer_hand_height_speed_metrics.csv](../../code/py/er90_mer_hand_height_speed_outputs/er90_mer_hand_height_speed_metrics.csv)
+- 排除清單：[er90_mer_exclusions.csv](../../code/py/er90_mer_hand_height_speed_outputs/er90_mer_exclusions.csv)
+- 摘要 JSON：[er90_mer_hand_height_speed_summary.json](../../code/py/er90_mer_hand_height_speed_outputs/er90_mer_hand_height_speed_summary.json)
 
-![ER90 到 MER 投球手手部最大下降與球速](../imgs/er90_mer_hand_height_drop_vs_speed.png)
+![ER90 到 MER 投球手手部最大下降與球速](../../imgs/er90_mer_hand_height_drop_vs_speed.png)

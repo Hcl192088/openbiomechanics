@@ -4,7 +4,7 @@
 
 因此，本次結果的機制狀態是：**不支持**。這是 release speed 的關聯分析，不代表 extension 對 perceived velocity、打者反應時間或投球效果沒有影響，也不能解讀成 extension 會使球速變慢。
 
-![2025 MLB extension 與身高校正球速](../imgs/mlb_2025_extension_height_adjusted_velocity.png)
+![2025 MLB extension 與身高校正球速](../../imgs/mlb_2025_extension_height_adjusted_velocity.png)
 
 證據與重現：
 

@@ -20,4 +20,4 @@ up: "[[旋轉]]"
 - 411 球中 7 球沒有唯一的 90° 上升穿越而排除；未使用其他事件或 fallback。
 - 詳細驗證、群集推論與排除清單見 [[ER90到MER手部最大下降與球速分析證據]]。
 
-![ER90 到 MER 投球手手部最大下降與球速](../imgs/er90_mer_hand_height_drop_vs_speed.png)
+![ER90 到 MER 投球手手部最大下降與球速](../../imgs/er90_mer_hand_height_drop_vs_speed.png)
