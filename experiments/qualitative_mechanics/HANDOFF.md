@@ -40,6 +40,22 @@ without a reliability check and a larger sample.
 - `heel_connection` stays in the protocol. The definition may still need a
   tighter written rubric before it is treated as a primary analysis variable.
 
+### torso_over_rotation pilot (2026-12-08)
+
+Exploratory only: 1 rater, 30 pitches, 18 pitchers, patched onto existing labels.
+
+- Counts: over 12, normal 18.
+- The label does NOT track axial trunk rotation at release. `over` pitches had
+  *less* `torso_rotation_br` (117.6 vs 123.1 deg; AUC 0.23) and less
+  `torso_rotation_mer` (100.6 vs 108.1; AUC 0.19).
+- Strongest POI separations in a screen of ~200 FP/MER/BR/max metrics:
+  `torso_anterior_tilt_fp` (over -0.8 vs normal -13.6 deg; AUC 0.96),
+  `pelvis_rotation_fp` (27.6 vs 42.2; AUC 0.08), `torso_anterior_tilt_br`
+  (28.0 vs 37.2; AUC 0.17). Read: what looked like "over-rotation" may be a
+  trunk that stays upright / less flexed over the front leg, not more axial
+  rotation. Screen is uncorrected and pitch-level; needs a second rater and
+  pitcher-level checks before any claim.
+
 ## Pilot Statistics Method
 
 Use this only as a pilot screen. The current analysis is descriptive, not a

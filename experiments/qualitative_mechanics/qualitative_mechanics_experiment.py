@@ -89,6 +89,18 @@ FIELD_VALUE_ORDER = {
     "torso_over_rotation": ["over", "normal", "unclear"],
 }
 
+FIELD_UI_LABELS = {
+    "hip_shoulder_separation": "Hip-shoulder separation",
+    "lower_body_dominance": "Glute / quad dominance",
+    "direction": "Direction",
+    "shoulder_horizontal_abduction": "Shoulder horizontal abduction",
+    "torso_velo_z": "Torso rotation speed",
+    "hip_extension": "Hip extension",
+    "heel_connection": "Rear heel connection",
+    "drift": "Drift",
+    "torso_over_rotation": "Torso over-rotation (at release)",
+}
+
 PILOT_FIELD_METRICS = {
     "hip_shoulder_separation": [
         "pitch_speed_mph",
@@ -510,75 +522,124 @@ def compute_pilot_stats() -> dict[str, object]:
 
 
 def html_page() -> str:
+    fields = [
+        {"name": f, "label": FIELD_UI_LABELS.get(f, f), "options": FIELD_VALUE_ORDER[f]}
+        for f in LABEL_FIELDS
+    ]
     return """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qualitative Mechanics Experiment</title>
 <style>
-body { margin:0; background:#111418; color:#e8eaed; font-family:Segoe UI, Arial, sans-serif; }
-.app { display:grid; grid-template-columns:minmax(0,1fr) 360px; height:100vh; }
-#viewer { position:relative; min-width:0; }
-.side { border-left:1px solid #2c3138; padding:16px; overflow:auto; background:#171b21; }
-.row { display:flex; gap:8px; align-items:center; margin:8px 0; flex-wrap:wrap; }
-button, select, input, textarea { background:#242a33; color:#f2f4f8; border:1px solid #3a424d; border-radius:6px; padding:8px; }
+:root { --bg:#111418; --panel:#171b21; --line:#2c3138; --ctl:#242a33; --ctl-b:#3a424d; --ink:#e8eaed; --muted:#9fb0c4;
+        --accent:#2f81f7; --accent-bg:#1f6feb; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { background:var(--bg); color:var(--ink); font-family:Segoe UI, system-ui, Arial, sans-serif; font-size:14px; }
+button, select, input, textarea { font:inherit; background:var(--ctl); color:#f2f4f8; border:1px solid var(--ctl-b);
+                                  border-radius:6px; padding:6px 10px; }
 button { cursor:pointer; }
-button.primary { background:#1f6feb; border-color:#2f81f7; }
-button.warn { background:#6e2c2c; border-color:#a54242; }
-label { display:block; margin-top:12px; font-size:13px; color:#bdc7d5; }
-select, input, textarea { width:100%; box-sizing:border-box; }
-input[type="range"] { width:100%; }
-textarea { min-height:64px; resize:vertical; }
-.status { color:#9fb0c4; font-size:13px; line-height:1.4; }
-.pill { padding:3px 8px; border-radius:999px; background:#2d333b; font-size:12px; }
-#loading { position:absolute; top:16px; left:16px; background:#171b21; padding:8px 10px; border:1px solid #3a424d; border-radius:6px; }
+button:active { transform:translateY(1px); }
+.app { display:grid; grid-template-columns:minmax(0,1fr) 400px; height:100vh; height:100dvh; }
+.stage { position:relative; min-width:0; min-height:0; }
+#viewer { position:absolute; inset:0; touch-action:none; }
+#loading { position:absolute; top:12px; left:12px; background:var(--panel); padding:6px 10px;
+           border:1px solid var(--ctl-b); border-radius:6px; z-index:2; }
+.views { position:absolute; top:10px; right:10px; display:flex; gap:4px; z-index:2; }
+.views button { padding:4px 10px; font-size:12px; opacity:.85; }
+.views button.on { background:var(--accent-bg); border-color:var(--accent); opacity:1; }
+.side { display:flex; flex-direction:column; min-height:0; border-left:1px solid var(--line); background:var(--panel); }
+.top { padding:10px 14px 0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.top .progress { font-weight:600; margin-right:auto; }
+.top input { width:110px; padding:4px 8px; }
+.small { font-size:12px; padding:4px 8px; }
+.transport { padding:10px 14px; border-bottom:1px solid var(--line); background:var(--panel); }
+.tbar { display:flex; gap:6px; align-items:center; }
+.tbar .grow { flex:1; }
+#frameSlider { width:100%; height:28px; accent-color:var(--accent); background:transparent; border:0; padding:0; }
+#frameText { position:absolute; left:10px; bottom:8px; z-index:2; font-variant-numeric:tabular-nums; color:var(--muted);
+             font-size:12px; background:rgba(23,27,33,.8); padding:2px 8px; border-radius:999px; }
+#speed { padding:4px 6px; }
+.hint { color:var(--muted); font-size:11px; margin-top:4px; }
+.scroll { flex:1; overflow:auto; padding:6px 14px 10px; }
+.field { padding:7px 0; border-bottom:1px solid #222831; }
+.field .name { font-size:12px; color:#bdc7d5; margin-bottom:5px; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chips label { position:relative; }
+.chips input { position:absolute; opacity:0; pointer-events:none; }
+.chips span { display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid var(--ctl-b);
+              background:var(--ctl); cursor:pointer; user-select:none; }
+.chips input:checked + span { background:var(--accent-bg); border-color:var(--accent); color:#fff; }
+.chips input[value="unclear"]:checked + span { background:#3a424d; border-color:#56606d; }
+.extra textarea, .extra input { width:100%; margin-top:6px; }
+.extra textarea { min-height:52px; resize:vertical; }
+.actions { display:flex; gap:8px; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+           border-top:1px solid var(--line); background:var(--panel); align-items:center; }
+.actions .primary { flex:1; background:var(--accent-bg); border-color:var(--accent); padding:10px; font-weight:600; }
+.actions .warn { background:#6e2c2c; border-color:#a54242; }
+#saveStatus { color:var(--muted); font-size:12px; padding:0 14px 6px; min-height:16px; }
+
+@media (max-width: 820px) {
+  .app { display:flex; flex-direction:column; height:auto; min-height:100dvh; }
+  .stage { position:sticky; top:0; height:40vh; height:40dvh; z-index:5; background:#0f141a; }
+  .side { border-left:0; flex:1; }
+  .transport { position:sticky; top:40vh; top:40dvh; z-index:4; padding:8px 12px; }
+  .scroll { overflow:visible; padding:4px 12px 8px; }
+  .chips span { padding:8px 14px; font-size:15px; }
+  .actions { position:sticky; bottom:0; z-index:4; }
+  .tbar button { min-width:40px; min-height:36px; }
+  .hint, .desk { display:none; }
+  .top input { width:96px; }
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <div id="viewer"><div id="loading">Loading...</div></div>
+  <div class="stage">
+    <div id="viewer"></div>
+    <div id="loading">Loading...</div>
+    <span id="frameText">0 / 0</span>
+    <div class="views" id="views">
+      <button data-view="home" onclick="setView('home')">Home</button>
+      <button data-view="side" onclick="setView('side')">Side</button>
+      <button data-view="second" onclick="setView('second')">2B</button>
+      <button data-view="free" onclick="setView('free')">Free</button>
+    </div>
+  </div>
   <div class="side">
-    <h2>Qualitative Mechanics</h2>
-    <div class="status" id="itemStatus"></div>
-    <label>Rater ID<input id="raterId" placeholder="required"></label>
-    <div class="row">
-      <button onclick="prevItem()">Prev</button>
-      <button onclick="nextItem()">Next</button>
-      <button onclick="setView('home')">Home</button>
-      <button onclick="setView('side')">Open side</button>
-      <button onclick="setView('second')">Second base</button>
-      <button onclick="setView('free')">Free</button>
-      <button onclick="toggleReveal()">Reveal IDs</button>
-      <button onclick="openDashboard()">Dashboard</button>
+    <div class="top">
+      <span class="progress" id="itemStatus"></span>
+      <input id="raterId" placeholder="Rater ID" autocomplete="off">
+      <button class="small" onclick="prevItem()">&lsaquo; Prev</button>
+      <button class="small" onclick="nextItem()">Next &rsaquo;</button>
+      <button class="small" onclick="toggleReveal()">IDs</button>
+      <button class="small desk" onclick="openDashboard()">Dashboard</button>
     </div>
-    <div class="row">
-      <button onclick="togglePlay()">Play/Pause</button>
-      <span class="pill" id="viewPill">view: home</span>
-      <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+    <div class="transport">
+      <div class="tbar">
+        <button id="playBtn" onclick="togglePlay()" title="Space">&#10074;&#10074;</button>
+        <button onclick="step(-1)" title="Left arrow">&lsaquo;</button>
+        <div class="grow"><input id="frameSlider" type="range" min="0" max="0" value="0" oninput="seekFrame(this.value)"></div>
+        <button onclick="step(1)" title="Right arrow">&rsaquo;</button>
+        <select id="speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+      </div>
+      <div class="hint">Space play/pause &middot; &larr;/&rarr; 1 frame (Shift 10) &middot; Enter save &amp; next</div>
     </div>
-    <div class="row">
-      <input id="frameSlider" type="range" min="0" max="0" value="0" oninput="seekFrame(this.value)">
-      <span class="pill" id="frameText">0 / 0</span>
-    </div>
-    <form id="labelForm">
-      <label>Hip-shoulder separation<select name="hip_shoulder_separation"><option>unclear</option><option>good</option><option>average</option><option>bad</option></select></label>
-      <label>Glute / quad dominance<select name="lower_body_dominance"><option>unclear</option><option>glute</option><option>quad</option><option>mixed</option></select></label>
-      <label>Direction<select name="direction"><option>unclear</option><option>good</option><option>bad</option></select></label>
-      <label>Shoulder horizontal abduction<select name="shoulder_horizontal_abduction"><option>unclear</option><option>good</option><option>average</option><option>bad</option></select></label>
-      <label>Torso Velo Z<select name="torso_velo_z"><option>unclear</option><option>fast</option><option>slow</option></select></label>
-      <label>Hip Extension<select name="hip_extension"><option>unclear</option><option>good</option><option>bad</option></select></label>
-      <label>Heel connection<select name="heel_connection"><option>unclear</option><option>connected</option><option>early_extension</option></select></label>
-      <label>Drift<select name="drift"><option>unclear</option><option>good</option><option>average</option><option>bad</option></select></label>
-      <label>Torso over-rotation (at release)<select name="torso_over_rotation"><option>unclear</option><option>over</option><option>normal</option></select></label>
-      <label>Skip reason<input name="skip_reason" placeholder="only when skipped"></label>
-      <label>Notes<textarea name="notes"></textarea></label>
+    <form id="labelForm" class="scroll" onsubmit="return false">
+      <div id="fields"></div>
+      <div class="field extra" id="extraBox">
+        <div class="name">Notes</div>
+        <textarea name="notes"></textarea>
+        <input name="skip_reason" placeholder="Skip reason (only when skipped)">
+      </div>
     </form>
-    <div class="row">
-      <button class="primary" onclick="saveLabel(false)">Save label</button>
-      <button class="warn" onclick="saveLabel(true)">Skip / bad display</button>
+    <div id="saveStatus"></div>
+    <div class="actions">
+      <button class="primary" onclick="saveLabel(false)">Save &amp; next</button>
+      <button class="warn" id="skipBtn" onclick="saveLabel(true)">Skip</button>
     </div>
-    <div class="status" id="saveStatus"></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -591,6 +652,7 @@ let scene, camera, renderer, controls, lines = [];
 let currentFrame = 0, playing = true, lastTime = 0, currentView = 'home';
 let revealIds = false;
 const PATCH_FIELDS = __PATCH_FIELDS__;
+const FIELDS = __FIELDS__;
 
 async function api(path, opts) {
   const res = await fetch(path, opts);
@@ -599,22 +661,38 @@ async function api(path, opts) {
   return data;
 }
 
+function buildForm() {
+  const shown = PATCH_FIELDS.length ? FIELDS.filter(f => PATCH_FIELDS.includes(f.name)) : FIELDS;
+  document.getElementById('fields').innerHTML = shown.map(f => `
+    <div class="field"><div class="name">${f.label}</div><div class="chips">${
+      f.options.map(o => `<label><input type="radio" name="${f.name}" value="${o}"${o === 'unclear' ? ' checked' : ''}><span>${o.replace('_', ' ')}</span></label>`).join('')
+    }</div></div>`).join('');
+  if (PATCH_FIELDS.length) {
+    document.getElementById('extraBox').style.display = 'none';
+    document.getElementById('skipBtn').style.display = 'none';
+  }
+}
+
 function initThree() {
   const el = document.getElementById('viewer');
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0f141a);
-  camera = new THREE.PerspectiveCamera(40, el.clientWidth / el.clientHeight, 1, 100000);
+  camera = new THREE.PerspectiveCamera(40, 1, 1, 100000);
   renderer = new THREE.WebGLRenderer({antialias:true});
-  renderer.setSize(el.clientWidth, el.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   el.appendChild(renderer.domElement);
   controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   scene.add(new THREE.GridHelper(6000, 20, 0x3a424d, 0x222830));
-  window.addEventListener('resize', () => {
-    camera.aspect = el.clientWidth / el.clientHeight;
+  const fit = () => {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(el.clientWidth, el.clientHeight);
-  });
+    renderer.setSize(w, h);
+  };
+  new ResizeObserver(fit).observe(el);
+  fit();
 }
 
 function clearLines() {
@@ -657,7 +735,7 @@ function centerOfFrame() {
 
 function setView(view) {
   currentView = view;
-  document.getElementById('viewPill').textContent = 'view: ' + view;
+  for (const b of document.querySelectorAll('#views button')) b.classList.toggle('on', b.dataset.view === view);
   if (!motion) return;
   const target = centerOfFrame();
   controls.target.copy(target);
@@ -678,19 +756,25 @@ function setView(view) {
 
 function updateItemStatus() {
   const item = manifest[idx] || {};
-  const mode = PATCH_FIELDS.length ? `Patch ${PATCH_FIELDS.join(', ')} | ` : '';
-  const base = `${mode}Item ${idx + 1}/${manifest.length}`;
-  const detail = revealIds ? ` | pitch ${item.session_pitch} | pitcher ${item.pitcher_id} | throws ${item.p_throws}` : '';
-  document.getElementById('itemStatus').textContent = base + detail;
+  const mode = PATCH_FIELDS.length ? 'Patch · ' : '';
+  const detail = revealIds ? ` · ${item.session_pitch} · P${item.pitcher_id} · ${item.p_throws}` : '';
+  const saved = !PATCH_FIELDS.length && isDone(item) ? ' ✓ saved' : '';
+  document.getElementById('itemStatus').textContent = `${mode}${idx + 1} / ${manifest.length}${saved}${detail}`;
 }
 
-function toggleReveal() {
-  revealIds = !revealIds;
-  updateItemStatus();
+let done = [];
+async function refreshDone() { try { done = await api('/api/done'); } catch (e) { done = []; } }
+function isDone(item) {
+  const rater = document.getElementById('raterId').value.trim();
+  return done.some(d => d[0] === item.session_pitch && (!rater || d[1] === rater));
 }
 
-function openDashboard() {
-  window.open('/dashboard', '_blank');
+function toggleReveal() { revealIds = !revealIds; updateItemStatus(); }
+function openDashboard() { window.open('/dashboard', '_blank'); }
+
+function setPlaying(p) {
+  playing = p;
+  document.getElementById('playBtn').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
 }
 
 async function loadItem() {
@@ -708,6 +792,7 @@ async function loadItem() {
     buildSkeleton();
     updateSkeleton();
     setView(currentView);
+    setPlaying(true);
     document.getElementById('loading').style.display = 'none';
   } catch (err) {
     motion = null;
@@ -718,17 +803,24 @@ async function loadItem() {
 
 function nextItem() { if (idx < manifest.length - 1) { idx++; loadItem(); } }
 function prevItem() { if (idx > 0) { idx--; loadItem(); } }
-function togglePlay() { playing = !playing; }
+function togglePlay() { setPlaying(!playing); }
 function seekFrame(frame) {
   if (!motion) return;
   currentFrame = parseInt(frame, 10);
-  playing = false;
+  setPlaying(false);
   updateSkeleton();
+}
+function step(n) {
+  if (!motion) return;
+  const last = motion.frames.length - 1;
+  seekFrame(Math.max(0, Math.min(last, currentFrame + n)));
 }
 
 async function saveLabel(skipped) {
-  const rater = document.getElementById('raterId').value.trim();
-  if (!rater) { document.getElementById('saveStatus').textContent = 'Rater ID is required.'; return; }
+  const raterEl = document.getElementById('raterId');
+  const rater = raterEl.value.trim();
+  if (!rater) { document.getElementById('saveStatus').textContent = 'Rater ID is required.'; raterEl.focus(); return; }
+  localStorage.setItem('qm_rater_id', rater);
   const form = new FormData(document.getElementById('labelForm'));
   const payload = Object.fromEntries(form.entries());
   Object.assign(payload, {
@@ -741,12 +833,22 @@ async function saveLabel(skipped) {
   });
   try {
     await api('/api/label', {method:'POST', body:JSON.stringify(payload)});
-    document.getElementById('saveStatus').textContent = 'Saved.';
+    await refreshDone();
+    document.getElementById('saveStatus').textContent = `Saved item ${idx + 1}.` + (idx === manifest.length - 1 ? ' All items done.' : '');
     if (idx < manifest.length - 1) nextItem();
   } catch (err) {
     document.getElementById('saveStatus').textContent = err.message;
   }
 }
+
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea' || (tag === 'input' && e.target.type !== 'radio' && e.target.type !== 'range')) return;
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(e.shiftKey ? -10 : -1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); step(e.shiftKey ? 10 : 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); saveLabel(false); }
+});
 
 function animate(t) {
   requestAnimationFrame(animate);
@@ -760,15 +862,23 @@ function animate(t) {
 }
 
 async function main() {
+  buildForm();
+  const saved = localStorage.getItem('qm_rater_id');
+  if (saved) document.getElementById('raterId').value = saved;
   initThree();
   manifest = await api('/api/manifest');
+  await refreshDone();
+  if (!PATCH_FIELDS.length) {
+    const first = manifest.findIndex(m => !isDone(m));
+    idx = first >= 0 ? first : manifest.length - 1;
+  }
   await loadItem();
   animate(0);
 }
 main().catch(err => document.getElementById('loading').textContent = err.message);
 </script>
 </body>
-</html>"""
+</html>""".replace("__FIELDS__", json.dumps(fields))
 
 
 def dashboard_page() -> str:
@@ -934,6 +1044,10 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if parsed.path == "/api/manifest":
             self._json(_CFG["manifest"])
+            return
+        if parsed.path == "/api/done":
+            # (session_pitch, rater_id) pairs already in labels.csv, so the UI can resume and mark saved items
+            self._json([[r.get("session_pitch", ""), r.get("rater_id", "")] for r in _read_csv_records(LABELS_PATH)])
             return
         if parsed.path == "/api/pilot-stats":
             try:
