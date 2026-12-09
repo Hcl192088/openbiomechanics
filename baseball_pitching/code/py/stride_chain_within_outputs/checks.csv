@@ -1,0 +1,10 @@
+check,value,reference,abs_diff,passed
+cq_between_indirect_mph_sd,0.7608808376524461,0.7608808376524461,0.0,True
+cq_between_indirect_low,0.3006002907801738,0.3006002907801738,0.0,True
+cq_between_indirect_high,1.3326279291465208,1.3326279291465208,0.0,True
+cn_q6_within_total_mph_sd,-0.009678880303937154,-0.0096788803039369,2.5326962749261384e-16,True
+partial_corr_formula_check,0.09595031602781245,0.0959503160278124,5.551115123125783e-17,True
+within_sd_rear_knee_j_kg,0.09913549690899047,,,True
+within_sd_front_hip_work_j_kg,0.06584131547240205,,,True
+within_sd_speed_mph,0.5259321090533776,,,True
+excluded_single_pitch_sessions,2.0,2.0,0.0,True
