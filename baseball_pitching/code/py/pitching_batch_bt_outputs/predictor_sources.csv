@@ -1,0 +1,15 @@
+predictor,source,column
+height_m,metadata session_height_m,
+mass_kg,metadata session_mass_kg,
+stride_length,poi stride_length (batch_ae),
+grf_Nkg,batch_ae: lead_grf_mag_max / session_mass_kg,
+pelvis_peak_velo,poi max_pelvis_rotational_velo (batch_ae),
+torso_peak_velo,poi max_torso_rotational_velo (batch_ae),
+glove_abd_br,analyze_pitching_batch_bj.py q209,br_glove_abd_deg
+shoulder_absorb,analyze_pitching_batch_bj.py q210 (OUTCOME-SIDE),post_br_shoulder_absorb_J_kg
+lead_ankle_fp,analyze_pitching_batch_bh.py q202,fp_lead_ankle_deg
+avg_close,analyze_external_hss_claims.py item3 via batch_ghi (max separation to BR),avg_close
+early_pelvis_w20,analyze_early_pelvis_rotation_separation.py w_m20f,w_m20f
+front_hip_work,analyze_pitching_batch_q.py airborne work_j_kg,work_j_kg
+pelvis_tilt_fp,analyze_pitching_batch_bf.py q193,pelvis_anterior_tilt_fp
+lead_knee_br,analyze_pitching_batch_bj.py q212,br_lead_knee_deg
