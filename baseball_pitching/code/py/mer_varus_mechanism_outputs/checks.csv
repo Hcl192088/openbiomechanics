@@ -1,0 +1,34 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+meta_height_mass_complete_positive,True,PASS
+height_mass_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+varus_sign_positive_R_L,"R=112.84, L=106.98 Nm",PASS
+mer_sign_positive_R_L,"R=170.35, L=167.14 deg",PASS
+fp_poi_time_matches_joint_angles,True,PASS
+fp_joint_angles_snap_max_ms,0.0000,PASS
+mer_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+mer_time_argmax_vs_official_med_ms,0.0000,PASS
+angle_fp_val_elbow_angle_x_vs_elbow_flexion_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_y_vs_shoulder_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_x_vs_shoulder_horizontal_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_z_vs_shoulder_external_rotation_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_y_vs_torso_lateral_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_x_vs_torso_anterior_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+shoulder_angle_y_positive_abduction_vs_readme_note,"FP med R=85.23, L=89.34 deg (Abduction (+); README table reversed)",PASS
+forces_moments_file_exists,True,PASS
+elbow_varus_sig_col_found,elbow_moment_y,PASS
+forces_moments_fp_br_snap_ms,"fp_max=0.0000, br_max=0.0000",PASS
+varus_peak_to_joint_angles_snap_max_ms,0.0000,PASS
+varus_sig_peak_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 Nm (R=0.0000, L=0.0000, n=411)",PASS
+forearm_hand_speed_column_check,no forearm/hand linear speed column in joint_velos.csv or landmarks.csv (only joint angular velocities and 3D landmark positions exist; skipped),SKIP
+varus_resid_zero_mean_and_orthogonal,"mean=-3.47e-14, max|C0'e|=9.09e-13",PASS
+baseline_between_ols_orthogonality,max|X0'e|=5.02e-12,PASS
+mediation_algebraic_identity_c_minus_cprime_eq_ab,max_err=2.78e-16,PASS
+adjusted_ols_orthogonality_all_mediators,max|X0'e|=7.45e-12,PASS
+split_half_sizes_seed14,"H1=50, H2=50",PASS
