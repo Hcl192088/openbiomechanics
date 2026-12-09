@@ -1,0 +1,24 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+bw_x_h_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+elbow_varus_n_non_missing,411/411,PASS
+elbow_varus_sign_positive_R_L,"R=112.84 (min=67.85), L=106.98 (min=77.39) Nm; norm R=0.669, L=0.646 Nm/(kg*m)",PASS
+shoulder_ir_n_non_missing,411/411,PASS
+shoulder_ir_sign_positive_R_L,"R=108.83 (min=63.24), L=98.96 (min=72.10) Nm; norm R=0.647, L=0.589 Nm/(kg*m)",PASS
+P1_shoulder_external_rotation_fp_R_L,"n=411/411, med R=45.22, L=54.26 deg",PASS
+P2_max_shoulder_horizontal_abduction_R_L,"n=411/411, med R=51.65, L=40.10 deg",PASS
+P3_shoulder_abduction_fp_R_L,"n=411/411, med R=85.23, L=89.34 deg",PASS
+P4_max_shoulder_external_rotation_R_L,"n=411/411, med R=170.35, L=167.14 deg",PASS
+ols_normal_eq_orthogonality,max|X^T r|=3.28e-12,PASS
+p4_mer_varus_repro_btw_raw_slope,"-0.701 [-0.990,-0.444] (ref -0.70)",PASS
+p4_mer_varus_repro_btw_partial_r,-0.458 (ref -0.46),PASS
+p4_mer_varus_repro_btw_r_eff,"+0.454 [+0.265,+0.612] (ref +0.45)",PASS
+p4_mer_varus_repro_wtn_raw_slope,"+0.154 [-0.278,+0.616] (ref +0.15)",PASS
+split_half_sizes_seed51,"H1=50, H2=50",PASS
