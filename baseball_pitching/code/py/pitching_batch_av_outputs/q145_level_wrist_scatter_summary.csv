@@ -1,0 +1,2 @@
+term,mode,estimate,low,high,pitches,pitchers,high_school,college,session_height_m_min,session_mass_kg_min,pitch_speed_mph_min,session_height_m_max,session_mass_kg_max,pitch_speed_mph_max
+college_minus_high_school,between,-0.0056697625792125035,-0.024718611043992967,0.006940981796015614,109,24,7,17,1.8288,73.4832,74.325,1.9304,97.524,86.60000000000001
