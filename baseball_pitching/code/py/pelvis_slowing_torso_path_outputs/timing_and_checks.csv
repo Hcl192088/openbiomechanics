@@ -1,0 +1,33 @@
+section,metric,value,detail
+repro,n_pitches,411.0,411 expected
+repro,n_pitchers,100.0,100 expected
+repro,q54_max_abs_diff_pelvis_slowing,1.1102230246251565e-16,vs pitching_batch_ac_outputs/q54_slowing_pitches.csv
+repro,q54_max_abs_diff_pelvis_entry,4.440892098500626e-16,vs pitching_batch_ac_outputs/q54_slowing_pitches.csv
+repro,q54_max_abs_diff_mer_ms,1.4210854715202004e-14,vs pitching_batch_ac_outputs/q54_slowing_pitches.csv
+repro,repro_within_r,0.15616146808554873,ref=0.156161468086
+repro,repro_within_abs_diff,2.7755575615628914e-17,PASS (<1e-6)
+repro,repro_within_ci_max_diff,5.551115123125783e-17,bk.r_row diff=0.000e+00
+repro,repro_between_r,0.23187753088710247,ref=0.231877530887
+repro,repro_between_abs_diff,8.326672684688674e-17,PASS (<1e-6)
+repro,ols_mediation_identity_max_err,3.747870069847892e-15,max |(beta_total - beta_direct) - beta_a*beta_b|
+timing,pre_pelvis_start_ms_median,-8.299999999999974,"IQR=[-8.40, -8.30], range=[-8.40, -8.30]"
+timing,pre_pelvis_end_ms_median,-2.7999999999999137,"IQR=[-2.80, -2.80], range=[-2.80, -2.70]"
+timing,post_pelvis_start_ms_median,16.69999999999994,"IQR=[13.90, 19.50], range=[0.00, 36.20]"
+timing,post_pelvis_mid_ms_median,19.466666666666743,"IQR=[16.70, 22.23], range=[2.80, 38.93]"
+timing,post_pelvis_end_ms_median,22.199999999999996,"IQR=[19.50, 25.00], range=[5.60, 41.70]"
+timing,torso_peak_ms_median,52.80000000000018,"IQR=[44.50, 66.60], range=[5.60, 125.00]"
+timing,torso_peak_poi_match_ms_median,52.80000000000018,"IQR=[44.50, 66.60], range=[5.60, 125.00]"
+timing,mer_ms_median,108.29999999999984,"IQR=[97.20, 119.40], range=[41.70, 183.30]"
+timing,gap_torso_minus_slowing_end_ms_median,30.59999999999996,"IQR=[25.00, 41.70], range=[0.00, 83.30]"
+timing,n_slowing_strictly_before_torso_peak,410.0,410/411 (99.8%)
+timing,n_torso_peak_fp_br_matches_poi_1e3,411.0,"411/411, max_abs_diff=0.0000 deg/s"
+split_seed47_forward,beta_indirect_confirmed,0.0,"h1=-0.0091 [-0.0644,+0.0174] | h2=+0.0172 [-0.0121,+0.0729] | same_sign=False, h2_ci_excl_0=False"
+split_seed47_forward,r_a_confirmed,0.0,"h1=-0.1143 [-0.3106,+0.1102] | h2=+0.1153 [-0.1276,+0.3230] | same_sign=False, h2_ci_excl_0=False"
+split_seed47_forward,r_b_confirmed,0.0,"h1=+0.0685 [-0.1014,+0.2347] | h2=+0.1403 [-0.0058,+0.2626] | same_sign=True, h2_ci_excl_0=False"
+split_seed47_forward,r_direct_confirmed,1.0,"h1=+0.0901 [-0.0610,+0.2357] | h2=+0.2318 [+0.0531,+0.3783] | same_sign=True, h2_ci_excl_0=True"
+split_seed47_forward,r_total_confirmed,1.0,"h1=+0.0826 [-0.0600,+0.2223] | h2=+0.2460 [+0.0659,+0.4112] | same_sign=True, h2_ci_excl_0=True"
+split_seed47_reverse,beta_indirect_confirmed,0.0,"h1=-0.0110 [-0.0639,+0.0093] | h2=+0.0279 [-0.0256,+0.1011] | same_sign=False, h2_ci_excl_0=False"
+split_seed47_reverse,r_a_confirmed,0.0,"h1=-0.1143 [-0.3106,+0.1102] | h2=+0.1153 [-0.1276,+0.3230] | same_sign=False, h2_ci_excl_0=False"
+split_seed47_reverse,r_b_confirmed,1.0,"h1=+0.0901 [-0.0610,+0.2357] | h2=+0.2318 [+0.0531,+0.3783] | same_sign=True, h2_ci_excl_0=True"
+split_seed47_reverse,r_direct_confirmed,0.0,"h1=+0.0685 [-0.1014,+0.2347] | h2=+0.1403 [-0.0058,+0.2626] | same_sign=True, h2_ci_excl_0=False"
+split_seed47_reverse,r_total_confirmed,0.0,"h1=+0.0584 [-0.1106,+0.2236] | h2=+0.1634 [-0.0100,+0.3207] | same_sign=True, h2_ci_excl_0=False"
