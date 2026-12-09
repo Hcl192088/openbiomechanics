@@ -1,0 +1,32 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=29",PASS
+poi_session_pitch_unique,duplicates=0,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_integrity,"all_range_zero=True, all_n_eq_7=True, n_missing=0",PASS
+p_throws_valid_and_unique_per_session,"valid_set=True, unique_per_session=True",PASS
+poi_speed_and_stride_positive_R_L,speed_med R=85.80/L=82.30 mph; stride_med R=0.838/L=0.833,PASS
+q2_landmarks_columns_present,all present,PASS
+q4_landmarks_columns_present,all present,PASS
+handedness_check_columns_present,all present,PASS
+landmarks_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_landmarks,mismatches=0,PASS
+landmarks_fp_before_br,violations=0,PASS
+landmarks_time_strictly_increasing,violations=0,PASS
+landmarks_median_dt_360hz_ms,2.8000 ms (expected 2.7778 ms),PASS
+landmarks_fp_snap_max_ms,0.0000 ms,PASS
+landmarks_br_snap_max_ms,0.0000 ms,PASS
+raw_landmarks_handedness_unmirrored_at_BR,mismatches=0,PASS
+mirrored_M_diag_1_neg1_1_canonical_RH_at_BR,mismatches=0,PASS
+q2_20step_window_valid,"valid=411/411, bad_win=0, max_step_err=0.078 ms, max_dt_err=0.056 ms",PASS
+q2_rel_ankle_drop_positive_R_L,"med R=+0.866, L=+0.768 m/s",PASS
+q2_com_drop_positive_R_L,"med R=+0.285, L=+0.310 m/s",PASS
+q2_ankle_abs_eq_rel_plus_com_max_err,1.998e-15,PASS
+q4_br_central_diff_valid,"valid=411/411, bad_cdiff=0, max_cdiff_err=0.056 ms",PASS
+q4_rel_shoulder_x_positive_R_L,"med R=+0.467, L=+0.444 m",PASS
+q4_br_wrist_vx_positive_and_tracks_speed_R_L,"med R=17.87/L=17.18 m/s; r_speed all=0.685 (R=0.624, L=0.801)",PASS
+q4_loo_identity_max_err,1.110e-16,PASS
+q4_pitcher_pitch_count_breakdown,"n1=0, n2=9, n>=3=91, varying_x_pitchers=91",INFO
+sample_counts,"pitches=411, pitchers=100 (78R/22L)",PASS
+split_half_sizes_seed29,"H1=50, H2=50, disjoint=True",PASS
+q2_within_partial_r_schur_vs_resid_err,0.000e+00,PASS
+q4_within_partial_r_multi_vs_single_err,"r_err=0.000e+00, ci_err=0.000e+00",PASS
