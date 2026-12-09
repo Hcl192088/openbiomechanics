@@ -1,0 +1,3 @@
+model,mode,term,estimate,low,high,pitches,pitchers
+speed~foot_prog+controls,between,foot_prog_deg,-0.5966175141559096,-1.611135777869466,0.5047209475753459,410,100
+speed~foot_prog+controls,within,foot_prog_deg,0.008747527306117591,-0.05208203004244349,0.0684897841074784,409,99
