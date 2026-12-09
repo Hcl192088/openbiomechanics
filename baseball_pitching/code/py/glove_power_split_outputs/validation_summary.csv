@@ -1,0 +1,3 @@
+hand,pitches,r_median,r_min,rmse_median_W,rmse_p90_W,rms_actual_median_W
+L,83,0.998,0.968,57.831,128.782,1086.315
+R,320,0.998,0.077,60.236,153.997,1105.007
