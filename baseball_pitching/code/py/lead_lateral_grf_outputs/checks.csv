@@ -1,0 +1,35 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_complete_and_range_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+p_throws_unique_per_session,True,PASS
+p_throws_only_R_L,True,PASS
+force_plate_unique_pitch_time,True,PASS
+force_plate_coverage,"403/411 matched, missing=8 (1370_1,2857_4,2919_2,2919_3,2919_4,2919_5,2923_1,2923_2)",PASS
+landmarks_unique_pitch_time,True,PASS
+landmarks_pitches_match_poi,411/411,PASS
+joint_angles_unique_pitch_time,True,PASS
+joint_angles_pitches_match_poi,411/411,PASS
+force_plate_native_rate_1080hz,median_dt=0.9259 ms (~1080.0 Hz),PASS
+time_monotonic_fp_lm_ja,"nonmono fp=0, lm=0, ja=0",PASS
+event_times_match_across_tables,"max|diff| fp=0.000000s, mer=0.000000s, br=0.000000s",PASS
+fp_mer_windows_valid,invalid=0,PASS
+torso_angle_y_matches_poi_fp_mer_R_L,FP R=0.0000/L=0.0000 deg; MER R=0.0000/L=0.0000 deg,PASS
+sign_newton_x_braking_control_R_L,R(n=289) r=-0.802 slope=-1.07; L(n=83) r=-0.936 slope=-1.26 (expect r<=-0.55 since +x=home and lead_force_x=+braking),PASS
+sign_newton_y_lead_force_R_L,"R(n=289) r=+0.594 slope=+1.03 => +=lab +y (1B = glove side); L(n=83) r=-0.702 slope=-1.51 => +=lab -y (3B = glove side); MIRRORED_FOR_L; mult_to_glove=(R:+1, L:+1)",PASS
+sign_lead_fy_means_raw_vs_aligned_R_L,"raw_mean_N R=+88.2/L=+86.5; raw_L1 R=+0.105/L=+0.099; aligned_L1 mean R=+0.105/L=+0.099, med R=+0.097/L=+0.100 Ns/kg",PASS
+sign_rear_fy_at_fp_contrast_R_L,"rear_force_y at FP mean: R=-96.0 N, L=+140.2 N (opposite signs => rear_force_y unmirrored)",PASS
+sign_aligned_L1_coherence_stride_and_com_R_L,"r(L1,stride_angle) R=+0.792/L=+0.829; r(L1,fp_com_glove) R=-0.769/L=-0.815",PASS
+poi_lead_grf_y_max_audit_R_L,"med R=207.6/L=202.3 N; max|poi - full_max(lfy)| R=0.000/L=0.000 N; max|poi - full_max|lfy|| R=259.1/L=350.0 N; pitches |min|>max: R=83/320, L=23/83",PASS
+braking_impulse_positive_all_pitches,"n_pos=401/403, max|pos - signed|=0.0942 Ns/kg",FAIL
+metric_L1_lat_impulse_per_mass_desc,"n=403/403, med=+0.099, IQR=0.147, range=[-0.224, +0.483] Ns/kg",PASS
+metric_L2_peak_abs_lat_bw_desc,"n=403/403, med=+0.229, IQR=0.142, range=[+0.001, +0.842] BW",PASS
+metric_L3_lat_to_braking_impulse_ratio_desc,"n=401/403, med=+0.096, IQR=0.158, range=[-0.334, +10.447] ratio",FAIL
+pitcher_counts_force_plate_sample,"pitches=403, pitchers=100 (78R/22L), ge2_pitches=99",PASS
+context_covariates_vs_speed,"braking btw r=+0.159[-0.073,+0.381] wtn r=-0.063[-0.160,+0.030]; stride_ang btw r=-0.216[-0.428,+0.001] wtn r=-0.039[-0.134,+0.061]",PASS
+ols_normal_eq_orthogonality,max|X^T r|=1.56e-12,PASS
+split_half_sizes_seed53,"H1=50, H2=50",PASS
