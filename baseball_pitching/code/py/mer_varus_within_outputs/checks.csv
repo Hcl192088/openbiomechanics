@@ -1,0 +1,23 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+meta_height_mass_complete_positive,True,PASS
+height_mass_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+varus_sign_positive_R_L,"R=112.84, L=106.98 Nm",PASS
+mer_sign_positive_R_L,"R=170.35, L=167.14 deg",PASS
+within_ols_orthogonality,max|X'e|=1.53e-13,PASS
+within_b_mer_sign_matches_partial_r,"b_mer=+0.15394, pr=+0.05425",PASS
+between_ols_orthogonality,max|X0'e|=1.78e-12,PASS
+split_half_sizes_seed12,"H1=50, H2=50",PASS
+fp_poi_time_matches_joint_angles,True,PASS
+mer_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+mer_time_argmax_vs_official,"med|d|=0.000 ms, max|d|=0.000 ms, exact=100.0%",PASS
+forces_moments_file_exists,True,PASS
+elbow_varus_sig_col_found,elbow_moment_y,PASS
+forces_moments_fp_br_snap_ms,"fp_max=0.0000, br_max=0.0000",PASS
+varus_sig_peak_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 Nm (R=0.0000, L=0.0000, n=411)",PASS
