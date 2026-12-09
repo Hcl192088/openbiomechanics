@@ -1,0 +1,13 @@
+window,level,x,y,control,r,low,high,pitches,pitchers
+fixed,between,translation_ke_loss_j_kg,arm_end_w1,,0.7859309653757868,0.6869804390801284,0.8584848572006989,411,100
+fixed,within,translation_ke_loss_j_kg,arm_end_w1,,0.8977326845774626,0.8606581544429899,0.9252069071620957,411,100
+fixed,between,translation_ke_loss_j_kg,arm_end_w1,max_torso_rotational_velo,0.7900192560527486,0.6863359078421797,0.8627604290104446,411,100
+fixed,within,translation_ke_loss_j_kg,arm_end_w1,max_torso_rotational_velo,0.8930761234794958,0.8524978242255835,0.9230278517465931,411,100
+fixed,between,translation_ke_loss_j_kg,arm_end_w2,,-0.7756480553939166,-0.8450372315848353,-0.6756250747342124,409,100
+fixed,within,translation_ke_loss_j_kg,arm_end_w2,,-0.8749572260965267,-0.9129687157672278,-0.8218075323101919,409,100
+fixed,between,translation_ke_loss_j_kg,arm_end_w2,max_torso_rotational_velo,-0.7872463880929249,-0.8542673683501791,-0.6909036841629381,409,100
+fixed,within,translation_ke_loss_j_kg,arm_end_w2,max_torso_rotational_velo,-0.8691500550974226,-0.909027280623636,-0.8123198501877044,409,100
+fixed,between,brake_impulse_kg,arm_end_w2,,-0.26055470567882655,-0.4538847846808175,-0.054223162434695736,401,100
+fixed,within,brake_impulse_kg,arm_end_w2,,-0.70568642527131,-0.8024426631038856,-0.5864324669866668,401,100
+fixed,between,brake_impulse_kg,arm_end_w2,max_torso_rotational_velo,-0.27360426964284684,-0.47035638010743186,-0.06017912536298971,401,100
+fixed,within,brake_impulse_kg,arm_end_w2,max_torso_rotational_velo,-0.6919538141091331,-0.7981618408757554,-0.5616804924727969,401,100
