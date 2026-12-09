@@ -1,0 +1,13 @@
+﻿rank,metric,label,eff_mode,half,n_pitchers,r,ci_lo,ci_hi,p_value
+1,max_shoulder_external_rotation,"Max Shoulder External Rotation (External (+)/Internal (-), deg)",refit_in_half,half_1,50,0.37748864264903587,0.08420855884934078,0.5923563708266071,0.006881546082950461
+1,max_shoulder_external_rotation,"Max Shoulder External Rotation (External (+)/Internal (-), deg)",full_sample_resid,half_1,50,0.42379415276601445,0.1588270850528335,0.6283799085881148,0.0021633634992495273
+1,max_shoulder_external_rotation,"Max Shoulder External Rotation (External (+)/Internal (-), deg)",refit_in_half,half_2,50,0.5326810006631216,0.2349869295705926,0.7202585199780366,6.829771308860089e-05
+1,max_shoulder_external_rotation,"Max Shoulder External Rotation (External (+)/Internal (-), deg)",full_sample_resid,half_2,50,0.49252817445704855,0.18053905487851574,0.6985329816197463,0.00027972973705575035
+2,arm_slot,"Arm Slot (Global Forearm Projection Angle, deg)",refit_in_half,half_1,50,-0.41515398823494115,-0.6779128481955502,-0.056137815994239754,0.0027183502487059833
+2,arm_slot,"Arm Slot (Global Forearm Projection Angle, deg)",full_sample_resid,half_1,50,-0.4603136738510907,-0.6914651600244207,-0.12650763319134156,0.0007694587510824364
+2,arm_slot,"Arm Slot (Global Forearm Projection Angle, deg)",refit_in_half,half_2,50,-0.24433395093741214,-0.497873037619381,0.06867405827295478,0.0872605850823637
+2,arm_slot,"Arm Slot (Global Forearm Projection Angle, deg)",full_sample_resid,half_2,50,-0.27836365913092503,-0.5300712173257259,0.03364460415304436,0.050297765780882915
+3,max_rotation_hip_shoulder_separation,"Max Hip-Shoulder Separation (Separation (+)/Closing (-), deg)",refit_in_half,half_1,50,0.4334676334064718,0.12817679758900985,0.6322876028732336,0.0016633556315134345
+3,max_rotation_hip_shoulder_separation,"Max Hip-Shoulder Separation (Separation (+)/Closing (-), deg)",full_sample_resid,half_1,50,0.38683369657485756,0.06434154642519416,0.6060864164151286,0.005518799011381328
+3,max_rotation_hip_shoulder_separation,"Max Hip-Shoulder Separation (Separation (+)/Closing (-), deg)",refit_in_half,half_2,50,0.11656967394894702,-0.1646189613712002,0.42341182613610473,0.4201403825511819
+3,max_rotation_hip_shoulder_separation,"Max Hip-Shoulder Separation (Separation (+)/Closing (-), deg)",full_sample_resid,half_2,50,0.12786982229481553,-0.14882961282486,0.43243643036094304,0.37618495379664096

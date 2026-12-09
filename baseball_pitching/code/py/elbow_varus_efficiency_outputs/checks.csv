@@ -1,0 +1,27 @@
+﻿check,value,status
+poi_varus_col_found,elbow_varus_moment,PASS
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+bw_x_h_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+varus_n_non_missing,411/411,PASS
+varus_median_all_nm,110.947,PASS
+varus_median_R_nm,112.837 (min=67.851),PASS
+varus_median_L_nm,106.979 (min=77.387),PASS
+varus_sign_consistent_R_L,True,PASS
+varus_norm_median_R_L_nm_per_kgm,"R=0.6692, L=0.6459",PASS
+fp_poi_time_matches_joint_angles,True,PASS
+fp_nearest_frame_max_err_ms,0.0000,PASS
+br_nearest_frame_max_err_ms,0.0000,PASS
+elbow_fp_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+shoulder_abd_fp_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+torso_tilt_br_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+lead_knee_ext_sig_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+kinematic_sequence_gap_joined,411/411,PASS
+efficiency_resid_zero_mean_and_orthogonal,"mean=1.76e-14, r_orth=6.59e-17",PASS
+split_half_sizes_seed10,"H1=50, H2=50",PASS
