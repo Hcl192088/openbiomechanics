@@ -1,0 +1,26 @@
+section,metric,value,detail
+repro,n_pitches,411.0,411 expected
+repro,n_pitchers,100.0,100 expected
+repro,q54_max_abs_err,1.4210854715202004e-14,vs pelvis_slowing_torso_path_outputs/per_pitch.csv
+repro,c1_ref_max_abs_err,5.684341886080802e-14,vs torso_velo_x_check_outputs/per_pitch.csv mean_b_fp_br
+repro,bm_q5_within_r_diff,2.7755575615628914e-17,est=+0.156161 ref=+0.156161
+repro,bm_q5_between_r_diff,8.326672684688674e-17,est=+0.231878 ref=+0.231878
+repro,ols_mediation_identity_max_err,5.523359547510154e-15,max |(beta_total - beta_direct) - beta_a*beta_b|
+c4_validation,fp_br_pos_r_all,0.9986837069265248,"R=0.9982, L=1.0000, MAE=0.48 J"
+c4_validation,fp_br_net_r_all,0.9687484422992129,MAE_net=19.41 J
+c4_validation,fp_mer_share_of_fp_br_median,0.9466892216956513,median c4_fp_mer / c4_recon_fp_br
+window,post_pelvis_end_ms_median,22.199999999999996,"IQR=[19.50, 25.00], range=[5.60, 41.70]"
+window,mer_ms_median,108.29999999999984,"IQR=[97.20, 119.40], range=[41.70, 183.30]"
+window,window_ms_median,86.09999999999984,"IQR=[77.70, 94.40], range=[36.10, 141.60]"
+window,window_n_frames_median,32.0,"IQR=[29.00, 35.00], range=[14.00, 52.00]"
+candidate_desc,c1_flex_rate_peak_mean,392.9473787991233,"SD=109.646, R_mean=384.626, L_mean=425.831"
+candidate_desc,c1_flex_rate_mean_mean,192.05300147521234,"SD=74.844, R_mean=190.399, L_mean=198.590"
+candidate_desc,c2_thorax_vx_change_mean,-2.3092992700729913,"SD=0.492, R_mean=-2.377, L_mean=-2.042"
+candidate_desc,c3_shoulder_vx_mer_mean,5.289766423357665,"SD=0.500, R_mean=5.295, L_mean=5.269"
+candidate_desc,c4_thorax_distal_transfer_fp_mer_mean,337.8387515298376,"SD=59.813, R_mean=342.947, L_mean=317.651"
+split_seed48,selected_candidate,0.037679403699433234,"candidate=c4_thorax_distal_transfer_fp_mer, half1_pitchers=50, half2_pitchers=50"
+split_seed48_c4_thorax_distal_transfer_fp_mer,beta_indirect_confirmed,0.0,"all=+0.0377 [-0.0057,+0.0911] | h1=+0.0869 [+0.0044,+0.1942] | h2=-0.0040 [-0.0412,+0.0404] | same_sign=False, h2_ci_excl_0=False"
+split_seed48_c4_thorax_distal_transfer_fp_mer,r_a_confirmed,0.0,"all=+0.1404 [-0.0232,+0.3027] | h1=+0.2713 [+0.0138,+0.4675] | h2=-0.0167 [-0.1631,+0.1551] | same_sign=False, h2_ci_excl_0=False"
+split_seed48_c4_thorax_distal_transfer_fp_mer,r_b_confirmed,1.0,"all=+0.2422 [+0.1398,+0.3354] | h1=+0.2697 [+0.1184,+0.4158] | h2=+0.2249 [+0.1007,+0.3361] | same_sign=True, h2_ci_excl_0=True"
+split_seed48_c4_thorax_distal_transfer_fp_mer,beta_direct_confirmed,1.0,"all=+0.1358 [+0.0132,+0.2542] | h1=+0.0928 [-0.1050,+0.2909] | h2=+0.1930 [+0.0226,+0.3525] | same_sign=True, h2_ci_excl_0=True"
+split_seed48_c4_thorax_distal_transfer_fp_mer,r_total_confirmed,1.0,"all=+0.1562 [+0.0427,+0.2639] | h1=+0.1553 [-0.0267,+0.3167] | h2=+0.1745 [+0.0119,+0.3183] | same_sign=True, h2_ci_excl_0=True"
