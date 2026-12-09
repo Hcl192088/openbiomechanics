@@ -1,0 +1,17 @@
+﻿check,value,status
+session_from_session_pitch_matches_poi_session,True,PASS
+n_pitches_poi,411,PASS
+n_pitches_joint_angles_matches_poi,411,PASS
+n_pitches_joint_velos_matches_poi,411,PASS
+fp_poi_time_poi_vs_angles_max_abs_diff_s,0.000000,PASS
+fp_poi_time_max_dist_to_sample_s,0.000000,PASS
+angles_vs_velos_time_align_max_diff_s,0.000000,PASS
+sep_fp_vs_poi_max_abs_diff_deg,0.0000,PASS
+sep_max_pkh_br_vs_poi_r_and_med_abs_diff,"r=1.000000, med|diff|=0.0000",PASS
+pitches_with_dt_le_0,0,PASS
+pitches_with_nan_velos_in_window,0,PASS
+handedness_R_peak_velo_vs_poi_and_sign,"n=328, r_torso_pk=1.0000, r_pelvis_pk=1.0000, r_close_diff=0.7596, medT=797.9, medP=493.8",FAIL
+handedness_L_peak_velo_vs_poi_and_sign,"n=83, r_torso_pk=1.0000, r_pelvis_pk=1.0000, r_close_diff=0.8372, medT=777.1, medP=490.3",FAIL
+pitcher_single_handedness,100,PASS
+n_pitchers_total_R_L,100 (78R/22L),PASS
+replicate_avg_close_r_between_vs_0.4352,0.4352,PASS
