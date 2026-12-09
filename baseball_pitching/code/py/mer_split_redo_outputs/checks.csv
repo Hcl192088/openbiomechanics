@@ -1,0 +1,24 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=19",PASS
+geom_session_pitch_unique,True,PASS
+geom_session_matches_prefix,True,PASS
+poi_session_pitch_unique,True,PASS
+poi_session_matches_prefix,True,PASS
+fp_poi_range_ms_zero,True,PASS
+geom_matches_poi_pitch_set,"geom=411, poi=411, equal=True",PASS
+geom_poi_columns_exact_match,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_session_and_speed_match,True,PASS
+meta_height_mass_complete_positive,True,PASS
+height_mass_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+core_columns_non_null,"elbow_varus_moment:0, pitch_speed_mph:0, max_shoulder_external_rotation:0, layback_lab_deg:0, torso_forward_tilt_mer:0, session_height_m:0, session_mass_kg:0",PASS
+varus_sign_positive_R_L,"R=112.84, L=106.98 Nm",PASS
+mer_sign_positive_R_L,"R=170.35, L=167.14 deg",PASS
+layback_lab_positive_R_L,"R=152.60, L=153.29 deg",PASS
+sample_counts,"pitches=411, pitchers=100 (78R/22L)",PASS
+item1_varus_btw_split_orth,max|X'e|=7.50e-12,PASS
+item1_varus_wth_split_orth,max|X'e|=8.42e-14,PASS
+item2_speed_btw_split_adj_orth,max|X'e|=1.64e-12,PASS
+item2_speed_wth_split_orth,max|X'e|=4.00e-14,PASS
+split_half_sizes_seed19,"H1=50, H2=50",PASS
