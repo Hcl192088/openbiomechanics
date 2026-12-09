@@ -1,0 +1,25 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=27",PASS
+mer_geometry_per_pitch_exists,D:\baseball\pitching\obp\baseball_pitching\code\py\mer_geometry_outputs\per_pitch_mer_geometry.csv,PASS
+mer_br_wrist_speed_per_pitch_exists,D:\baseball\pitching\obp\baseball_pitching\code\py\mer_br_wrist_speed_outputs\per_pitch_mer_br_wrist_speed.csv,PASS
+poi_session_pitch_unique,True,PASS
+poi_session_matches_prefix,True,PASS
+fp_poi_range_ms_zero,True,PASS
+p_throws_valid_and_unique_per_session,True,PASS
+metadata_mass_complete_and_positive,True,PASS
+energy_flow_unique_and_matches_poi,"dup=0, n=411/411",PASS
+joint_velos_unique_and_matches_poi,"dup=0, n=411/411",PASS
+energy_flow_fp_matches_poi,True,PASS
+energy_flow_event_order_fp_lt_mer_lt_br,True,PASS
+glove_power_exclusions,"excluded=0, kept=411/411",INFO
+glove_segment_power_balance_rmse_W,"med=0.000052 W, max=0.001381 W (<0.01 W)",PASS
+validate_torso_velo_z_peak_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.000 deg/s (n=411)",PASS
+reproduce_batch_t_glove_pitches_exact,"same_ids=True (n=411), max|dWkg|=3.55e-15, max|dJkg|=2.22e-16",PASS
+geom_table_alignment,True,PASS
+wrist_speed_table_alignment,True,PASS
+validate_torso_rotation_mer_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+all_analysis_columns_complete,"{'glove_pre_Wkg': 0, 'pitch_speed_mph': 0, 'layback_lab_deg': 0, 'torso_rotation_mer': 0, 'fp_to_mer_duration_ms': 0, 'mer_wrist_vx_m_s': 0, 'br_wrist_speed3d_m_s': 0}",PASS
+reproduce_within_r_glove_pre_Wkg_speed,"r=+0.2121 [+0.1280, +0.2819] (expected ~ +0.2107, n_ge2=100)",PASS
+mediation_algebraic_identity_ab_eq_total_minus_direct,max_err=4.73e-17,PASS
+gram_vs_helper_within_r_agreement,max_err=3.33e-16,PASS
+split_half_sizes_seed27,"H1=50s/211p, H2=50s/200p",PASS
