@@ -1,0 +1,31 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=24, SPLIT_ABS_R=0.15",PASS
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+p_throws_valid_and_unique_per_session,True,PASS
+joint_angles_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_joint_angles,True,PASS
+event_order_fp_lt_mer_lt_br_joint_angles,True,PASS
+joint_angles_br_snap_max_ms,0.0000,PASS
+validate_elbow_angle_x_fp_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+validate_elbow_angle_x_mer_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+validate_shoulder_angle_z_mer_vs_poi,"r=1.000000, med|d|=0.0000 deg (n=411)",PASS
+landmarks_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_landmarks,True,PASS
+mer_time_matches_landmarks,True,PASS
+br_time_matches_landmarks,True,PASS
+landmarks_time_strictly_increasing,True,PASS
+landmarks_and_joint_angles_same_mer_and_br_samples,"mer_bad=0, br_bad=0",PASS
+landmarks_mer_br_snap_max_ms,"mer=0.0000, br=0.0000 (strict<0.15)",PASS
+mer_br_event_vs_grid_max_diff_ms,0.0000,PASS
+raw_landmarks_handedness_unmirrored_at_BR,mismatches=0,PASS
+mirrored_M_diag_1_neg1_1_canonical_RH_at_BR,mismatches=0,PASS
+central_diff_frames_strictly_interior,bad=0,PASS
+batch_ae_mer1_window_valid_all_pitches,short=0,PASS
+br_wrist_to_shoulder_triangle_inequality,bad=0,PASS
+info_forearm_angle_to_lab_vertical_vs_poi_arm_slot,r=-1.0000 (n=411),INFO
+sample_counts,"pitches=411, pitchers=100 (78R/22L)",PASS
+replicate_batch_ak_q94_within_mer_br_vs_br_wrist_vx,r=-0.3845 (expected ~ -0.385),PASS
+replicate_batch_am_q104_within_mer_br_vs_vx_gain_given_mer,r=-0.6940 (expected ~ -0.694),PASS
+split_half_sizes_seed24,"H1=50 (212p), H2=50 (199p)",PASS
