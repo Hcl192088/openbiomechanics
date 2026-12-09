@@ -1,0 +1,40 @@
+﻿check,value,status
+bootstrap_config_seed0_2000,"N_BOOT=2000, BOOT_SEED=0",PASS
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+metadata_age_column_detected,age_yrs,PASS
+meta_session_pitch_unique,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+meta_height_mass_complete_positive,True,PASS
+height_mass_constant_within_session,True,PASS
+meta_age_positive_and_constant_within_session,"col=age_yrs, valid=411/411, missing=0, const=True",PASS
+p_throws_unique_per_session,True,PASS
+mer_sign_positive_R_L,"R=170.35, L=167.14 deg",PASS
+joint_angles_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_joint_angles,True,PASS
+fp_joint_angles_snap_max_ms,0.0000,PASS
+mer_joint_angles_snap_max_ms,0.0000,PASS
+mer_time_within_fp_br_window,outside=0,PASS
+shoulder_angle_z_at_MER_time_vs_poi_MER,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+mer_time_argmax_vs_official_MER_time_med_ms,0.0000,PASS
+angle_fp_val_shoulder_angle_y_vs_shoulder_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_x_vs_shoulder_horizontal_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_elbow_angle_x_vs_elbow_flexion_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_x_vs_torso_anterior_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_y_vs_torso_lateral_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_z_vs_torso_rotation_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_z_vs_shoulder_external_rotation_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_elbow_angle_x_vs_elbow_flexion_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_x_vs_torso_anterior_tilt_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_y_vs_torso_lateral_tilt_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_z_vs_torso_rotation_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+shoulder_angle_y_positive_abduction_vs_readme_note,"FP med R=85.23, L=89.34 deg (Abduction (+); README table reversed)",PASS
+joint_velos_session_pitch_matches_poi,411 vs 411,PASS
+joint_velos_event_times_match_angles,"fp_mis=0, mer_mis=0, br_mis=0",PASS
+validate_torso_velo_z_peak_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg/s (n=411); hit_fp=0, hit_br=0, nan_win=0",PASS
+bh_screen_between_n_candidates,"m=13, bh_sig(q<0.05)=2 (['torso_forward_tilt_mer', 'shoulder_abduction_mer'])",PASS
+multivariable_ols_orthogonality,"k=2, n=100, max|X0'e|=3.73e-12",PASS
+lopo_cv_hat_matrix_identity,"folds=100/100, max_err=5.86e-14",PASS
+split_half_sizes_seed16,"H1=50, H2=50",PASS

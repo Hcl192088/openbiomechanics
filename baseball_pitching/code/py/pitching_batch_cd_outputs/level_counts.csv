@@ -1,0 +1,5 @@
+playing_level,pitchers_total,eligible,session_height_m_min,pitch_speed_mph_min,session_height_m_max,pitch_speed_mph_max,common_session_height_m_min,common_session_height_m_max,common_pitch_speed_mph_min,common_pitch_speed_mph_max,pitchers_in_support
+college,75,True,1.6764,71.7,2.032,93.82000000000001,1.6764,2.0066,71.7,92.25,72
+high_school,7,False,1.8288,74.325,1.9304,86.60000000000001,1.6764,2.0066,71.7,92.25,0
+independent,12,True,1.6764,70.23333333333333,2.0066,92.25,1.6764,2.0066,71.7,92.25,11
+milb,6,False,1.8034,87.44000000000001,1.9304,91.02,1.6764,2.0066,71.7,92.25,0
