@@ -1,0 +1,9 @@
+﻿split_seed,max_ha_window,level,half,metric,target,controls,metric_convention,n_pitchers,n_pitches,n_pitchers_ge2,r,ci_lo,ci_hi,p_value
+36,PKH->BR,between,half_1,max_shoulder_ha,sep_max,none,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,202,,0.17750362477861728,-0.14857217470358902,0.47728758213104433,0.21749553825027962
+36,PKH->BR,within,half_1,max_shoulder_ha,sep_max,none,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,202,50.0,0.1542279163587014,-0.02357920226270705,0.3090314685557605,
+36,PKH->BR,between,half_1,max_shoulder_ha,torso_at_maxsep,pelvis_at_maxsep,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,202,,-0.11040946182499808,-0.41647980523737294,0.2175723216815633,0.4501122602414037
+36,PKH->BR,within,half_1,max_shoulder_ha,torso_at_maxsep,pelvis_at_maxsep,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,202,50.0,-0.04852438577765531,-0.23450220982120928,0.16126718197828033,
+36,PKH->BR,between,half_2,max_shoulder_ha,sep_max,none,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,209,,0.10899308412560368,-0.20603034998688222,0.41326704186498114,0.4511776270939436
+36,PKH->BR,within,half_2,max_shoulder_ha,sep_max,none,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,209,50.0,-0.04414217566766556,-0.3624311340942536,0.3264748112907818,
+36,PKH->BR,between,half_2,max_shoulder_ha,torso_at_maxsep,pelvis_at_maxsep,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,209,,-0.1447007253936596,-0.42730017582208685,0.14559001667453975,0.3212024151603325
+36,PKH->BR,within,half_2,max_shoulder_ha,torso_at_maxsep,pelvis_at_maxsep,Max Shoulder Angle X (PKH->BR): Horizontal Ab (+)/Adduction (-) (deg),50,209,50.0,0.054774660548663555,-0.27240729661842583,0.349666726897689,
