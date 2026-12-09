@@ -1,0 +1,42 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=17",PASS
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_range_ms_zero,True,PASS
+p_throws_unique_per_session,True,PASS
+poi_mer_sign_positive_R_L,"R=170.35, L=167.14 deg",PASS
+joint_angles_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_joint_angles,True,PASS
+joint_angles_fp_snap_max_ms,0.0000,PASS
+joint_angles_mer_snap_max_ms,0.0000,PASS
+shoulder_angle_z_at_MER_vs_poi_MER,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_z_vs_shoulder_external_rotation_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_y_vs_shoulder_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_shoulder_angle_x_vs_shoulder_horizontal_abduction_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_elbow_angle_x_vs_elbow_flexion_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_x_vs_torso_anterior_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_y_vs_torso_lateral_tilt_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_fp_val_torso_angle_z_vs_torso_rotation_fp,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_x_vs_torso_anterior_tilt_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_y_vs_torso_lateral_tilt_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_torso_angle_z_vs_torso_rotation_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+angle_mer_val_elbow_angle_x_vs_elbow_flexion_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+landmarks_session_pitch_matches_poi,411 vs 411,PASS
+fp_poi_time_matches_landmarks,True,PASS
+mer_time_matches_landmarks,True,PASS
+br_time_matches_landmarks,True,PASS
+landmarks_and_joint_angles_same_mer_sample,True,PASS
+landmarks_mer_snap_max_ms,0.0000,PASS
+raw_landmarks_handedness_unmirrored_at_BR,mismatches=0,PASS
+mirrored_M_diag_1_neg1_1_canonical_RH_at_BR,mismatches=0,PASS
+thorax_frame_orthonormal_det_plus1,bad=0,PASS
+geometry_conditioning_at_MER,"min_sin_elbow=0.886, min_u_lab_proj=0.606, min_u_th_proj=0.894, b_lab_x>=0=0, h_y>=0=0, tsup_z<=0=0",PASS
+exact_plane_identity_er_thorax_eq_layback_lab_plus_delta_proj_max_deg,2.842e-14,PASS
+sensitivity_layback_lab_vs_direct_negx_proj,"r=0.8219, med|d|=7.20 deg (n=411)",INFO
+validate_er_thorax_vs_poi_MER_overall,"r=0.9671, mean_diff=+2.51 deg, sd_diff=2.51 deg, med|d|=2.24 deg (n=411)",PASS
+validate_er_thorax_vs_poi_MER_RHP,"r=0.9641, mean_diff=+2.58 deg, sd_diff=2.51 deg, med|d|=2.29 deg (n=328)",PASS
+validate_er_thorax_vs_poi_MER_LHP,"r=0.9715, mean_diff=+2.21 deg, sd_diff=2.54 deg, med|d|=2.18 deg (n=83)",PASS
+validate_er_thorax_vs_shoulder_angle_z_mer,"r=0.9671, med|d|=2.24 deg",PASS
+sample_counts,"pitches=411, pitchers=100 (78R/22L)",PASS
+split_half_sizes_seed17,"H1=50, H2=50",PASS
+decomp_between_pratt_and_lmg_sum_to_r2,"pratt_err=1.11e-16, lmg_err=1.11e-16, hat_id_err=8.97e-14",PASS
