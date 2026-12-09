@@ -1,0 +1,37 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_complete_and_range_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+bw_x_h_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+joint_angles_unique_pitch_time,True,PASS
+joint_angles_pitches_match_poi,411/411,PASS
+landmarks_unique_pitch_time,True,PASS
+landmarks_pitches_match_poi,411/411,PASS
+event_fp_ja_matches_poi,max|diff|=0.000000 s,PASS
+event_fp_lm_matches_poi,max|diff|=0.000000 s,PASS
+event_pkh_lm_matches_ja,max|diff|=0.000000 s,PASS
+event_ja_nearest_dt_ms,max=0.000 ms,PASS
+event_lm_nearest_dt_ms,max=0.000 ms,PASS
+pkh_fp_windows_valid,invalid=0,PASS
+pkh_fp_ja_no_nans,n_pitches_with_nan=0,PASS
+pkh_fp_lm_no_nans,n_pitches_with_nan=0,PASS
+lh_landmarks_distance_mirror_invariant,max|diff|=0.00e+00 m,PASS
+arm_length_full_vs_pkh_fp_diff_m,max|diff|=0.01999 m,PASS
+arm_length_pitch_med_vs_pooled_frame_med_m,"max|diff|=0.00856 m, max_within_dev=0.02136 m",PASS
+a3_poi_matches_joint_angles_fp_R_L,"max|diff| R=0.0000 deg, L=0.0000 deg",PASS
+a1_le_a3_within_tol,violations=0,PASS
+elbow_varus_sign_positive_R_L,"n=411/411, R=112.84/L=106.98 Nm (norm 0.669/0.646)",PASS
+shoulder_ir_sign_positive_R_L,"n=411/411, R=108.83/L=98.96 Nm (norm 0.647/0.589)",PASS
+arm_length_median_R_L_m,"R=0.672 m, L=0.660 m",PASS
+A1_min_elbow_flexion_pkh_fp_R_L,"n=411/411, R=27.097, L=29.309, range=[1.071, 101.434] deg",PASS
+A2_max_hand_shoulder_dist_norm_pkh_fp_R_L,"n=411/411, R=0.957, L=0.958, range=[0.574, 1.033] arm_len",PASS
+A3_elbow_flexion_fp_R_L,"n=411/411, R=101.020, L=108.137, range=[50.334, 137.982] deg",PASS
+a1_a2_inverse_coherence,"btw r=-0.948[-0.966,-0.917], wtn r=-0.652[-0.807,-0.475]",PASS
+desc_pitches_med_iqr,"A1=27.2[19.3]deg, A2=0.958[0.046], A3=102.4[23.6]deg, dur=630.6[118.0]ms, armLen=0.670[0.048]m",PASS
+ols_normal_eq_orthogonality,max|X^T r|=2.43e-12,PASS
+split_half_sizes_seed52,"H1=50, H2=50",PASS
