@@ -1,0 +1,11 @@
+section,mode,term,estimate,low,high,pitches,pitchers,stronger_partial_term,split_confirmed
+main,between,r_flexion_change_speed,0.009136651942689594,-0.20629632493990838,0.2084357541198779,411,100,partial_r_peak_flexion_velo_speed,False
+main,between,partial_r_flexion_change_speed,-0.01463568764463115,-0.21641443934016188,0.18318731636631871,411,100,partial_r_peak_flexion_velo_speed,False
+main,between,r_peak_flexion_velo_speed,-0.010868903119315721,-0.21617550410769892,0.18978525610509633,411,100,partial_r_peak_flexion_velo_speed,False
+main,between,partial_r_peak_flexion_velo_speed,-0.09990931747654468,-0.2904064279778836,0.08987575702808681,411,100,partial_r_peak_flexion_velo_speed,False
+main,within,r_flexion_change_speed,-0.008597773242580884,-0.09377787187395145,0.07560804531534038,411,100,partial_r_peak_flexion_velo_speed,False
+main,within,partial_r_flexion_change_speed,0.007030800103073318,-0.07792805989952349,0.08721094556082715,411,100,partial_r_peak_flexion_velo_speed,False
+main,within,r_peak_flexion_velo_speed,0.018332923734312934,-0.05640465619585893,0.08918085007090665,411,100,partial_r_peak_flexion_velo_speed,False
+main,within,partial_r_peak_flexion_velo_speed,0.016010405135677596,-0.06099449392545932,0.08574174591346437,411,100,partial_r_peak_flexion_velo_speed,False
+split_half,within_first,partial_r_peak_flexion_velo_speed,0.027981979189811115,-0.07572471203319414,0.12369816155234864,208,50,partial_r_peak_flexion_velo_speed,False
+split_half,within_check,partial_r_peak_flexion_velo_speed,0.0068284042187829385,-0.14289092728711286,0.14537509280460192,203,50,partial_r_peak_flexion_velo_speed,False
