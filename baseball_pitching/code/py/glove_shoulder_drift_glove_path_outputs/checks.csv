@@ -1,0 +1,42 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=31",PASS
+poi_session_pitch_unique,duplicates=0,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_integrity,"all_range_zero=True, all_n_eq_7=True, n_missing=0",PASS
+p_throws_valid_and_unique_per_session,"valid_set=True, unique_per_session=True",PASS
+poi_speed_positive_R_L,speed_med R=85.80/L=82.30 mph,PASS
+q8_landmarks_columns_present,all present,PASS
+q10_landmarks_columns_present,all present,PASS
+q10_peak_hand_csv_present,present,PASS
+q10_br_glove_abd_csv_present,present,PASS
+handedness_check_columns_present,all present,PASS
+landmarks_session_pitch_matches_poi,411 vs 411,PASS
+q10_peak_hand_unique_key,"rows=403, dup=0",PASS
+q10_glove_abd_unique_key,"rows=411, dup=0",PASS
+q10_peak_hand_matches_poi,"overlap=403/411, sess_ok=True, speed_ok=True",PASS
+q10_glove_abd_matches_poi,"overlap=411/411, sess_ok=True, speed_ok=True, fp_ok=True",PASS
+fp_poi_time_matches_landmarks,mismatches=0,PASS
+landmarks_fp_before_mer,violations=0,PASS
+landmarks_mer_before_br,violations=0,PASS
+landmarks_time_strictly_increasing,violations=0,PASS
+landmarks_median_dt_360hz_ms,2.8000 ms (expected 2.7778 ms),PASS
+landmarks_fp_snap_max_ms,0.0000 ms,PASS
+landmarks_mer_snap_max_ms,0.0000 ms,PASS
+landmarks_br_snap_max_ms,0.0000 ms,PASS
+raw_landmarks_handedness_unmirrored_at_BR,mismatches=0,PASS
+mirrored_M_diag_1_neg1_1_canonical_RH_at_BR,mismatches=0,PASS
+q8_fp_to_mid_window_valid,"valid=411/411, bad_win=0, max_step_err=0.078 ms",PASS
+q8_thorax_mid_vx_positive_R_L,"med R=+4.015, L=+3.824 m/s",PASS
+q8_gsh_vx_finite_plausible_R_L,"med R=+3.719, L=+3.455 m/s",PASS
+q8_fp_mer_ms_plausible_R_L,"med R=108.3, L=102.8 ms",PASS
+q8_thorax_mid_interp_linearity_max_err,2.220e-16,PASS
+q8_interp_vs_nearest_mid_r_diagnostic,r=0.9989 (n=411),INFO
+q10_fp_mer_path_window_valid,"valid=403/411, bad_win=0, max_step_err=0.078 ms",PASS
+q10_mirror_invariance_max_err,0.000e+00,PASS
+q10_path_ge_chord_triangle_ineq,violations=0,PASS
+q10_path_and_seg_len_positive_R_L,path med R=0.152/L=0.116 m; seg med R=0.104/L=0.101 m,PASS
+q10_peak_hand_positive_R_L,med R=25.55/L=24.31 m/s,PASS
+sample_counts,"pitches=411, pitchers=100 (78R/22L)",PASS
+split_half_sizes_seed31,"H1=50, H2=50, disjoint=True",PASS
+q8_within_partial_r_schur_vs_resid_err,0.000e+00,PASS
+q10_within_partial_r_schur_vs_resid_err,0.000e+00,PASS
