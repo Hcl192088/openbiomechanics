@@ -1,0 +1,29 @@
+section,metric,value,detail
+repro,n_pitches,411.0,411 expected
+repro,n_pitchers,100.0,100 expected
+repro,q54_max_abs_err,1.4210854715202004e-14,vs pelvis_slowing_downstream_outputs/per_pitch.csv
+repro,bm_q5_within_r_diff,2.7755575615628914e-17,est=+0.156161 ref=+0.156161
+repro,bm_q5_between_r_diff,8.326672684688674e-17,est=+0.231878 ref=+0.231878
+coverage,n_force_plate_pitches,403.0,"missing=8: 1370_1,2857_4,2919_2,2919_3,2919_4,2919_5,2923_1,2923_2"
+coverage,n_lead_hip_moment_pitches,411.0,missing=0; same_as_fp=False; ids=
+grf_validation,grf_z_peak_vs_poi_r,0.9999999999999998,lead_force_z 1080Hz max vs POI lead_grf_z_max
+grf_validation,grf_brake_pos_peak_vs_poi_r,1.0,neg_peak_r=0.0888; confirms +lead_force_x = posterior braking
+knee_validation,knee_ext_fp_br_vs_poi_r_all,0.9999999999999999,"R=1.0000, L=1.0000; confirms +lead_knee_angle_x = flexion"
+knee_validation,knee_ext_velo_peak_vs_poi_r_all,0.9453160311521411,"R=0.9408, L=0.9628, trace_med_r=1.0000"
+hip_validation,hip_gen_fp_br_vs_poi_r,0.9940553364905107,"abs_r=0.9997, pelvis_fp_err=0.0000deg, n=403"
+hip_validation,hip_stp_r_R,0.9959626946563848,"stp_signs=(-1, -1, -1), jfp_sign=1, rel_r=0.6959, rel_signs=(1, -1, -1), rel_diag_sign=+1, r_p=0.863, r_h=0.819, applied_ext_sign=+1"
+hip_validation,hip_stp_r_L,0.9962704605592804,"stp_signs=(-1, -1, 1), jfp_sign=1, rel_r=0.7520, rel_signs=(1, -1, 1), rel_diag_sign=+1, r_p=0.877, r_h=0.915, applied_ext_sign=+1"
+window,post_pelvis_end_ms_median,22.199999999999996,"IQR=[19.50, 25.00], range=[5.60, 41.70]"
+window,mer_ms_median,108.29999999999984,"IQR=[97.20, 119.40], range=[41.70, 183.30]"
+window,window_n_frames_360_median,9.0,"IQR=[8.00, 10.00], range=[3.00, 16.00]"
+candidate_desc,l1_lead_grf_z_impulse_bw_mean,0.027698491809387122,"n=403, SD=0.009, R_mean=0.028, L_mean=0.028"
+candidate_desc,l2_lead_grf_brake_impulse_bw_mean,0.015861188288829434,"n=403, SD=0.006, R_mean=0.016, L_mean=0.017"
+candidate_desc,l3_lead_knee_flexion_change_deg_mean,0.6434333333333333,"n=411, SD=3.772, R_mean=0.419, L_mean=1.531"
+candidate_desc,l4_lead_knee_ext_velo_peak_fp_br_deg_s_mean,345.7600729927008,"n=411, SD=146.516, R_mean=342.882, L_mean=357.132"
+candidate_desc,l5_lead_hip_ext_moment_mean_nm_mean,-20.27206929119475,"n=411, SD=78.904, R_mean=-22.816, L_mean=-10.217"
+split_seed49,selected_candidate,0.44779536742871606,"candidate=l1_lead_grf_z_impulse_bw, half1_pitchers=50, half2_pitchers=49, half1_pitches=210, half2_pitches=192"
+split_seed49_l1_lead_grf_z_impulse_bw,r_cand_slowing_confirmed,1.0,"all=+0.4478 [+0.3071,+0.5752] | h1=+0.5502 [+0.3735,+0.7056] | h2=+0.3294 [+0.1399,+0.5043] | same_sign=True, h2_ci_excl_0=True"
+split_seed49_l1_lead_grf_z_impulse_bw,r_cand_speed_given_slowing_confirmed,0.0,"all=-0.1107 [-0.2191,+0.0166] | h1=-0.1742 [-0.2642,-0.0716] | h2=+0.0376 [-0.1829,+0.2796] | same_sign=False, h2_ci_excl_0=False"
+split_seed49_l1_lead_grf_z_impulse_bw,r_cand_speed_confirmed,0.0,"all=-0.0323 [-0.1355,+0.0898] | h1=-0.1165 [-0.2238,-0.0071] | h2=+0.1174 [-0.1070,+0.3469] | same_sign=False, h2_ci_excl_0=False"
+split_seed49_l1_lead_grf_z_impulse_bw,r_slowing_speed_confirmed,1.0,"all=+0.1464 [+0.0273,+0.2616] | h1=+0.0523 [-0.0898,+0.1854] | h2=+0.2519 [+0.0709,+0.4097] | same_sign=True, h2_ci_excl_0=True"
+split_seed49_l1_lead_grf_z_impulse_bw,r_slowing_speed_given_cand_confirmed,1.0,"all=+0.1800 [+0.0587,+0.2965] | h1=+0.1403 [+0.0137,+0.2604] | h2=+0.2275 [+0.0196,+0.4051] | same_sign=True, h2_ci_excl_0=True"

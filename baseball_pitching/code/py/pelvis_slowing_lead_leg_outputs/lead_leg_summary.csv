@@ -1,0 +1,61 @@
+candidate,label,mode,sample,term,estimate,low,high,ci_excludes_0,pitches,pitchers,selected_for_split
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,all,r_cand_slowing,0.44779536742871606,0.30713104544538744,0.5752164694786227,True,402,99,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,all,r_cand_speed_given_slowing,-0.11066223675044434,-0.21914467880656202,0.01663836168057313,False,402,99,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,all,r_cand_speed,-0.032305947984912,-0.13546670863371793,0.08982206368956505,False,402,99,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,all,r_slowing_speed,0.14643849037204706,0.027290816364678814,0.2616227379936987,True,402,99,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,all,r_slowing_speed_given_cand,0.1800497506562696,0.05870849959583574,0.2965121618875607,True,402,99,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",between,all,r_cand_slowing,0.429909731710206,0.290283882125886,0.5766265401560606,True,403,100,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",between,all,r_cand_speed_given_slowing,0.06531110068413111,-0.15326217422726493,0.2747178572223896,False,403,100,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",between,all,r_cand_speed,0.15496879785038328,-0.05196386722635553,0.35007227847886063,False,403,100,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",between,all,r_slowing_speed,0.22688248796760077,0.025293500160581066,0.3933656446503652,True,403,100,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",between,all,r_slowing_speed_given_cand,0.17967068645892348,-0.029249139683365146,0.35395868322350826,False,403,100,True
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",within,all,r_cand_slowing,0.3134553580674762,0.17352775100838808,0.45651833193848695,True,402,99,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",within,all,r_cand_speed_given_slowing,-0.05080971168895146,-0.1613459080331908,0.08081811503063144,False,402,99,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",within,all,r_cand_speed,-0.0018269865260843146,-0.10563995139529699,0.12264786681648594,False,402,99,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",within,all,r_slowing_speed,0.14643849037204706,0.027290816364678814,0.2616227379936987,True,402,99,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",within,all,r_slowing_speed_given_cand,0.1548135633000723,0.0304500016872732,0.27265573104543606,True,402,99,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",between,all,r_cand_slowing,0.35209801877232677,0.15512646228395652,0.5397375798927337,True,403,100,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",between,all,r_cand_speed_given_slowing,0.1597876639117798,-0.028187184431617544,0.33721183193278037,False,403,100,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",between,all,r_cand_speed,0.22554015327822546,0.033920092280057344,0.39983320459131483,True,403,100,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",between,all,r_slowing_speed,0.22688248796760077,0.025293500160581066,0.3933656446503652,True,403,100,False
+l2_lead_grf_brake_impulse_bw,"L2 Lead Braking GRF Impulse / BW (Posterior -x (+), BW*s)",between,all,r_slowing_speed_given_cand,0.1617269661231019,-0.054830388206724555,0.33185554539722745,False,403,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",within,all,r_cand_slowing,0.21315706234647835,0.02999958563177594,0.3608161273114521,True,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",within,all,r_cand_speed_given_slowing,0.019310882863002563,-0.10639861287391116,0.14265511226303773,False,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",within,all,r_cand_speed,0.05192252890076895,-0.061268518805927714,0.1638371896190804,False,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",within,all,r_slowing_speed,0.15616146808554873,0.042655425010904656,0.2639377974884891,True,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",within,all,r_slowing_speed_given_cand,0.1487073948505389,0.031961099428722196,0.26727308558673346,True,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",between,all,r_cand_slowing,0.09902429557564825,-0.11391842557075552,0.29538501778980814,False,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",between,all,r_cand_speed_given_slowing,-0.14726145481590341,-0.3171008868685323,0.029978261025001337,False,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",between,all,r_cand_speed,-0.1195822720007685,-0.28681864445457617,0.04812566912116043,False,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",between,all,r_slowing_speed,0.23187753088710247,0.03398487477813202,0.3982761323935892,True,411,100,False
+l3_lead_knee_flexion_change_deg,"L3 Lead Knee Angle X Change (Flexion (+)/Extension (-), deg)",between,all,r_slowing_speed_given_cand,0.24669306992031337,0.04101923982075558,0.41441533922340434,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",within,all,r_cand_slowing,0.038695365915441954,-0.08652021680128605,0.16013449923608353,False,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",within,all,r_cand_speed_given_slowing,0.05788883005439863,-0.0415403426439901,0.16251241734299096,False,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",within,all,r_cand_speed,0.06317852472186188,-0.03809901193065845,0.1692685732677684,False,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",within,all,r_slowing_speed,0.15616146808554873,0.042655425010904656,0.2639377974884891,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",within,all,r_slowing_speed_given_cand,0.1541398981012382,0.03712580010467028,0.26490890393017374,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",between,all,r_cand_slowing,0.06465706557803806,-0.11221220976499956,0.23391908605524678,False,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",between,all,r_cand_speed_given_slowing,0.21770639966551056,0.05376806351215645,0.3931005454615498,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",between,all,r_cand_speed,0.22632220418756263,0.06709260904227862,0.3980076099528885,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",between,all,r_slowing_speed,0.23187753088710247,0.03398487477813202,0.3982761323935892,True,411,100,False
+l4_lead_knee_ext_velo_peak_fp_br_deg_s,"L4 Lead Knee Ext Velo Peak FP->BR (Extension (+)/Flexion (-), deg/s)",between,all,r_slowing_speed_given_cand,0.22349896965652752,0.013399188561559947,0.3960415556529014,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",within,all,r_cand_slowing,-0.08646107688298282,-0.2025512122550394,0.04852556254799427,False,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",within,all,r_cand_speed_given_slowing,-0.14185942639449947,-0.24183169110242564,-0.028609309252496776,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",within,all,r_cand_speed,-0.1530962048324109,-0.25379006078228905,-0.0463234879108842,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",within,all,r_slowing_speed,0.15616146808554873,0.042655425010904656,0.2639377974884891,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",within,all,r_slowing_speed_given_cand,0.14517324238599838,0.03406497114646824,0.2500686856740377,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",between,all,r_cand_slowing,-0.07946893274593808,-0.2632094955709859,0.11641176168451693,False,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",between,all,r_cand_speed_given_slowing,0.043111649520508666,-0.1186434480517735,0.21712432140493168,False,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",between,all,r_cand_speed,0.023376949861546304,-0.13635664338550096,0.1974716193330171,False,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",between,all,r_slowing_speed,0.23187753088710247,0.03398487477813202,0.3982761323935892,True,411,100,False
+l5_lead_hip_ext_moment_mean_nm,"L5 Lead Hip Moment X Mean (Extension (+)/Flexion (-), N*m)",between,all,r_slowing_speed_given_cand,0.23454093686301006,0.03654846679575627,0.4011408749527519,True,411,100,False
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half1,r_cand_slowing,0.5502244408302618,0.3735284071056016,0.7055756656399814,True,210,50,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half1,r_cand_speed_given_slowing,-0.17421214196079898,-0.2642493264346103,-0.07164024921240272,True,210,50,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half1,r_cand_speed,-0.1165003123332145,-0.2238386305558283,-0.007062957960876019,True,210,50,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half1,r_slowing_speed,0.052289115110189244,-0.0897712473004933,0.18542191106200778,False,210,50,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half1,r_slowing_speed_given_cand,0.14034257745119086,0.013650623344402816,0.260382853335431,True,210,50,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half2,r_cand_slowing,0.3293776785259239,0.13993013258672796,0.5043329772373928,True,192,49,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half2,r_cand_speed_given_slowing,0.037614128593298886,-0.18292236030840753,0.279590794115568,False,192,49,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half2,r_cand_speed,0.11735541471075235,-0.10697057332894697,0.3468658884393132,False,192,49,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half2,r_slowing_speed,0.251947579774894,0.07087710879664647,0.40965812474603147,True,192,49,True
+l1_lead_grf_z_impulse_bw,"L1 Lead Vertical GRF Impulse / BW (Superior (+), BW*s)",within,half2,r_slowing_speed_given_cand,0.22747070455842477,0.0196496783891034,0.4051244831354204,True,192,49,True
