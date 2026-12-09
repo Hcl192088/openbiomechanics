@@ -1,0 +1,37 @@
+﻿record_type,category,name,value,ok,note
+check,stats,bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=42",True,
+check,base,session_from_id_matches,True,True,
+check,base,n_pitches_base,411,True,
+check,base,pitcher_single_handedness,100,True,
+check,base,n_pitchers_total_R_L,100 (78R/22L),True,
+check,base,poi_matches_base,411,True,
+check,columns,joint_angles_matches_base,411,True,
+check,columns,joint_velos_matches_base,411,True,
+check,align,event_time_base_vs_angles_s,0.000000,True,
+check,align,event_time_base_vs_velos_s,0.000000,True,
+check,align,event_align_angles_360hz_s,0.000000,True,
+check,align,event_align_velos_360hz_s,0.000000,True,
+check,align,angle_vs_velo_time_grid_s,0.000000,True,
+check,window,w1_window_bounds,"oob_w1=0, w1_end>BR=0",True,
+check,sanity,pelvis_acc_grad_vs_secant_w1,"n=411, r=0.99987",True,
+check,sign,angle_z_no_wrap_jump_deg,"max_pel_step=3.55, max_tor_step=5.04",True,
+check,sign,pelvis_fp_vs_pelvis_rotation_fp,"R:r=1.00000(med|d|=0.000), L:r=1.00000(med|d|=0.000)",True,
+check,sign,torso_fp_vs_torso_rotation_fp,"R:r=1.00000(med|d|=0.000), L:r=1.00000(med|d|=0.000)",True,
+check,sign,torso_angle_z_closed_neg_vs_poi,"R_med=-38.0deg, L_med=-36.5deg, vs_POI_min r=0.99958",True,
+check,sign,pelvis_angle_z_closed_to_open,"R:-38.5->+108.7deg, L:-36.5->+103.9deg, rise>20deg=411/411",True,
+check,sign,torso_angle_z_closed_to_open,"R:-38.0->+121.0deg, L:-36.5->+115.1deg, rise>20deg=411/411",True,
+check,sign,d_angle_z_dt_vs_velo_z_pos,"pel_med_r(R/L)=0.9969/0.9980, tor_med_r(R/L)=0.9943/0.9950",True,Positive correlation confirms +angle_z and +velo_z share the same closed->open direction
+check,cross_check,d2_matches_base_A2_peak_lag,"max|d_pel_t|=0.00e+00s, max|d_tor_t|=0.00e+00s, max|d_D2-A2|=1.42e-14ms",True,
+check,cross_check,pelvis_velo_pk_vs_max_pelvis_rotational_velo,"r=1.00000, med|d|=0.000deg/s",True,
+check,cross_check,torso_velo_pk_vs_max_torso_rotational_velo,"r=1.00000, med|d|=0.000deg/s",True,
+check,cross_check,d2_vs_poi_timing_peak_ms,"r=1.00000, med|d|=0.000ms",True,
+check,coverage,definition_missing_pitches,"d1_wait_angle_10_ms=0, d1_wait_angle_20_ms=0, d2_wait_peak_ms=0, d3_wait_abs200_ms=0, w1_pelvis_acc_z_mean=0",True,
+check,diagnostics,d1_min_angle_diagnostics,"pel_min_at_pkh=63, tor_min_at_pkh=32, pel_min>=pk=0, tor_min>=pk=0",True,
+check,diagnostics,d3_already_above_200dps_at_pkh,"pel=0, tor=0",True,
+check,nan_interp,isolated_nan_interp_or_edge_fill,"pelvis_velo_z:1f/1p, torso_velo_z:1f/1p",True,
+metric_summary,D1_angle_10deg,d1_wait_angle_10_ms,"n=411p/100a | pitcher_mean=193.47+/-105.03 | med=186.10 [IQR 94.50,275.00] | R/L_med=+187.50/+169.50",True,D1 Angle-Based Wait (+10 deg from PKH->BR Min): Torso t10 minus Pelvis t10 (ms; + = torso reaches +10 deg after pelvis; angle_z open (+)/closed (-))
+metric_summary,D1_angle_20deg_sens,d1_wait_angle_20_ms,"n=411p/100a | pitcher_mean=159.42+/-92.38 | med=161.10 [IQR 72.20,231.95] | R/L_med=+163.85/+158.40",True,D1 Sensitivity (+20 deg from PKH->BR Min): Torso t20 minus Pelvis t20 (ms; + = torso reaches +20 deg after pelvis; angle_z open (+)/closed (-))
+metric_summary,D2_peak_velo,d2_wait_peak_ms,"n=411p/100a | pitcher_mean=13.04+/-19.00 | med=8.30 [IQR 0.00,16.70] | R/L_med=+8.30/+8.30",True,D2 Peak-Based Wait: Torso Velo Z Peak Time minus Pelvis Velo Z Peak Time in PKH->BR (ms; + = torso peaks after pelvis; velo_z toward home (+)/away (-))
+metric_summary,D3_abs_200dps,d3_wait_abs200_ms,"n=411p/100a | pitcher_mean=38.26+/-52.21 | med=25.00 [IQR 16.60,36.10] | R/L_med=+25.00/+25.00",True,D3 Fixed-Threshold Onset Wait (>200 deg/s): Torso t200 minus Pelvis t200 in PKH->BR (ms; + = torso crosses 200 deg/s after pelvis; velo_z toward home (+)/away (-))
+metric_summary,reference,A3_onset_lag_pct_pel_br,"n=411p/100a | pitcher_mean=25.85+/-18.40 | med=18.53 [IQR 11.82,35.66] | R/L_med=+18.90/+16.64",True,(Torso Onset - Pelvis Onset) as % of Pelvis Onset->BR (%; + = longer torso wait; 20%-of-peak onset)
+metric_summary,reference,w1_pelvis_acc_z_mean,"n=411p/100a | pitcher_mean=4251.96+/-2621.91 | med=4813.05 [IQR 1539.71,6517.09] | R/L_med=+4510.76/+5365.28",True,"W1 [PelOn, +50ms] Mean d(pelvis_velo_z)/dt: Pelvis Axial Angular Acceleration Toward Home (+) (deg/s^2)"
