@@ -1,0 +1,63 @@
+﻿record_type,category,name,value,ok,note
+check,stats,bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=41",True,
+check,base,session_from_id_matches,True,True,
+check,base,n_pitches_base,411,True,
+check,base,pitcher_single_handedness,100,True,
+check,base,n_pitchers_total_R_L,100 (78R/22L),True,
+check,base,a1_matches_onset_duration_ms,0.000000,True,
+check,base,metadata_matches_base,411,True,
+check,base,mass_all_finite_pos,True,True,
+check,base,poi_matches_base,411,True,
+check,window,fixed_window_diagnostics,"W1_end>FP=11, W1_end>BR=0, W2_start<PKH=0, neg_lag=1",True,"W1=[pel_on, pel_on+50ms], W2=[fp-150ms, fp-50ms]; independent of torso_onset_time"
+check,columns,force_plate_coverage,"403/411 pitches (missing=8, extra=0)",True,
+check,columns,joint_velos_matches_base,411,True,
+check,columns,joint_angles_matches_base,411,True,
+check,moments,stp_merge_lossless,247709/247709,True,
+check,moments,rear_hip_stp_sign_fixed_R,"s=(-1, 1, -1), jsign=1, r=0.99905, mae=9.085W",True,Fixed pelvis-aligned sign vector s from analyze_torso_wait_sources.py validated without refitting
+check,moments,rear_hip_stp_sign_fixed_L,"s=(-1, 1, 1), jsign=1, r=0.99915, mae=8.781W",True,Fixed pelvis-aligned sign vector s from analyze_torso_wait_sources.py validated without refitting
+check,window,fixed_window_out_of_bounds,"fp_w1=0, fp_w2=0, mom_w1=0, mom_w2=0, vel_w1=0, vel_w2=0, ang_w1=0, ang_w2=0",True,
+check,moments,rear_hip_pre_fp_coverage,"pre_fp=411/411, all_nan=0",True,
+check,align,force_plate_monotone_time,403/403,True,
+check,align,event_align_fp_1080hz_s,0.000000,True,
+check,align,event_time_base_vs_fp_s,0.000000,True,
+check,toe_off,rear_toe_off_5bw_coverage,"valid=387/403, preFP=23, missing_by_br=16",True,
+check,toe_off,toe_off_5bw_vs_10bw_sens,"n=387, r_pel=0.9984, r_fp=0.9886, med(5%-10%)=+6.5ms",True,
+check,align,event_time_base_vs_velos_s,0.000000,True,
+check,align,event_align_velos_360hz_s,0.000000,True,
+check,sanity,pelvis_acc_grad_vs_secant_w1,"n=411, r=0.99987",True,
+check,sanity,pelvis_acc_grad_vs_secant_w2,"n=411, r=0.99968",True,
+check,align,event_time_base_vs_angles_s,0.000000,True,
+check,align,event_align_angles_360hz_s,0.000000,True,
+check,align,event_align_moments_360hz_s,0.000000,True,
+check,align,event_time_base_vs_moments_s,0.000000,True,
+check,sign,rear_force_x_vs_rear_grf_x_max,"R:r=1.00000(med|d|=0.00N), L:r=1.00000(med|d|=0.00N)",True,
+check,sign,rear_force_y_vs_rear_grf_y_max,"R:r=1.00000(med|d|=0.00N), L:r=1.00000(med|d|=0.00N), L_neg_r=0.0042",True,
+check,sign,rear_force_z_vs_rear_grf_z_max,"R:r=1.00000(med|d|=0.00N), L:r=1.00000(med|d|=0.00N)",True,
+check,sign,torso_angle_z_closed_neg,"R_med=-38.0deg, L_med=-36.5deg, vs_POI_min r=0.99958",True,
+check,sign,glove_shoulder_angle_x_vs_poi,"+HorizAb(matches_POI), r=1.000000 (R=1.00000, L=1.00000), med|d|=0.0000",True,
+check,nan_interp,isolated_nan_interp_or_edge_fill,pelvis_velo_z:1f/1p,True,
+candidate_summary,W1_1_rear_grf,w1_rear_grf_ap_bw,n=403p/100a | pitcher_mean=0.513+/-0.251 | R/L_med=+0.540/+0.562,True,"W1 [PelOn, +50ms] Mean Rear Force X / BW: Push-Off Anterior Toward Home (+)/Posterior (-) (BW, 1080 Hz)"
+candidate_summary,W1_1_rear_grf,w1_rear_grf_ml_bw,n=403p/100a | pitcher_mean=-0.032+/-0.084 | R/L_med=-0.047/+0.030,True,"W1 [PelOn, +50ms] Mean Rear Force Y / BW: Lateral (+)/Medial (-) Push-Off (BW, 1080 Hz; checked vs POI)"
+candidate_summary,W1_1_rear_grf,w1_rear_grf_v_bw,n=403p/100a | pitcher_mean=0.859+/-0.299 | R/L_med=+0.871/+0.901,True,"W1 [PelOn, +50ms] Mean Rear Force Z / BW: Superior/Vertical (+) (BW, 1080 Hz)"
+candidate_summary,W1_1_rear_grf,w1_rear_toe_off_rel_pel_ms,n=387p/99a | pitcher_mean=210.022+/-116.684 | R/L_med=+168.500/+159.200,True,W1 Rear-Foot Toe-Off (<5% BW after PKH->BR Peak rear_force_z) minus Pelvis Onset (ms; + = toe-off after pelvis onset)
+candidate_summary,W1_2_rear_hip_moment,w1_rear_hip_mom_x,n=411p/100a | pitcher_mean=-121.095+/-65.207 | R/L_med=-123.946/-137.328,True,"W1 [PelOn, +50ms] Mean Pelvis-Aligned Rear Hip Moment X (s_x * rear_hip_pelvis_moment_x) (Nm; + = anterior pelvic tilt dir, fixed STP signs)"
+candidate_summary,W1_2_rear_hip_moment,w1_rear_hip_mom_y,n=411p/100a | pitcher_mean=162.894+/-105.344 | R/L_med=+182.884/+202.325,True,"W1 [PelOn, +50ms] Mean Pelvis-Aligned Rear Hip Moment Y (s_y * rear_hip_pelvis_moment_y) (Nm; + = throwing-side hip hike dir, fixed STP signs)"
+candidate_summary,W1_2_rear_hip_moment,w1_rear_hip_mom_z,n=411p/100a | pitcher_mean=88.206+/-52.793 | R/L_med=+81.272/+95.749,True,"W1 [PelOn, +50ms] Mean Pelvis-Aligned Rear Hip Moment Z (s_z * rear_hip_pelvis_moment_z) (Nm; + = pelvis axial rotation torque toward home plate, fixed R/L STP signs)"
+candidate_summary,W1_3_pelvis_drive,w1_pelvis_acc_z_mean,n=411p/100a | pitcher_mean=4251.959+/-2621.908 | R/L_med=+4510.763/+5365.280,True,"W1 [PelOn, +50ms] Mean d(pelvis_velo_z)/dt: Pelvis Axial Angular Acceleration Toward Home (+) (deg/s^2)"
+candidate_summary,W1_3_pelvis_drive,w1_pelvis_velo_z_mean,n=411p/100a | pitcher_mean=265.042+/-79.799 | R/L_med=+266.365/+285.787,True,"W1 [PelOn, +50ms] Mean Pelvis Velo Z: Axial Rotation Velocity Toward (+)/Away (-) from Home Plate (deg/s)"
+candidate_summary,W1_3_pelvis_drive,w1_pelvis_velo_z_at_pel50,n=411p/100a | pitcher_mean=369.194+/-144.519 | R/L_med=+380.677/+420.748,True,W1 Pelvis Velo Z at Pelvis Onset + 50 ms: Axial Rotation Velocity Toward (+)/Away (-) from Home Plate (deg/s)
+candidate_summary,W1_4_torso_counter_rot,w1_torso_min,n=411p/100a | pitcher_mean=-37.868+/-9.562 | R/L_med=-37.969/-36.492,True,"W1 Min Torso Angle Z in [PKH, PelOn+50ms]: Axial Rotation Toward (+)/Away (-) from Home Plate (deg; closed = -)"
+candidate_summary,W1_4_torso_counter_rot,w1_torso_at_pelvis_onset,n=411p/100a | pitcher_mean=-31.779+/-9.945 | R/L_med=-31.673/-31.628,True,W1 Torso Angle Z at Pelvis Onset: Axial Rotation Toward (+)/Away (-) from Home Plate (deg; closed = -)
+candidate_summary,W1_5_glove_arm,w1_glove_sh_ha_rate,n=411p/100a | pitcher_mean=263.836+/-155.905 | R/L_med=+268.825/+366.372,True,"W1 [PelOn, +50ms] Rate of Glove Shoulder Angle X ((end - start) / dt): Horizontal Ab (+)/Adduction (-) Rate (deg/s; sign verified vs POI)"
+candidate_summary,W2_1_rear_grf,w2_rear_grf_ap_bw,n=403p/100a | pitcher_mean=0.630+/-0.209 | R/L_med=+0.677/+0.672,True,"W2 [FP-150ms, FP-50ms] Mean Rear Force X / BW: Push-Off Anterior Toward Home (+)/Posterior (-) (BW, 1080 Hz)"
+candidate_summary,W2_1_rear_grf,w2_rear_grf_ml_bw,n=403p/100a | pitcher_mean=-0.032+/-0.070 | R/L_med=-0.033/-0.003,True,"W2 [FP-150ms, FP-50ms] Mean Rear Force Y / BW: Lateral (+)/Medial (-) Push-Off (BW, 1080 Hz; checked vs POI)"
+candidate_summary,W2_1_rear_grf,w2_rear_grf_v_bw,n=403p/100a | pitcher_mean=0.905+/-0.228 | R/L_med=+0.926/+0.946,True,"W2 [FP-150ms, FP-50ms] Mean Rear Force Z / BW: Superior/Vertical (+) (BW, 1080 Hz)"
+candidate_summary,W2_1_rear_grf,w2_rear_toe_off_rel_fp_ms,n=387p/99a | pitcher_mean=47.026+/-45.150 | R/L_med=+50.000/+59.200,True,W2 Rear-Foot Toe-Off (<5% BW after PKH->BR Peak rear_force_z) minus FP (fp_poi_time) (ms; + = toe-off after FP)
+candidate_summary,W2_2_rear_hip_moment,w2_rear_hip_mom_x,n=411p/100a | pitcher_mean=-126.776+/-66.992 | R/L_med=-126.704/-138.999,True,"W2 [FP-150ms, FP-50ms] Mean Pelvis-Aligned Rear Hip Moment X (s_x * rear_hip_pelvis_moment_x) (Nm; + = anterior pelvic tilt dir, fixed STP signs)"
+candidate_summary,W2_2_rear_hip_moment,w2_rear_hip_mom_y,n=411p/100a | pitcher_mean=193.246+/-69.747 | R/L_med=+196.750/+188.665,True,"W2 [FP-150ms, FP-50ms] Mean Pelvis-Aligned Rear Hip Moment Y (s_y * rear_hip_pelvis_moment_y) (Nm; + = throwing-side hip hike dir, fixed STP signs)"
+candidate_summary,W2_2_rear_hip_moment,w2_rear_hip_mom_z,n=411p/100a | pitcher_mean=79.380+/-47.364 | R/L_med=+70.406/+103.479,True,"W2 [FP-150ms, FP-50ms] Mean Pelvis-Aligned Rear Hip Moment Z (s_z * rear_hip_pelvis_moment_z) (Nm; + = pelvis axial rotation torque toward home plate, fixed R/L STP signs)"
+candidate_summary,W2_3_pelvis_drive,w2_pelvis_acc_z_mean,n=411p/100a | pitcher_mean=3476.710+/-1142.023 | R/L_med=+3364.509/+3823.257,True,"W2 [FP-150ms, FP-50ms] Mean d(pelvis_velo_z)/dt: Pelvis Axial Angular Acceleration Toward Home (+) (deg/s^2)"
+candidate_summary,W2_3_pelvis_drive,w2_pelvis_velo_z_mean,n=411p/100a | pitcher_mean=192.730+/-84.096 | R/L_med=+188.033/+202.447,True,"W2 [FP-150ms, FP-50ms] Mean Pelvis Velo Z: Axial Rotation Velocity Toward (+)/Away (-) from Home Plate (deg/s)"
+candidate_summary,W2_4_torso_counter_rot,w2_torso_min,n=411p/100a | pitcher_mean=-37.930+/-9.575 | R/L_med=-38.034/-36.492,True,"W2 Min Torso Angle Z in [PKH, FP-50ms]: Axial Rotation Toward (+)/Away (-) from Home Plate (deg; closed = -)"
+candidate_summary,W2_4_torso_counter_rot,w2_torso_at_start,n=411p/100a | pitcher_mean=-29.158+/-10.673 | R/L_med=-28.477/-28.833,True,W2 Torso Angle Z at FP - 150 ms: Axial Rotation Toward (+)/Away (-) from Home Plate (deg; closed = -)
+candidate_summary,W2_5_glove_arm,w2_glove_sh_ha_rate,n=411p/100a | pitcher_mean=364.645+/-122.346 | R/L_med=+374.164/+341.408,True,"W2 [FP-150ms, FP-50ms] Rate of Glove Shoulder Angle X ((end - start) / dt): Horizontal Ab (+)/Adduction (-) Rate (deg/s; sign verified vs POI)"
