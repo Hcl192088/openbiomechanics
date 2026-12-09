@@ -1,0 +1,39 @@
+﻿check,value,status
+bootstrap_and_split_config,"N_BOOT=2000, BOOT_SEED=0, SPLIT_SEED=22",PASS
+torso_forward_tilt_excluded_and_12_candidates,"n_candidates=12, torso_tilt_excluded=True",PASS
+geom_session_pitch_unique,True,PASS
+geom_session_matches_prefix,True,PASS
+p_throws_unique_per_session,True,PASS
+layback_lab_complete_and_positive_R_L,"n=411/411, med R=152.60, L=153.29 deg",PASS
+shoulder_abduction_mer_positive_R_L_vs_readme_note,"MER med R=89.12, L=91.74 deg (Abduction (+); README table reversed)",PASS
+geom_lm_mer_snap_max_ms,0.0000,PASS
+mer_time_within_fp_br_window,outside=0,PASS
+poi_session_pitch_unique,True,PASS
+poi_session_matches_prefix,True,PASS
+fp_poi_range_ms_zero,True,PASS
+geom_matches_poi_pitch_set,"geom=411, poi=411, equal=True",PASS
+geom_poi_columns_exact_match,True,PASS
+geom_mer_angle_vs_poi_elbow_flexion_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+geom_mer_angle_vs_poi_torso_lateral_tilt_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+geom_mer_angle_vs_poi_torso_rotation_mer,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg (n=411)",PASS
+meta_session_pitch_unique,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+meta_height_mass_complete_positive,True,PASS
+height_mass_constant_within_session,True,PASS
+joint_velos_session_pitch_matches_poi,411 vs 411,PASS
+joint_velos_event_times_match_geom,"fp_mis=0, mer_mis=0, br_mis=0",PASS
+joint_velos_mer_snap_max_ms,0.0000,PASS
+validate_torso_velo_z_peak_vs_poi,"r=1.000000 (R=1.000000, L=1.000000), med|d|=0.0000 deg/s (n=411); hit_fp=0, hit_br=0, nan_win=0",PASS
+torso_velo_z_mer_complete_and_same_sign_R_L,"n=411/411, med R=687.3, L=639.1 deg/s",PASS
+landmarks_session_pitch_matches_poi,411 vs 411,PASS
+landmarks_event_times_match_geom,"fp_mis=0, mer_mis=0, br_mis=0",PASS
+landmarks_mer_snap_max_ms,0.0000,PASS
+raw_landmarks_handedness_unmirrored_at_BR,mismatches=0,PASS
+mirrored_M_diag_1_neg1_1_canonical_RH_at_BR,mismatches=0,PASS
+humerus_elevation_cos_matches_geom_u_lab_proj_norm,"n=411/411, max|cos(elev)-u_lab_proj_norm|=2.220e-16",PASS
+humerus_elevation_lab_mer_range_and_R_L,"med R=+23.00, L=+23.77 deg; range=[-6.2, +52.7] deg; min_len=0.307 m; h_y>=0=0",PASS
+bh_screen_between_n_candidates,"m=12, bh_sig(q<0.05)=4 (['humerus_elevation_lab_mer_deg', 'torso_lateral_tilt_mer', 'torso_rotation_mer', 'fp_to_mer_duration_ms'])",PASS
+split_half_sizes_seed22,"H1=50, H2=50",PASS
+multivariable_ols_orthogonality,"k=4, n=100, max|X0'e|=2.61e-12",PASS
+lopo_cv_hat_matrix_identity,"folds=100/100, max_err=6.48e-14",PASS
