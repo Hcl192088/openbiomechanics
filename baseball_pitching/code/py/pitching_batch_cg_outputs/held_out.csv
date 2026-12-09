@@ -1,0 +1,3 @@
+cutoff_hz,filter_velocity,velocity_offset_frames,split,hand,pitchers,pitches,frames,nrmse,r,passed
+20,True,0,held_out,L,11,42,561,0.14265024751721103,0.9842656288435452,False
+20,True,0,held_out,R,39,163,2140,0.12565317851424376,0.985215775681209,False
