@@ -1,0 +1,17 @@
+pair,x,y,level,split,n_pitches,n_pitchers,r,ci_lo,ci_hi,p_value
+pre_ms_abs_J_kg__vs__post_ms_pos_J_kg,pre_ms_abs_J_kg,post_ms_pos_J_kg,between,full,403,100,0.004255810613668748,-0.24388135841507022,0.1882673148328176,0.9664801800506476
+pre_ms_abs_J_kg__vs__post_ms_pos_J_kg,pre_ms_abs_J_kg,post_ms_pos_J_kg,within,full,402,99,0.036491811070816615,-0.002050194314434101,0.10032184864762039,0.46562049858266563
+pre_ms_abs_J_kg__vs__post_ms_pos_J_kg,pre_ms_abs_J_kg,post_ms_pos_J_kg,within,half1,205,50,0.07994468735632493,-0.04176691811739719,0.16712418254921754,0.2545116139706476
+pre_ms_abs_J_kg__vs__post_ms_pos_J_kg,pre_ms_abs_J_kg,post_ms_pos_J_kg,within,half2,197,49,0.022920337405270667,-0.029730231864811812,0.0984776154455555,0.749198011246541
+pre_ms_abs_J_kg__vs__pitch_speed_mph,pre_ms_abs_J_kg,pitch_speed_mph,between,full,403,100,0.11815408543764844,-0.0982328514533915,0.2954364152038343,0.241682301729658
+pre_ms_abs_J_kg__vs__pitch_speed_mph,pre_ms_abs_J_kg,pitch_speed_mph,within,full,402,99,-0.06932473085470177,-0.13943921587439967,0.042247790616318975,0.16535096449400916
+pre_ms_abs_J_kg__vs__pitch_speed_mph,pre_ms_abs_J_kg,pitch_speed_mph,within,half1,205,50,0.001292008231168339,-0.09951210739977563,0.0780883968875893,0.9853312120001773
+pre_ms_abs_J_kg__vs__pitch_speed_mph,pre_ms_abs_J_kg,pitch_speed_mph,within,half2,197,49,-0.11434361837153081,-0.21521762126220692,0.08901219705604273,0.10961458877790453
+post_ms_pos_J_kg__vs__pitch_speed_mph,post_ms_pos_J_kg,pitch_speed_mph,between,full,403,100,0.2149905959992177,0.017618862181450135,0.4049642861945695,0.03170883076345895
+post_ms_pos_J_kg__vs__pitch_speed_mph,post_ms_pos_J_kg,pitch_speed_mph,within,full,402,99,0.10604689112361863,0.043310056587356885,0.22018392599640887,0.03353576755711542
+post_ms_pos_J_kg__vs__pitch_speed_mph,post_ms_pos_J_kg,pitch_speed_mph,within,half1,205,50,0.10628049983004101,-0.020480914410411603,0.2604864305407621,0.12934262576185868
+post_ms_pos_J_kg__vs__pitch_speed_mph,post_ms_pos_J_kg,pitch_speed_mph,within,half2,197,49,0.11172925895769223,0.04484953435753434,0.2875428569653591,0.1180259151440444
+max_sep_deg__vs__pitch_speed_mph,max_sep_deg,pitch_speed_mph,between,full,403,100,0.29501430648319216,0.08106830346924203,0.4947027406143242,0.0028856041743639572
+max_sep_deg__vs__pitch_speed_mph,max_sep_deg,pitch_speed_mph,within,full,402,99,0.057662341692971776,-0.032992699297385956,0.1505111874246606,0.24871086547459714
+max_sep_deg__vs__pitch_speed_mph,max_sep_deg,pitch_speed_mph,within,half1,205,50,0.08220457584895678,-0.05840387154217941,0.20373194983545917,0.24128630364871825
+max_sep_deg__vs__pitch_speed_mph,max_sep_deg,pitch_speed_mph,within,half2,197,49,0.028493702497675025,-0.09948727061938241,0.1638512054009733,0.691025447021495
