@@ -1,0 +1,18 @@
+﻿check,value,status
+session_from_session_pitch_matches_poi_session,True,PASS
+n_pitches_poi,411,PASS
+n_pitches_joint_angles_matches_poi,411,PASS
+fp_poi_time_poi_vs_angles_max_abs_diff_s,0.000000,PASS
+fp_poi_time_max_dist_to_sample_s,0.000000,PASS
+event_order_fp_outside_pkh_br,0,PASS
+sep_max_vs_poi_max_rotation_hss,"r=1.000000, med|diff|=0.0000deg, max|diff|=0.0000deg",PASS
+sep_fp_vs_poi_rotation_hss_fp,"r=1.000000, max|diff|=0.0000deg",PASS
+pitches_with_dt_max_br_le_0,0,PASS
+opening_rate_nan_and_window_ms,"nan=0, dt_range=[50.00,50.00]ms, before_pkh=0",PASS
+opening_rate_secant_vs_step_diff_r,0.999997,PASS
+handedness_R_sep_and_close_sign,"n=328, med_max=33.3deg, med_fp=30.8deg, med_close=196.5deg/s",PASS
+handedness_L_sep_and_close_sign,"n=83, med_max=30.2deg, med_fp=26.1deg, med_close=198.1deg/s",PASS
+fp_br_window_max_at_fp_count,341/411,PASS
+pitcher_single_handedness,100,PASS
+n_pitchers_total_R_L,100 (78R/22L),PASS
+replicate_avg_close_r_between_vs_0.4352,0.4352,PASS
