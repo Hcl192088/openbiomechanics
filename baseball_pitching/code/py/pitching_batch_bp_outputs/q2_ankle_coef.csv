@@ -1,0 +1,5 @@
+model,mode,term,target,estimate,low,high,ratio_to_base,pitches,pitchers
+base,between,fp_lead_ankle_deg,pitch_speed_mph,-1.1211110193430585,-1.9846847589540784,-0.2496584228448714,1.0,411,100
+plus_ank_x,between,fp_lead_ankle_deg,pitch_speed_mph,-1.2931526398520998,-2.135498583631736,-0.4203646508337794,1.1534563638575717,411,100
+plus_ank_z,between,fp_lead_ankle_deg,pitch_speed_mph,-1.044211901871607,-2.1695731103814575,0.03374132479170566,0.9314081155704701,411,100
+plus_both,between,fp_lead_ankle_deg,pitch_speed_mph,-1.289350035630224,-2.4438310909116745,-0.19004285104923294,1.150064546137232,411,100
