@@ -1,0 +1,21 @@
+﻿check,value,status
+session_from_session_pitch_matches_poi_session,True,PASS
+n_pitches_poi,411,PASS
+n_pitches_joint_velos_matches_poi,411,PASS
+fp_poi_time_poi_vs_velos_max_abs_diff_s,0.000000,PASS
+fp_poi_time_max_dist_to_sample_s,0.000000,PASS
+BR_time_max_dist_to_sample_s,0.000000,PASS
+pitches_with_arm_window_truncated_before_BR_plus_30ms,0,PASS
+validate_peak_pelvis_vs_max_pelvis_rotational_velo,"r=0.996481, med|d|=0.0000, max|d|=148.81 | R(r=0.995786, med=0.0000) | L(r=1.000000, med=0.0000)",PASS
+window_diagnostics_pelvis,"n_nan=0, hit_start=15, hit_end=0",PASS
+validate_peak_torso_vs_max_torso_rotational_velo,"r=1.000000, med|d|=0.0000, max|d|=0.00 | R(r=1.000000, med=0.0000) | L(r=1.000000, med=0.0000)",PASS
+window_diagnostics_torso,"n_nan=0, hit_start=0, hit_end=0",PASS
+validate_peak_elbow_vs_max_elbow_extension_velo,"r=1.000000, med|d|=0.0000, max|d|=0.00 | R(r=1.000000, med=0.0000) | L(r=1.000000, med=0.0000)",PASS
+window_diagnostics_elbow,"n_nan=0, hit_start=0, hit_end=0",PASS
+validate_peak_shoulder_ir_vs_max_shoulder_internal_rotational_velo,"r=1.000000, med|d|=0.0000, max|d|=0.00 | R(r=1.000000, med=0.0000) | L(r=1.000000, med=0.0000)",PASS
+window_diagnostics_shoulder_ir,"n_nan=0, hit_start=0, hit_end=0",PASS
+gap_pelvis_to_torso_vs_poi_timing_ms,"r=0.813512, med|d|=0.0000ms",PASS
+pitcher_single_handedness,100,PASS
+n_pitchers_total_R_L,100 (78R/22L),PASS
+n_pitchers_with_within_variation_in_perfect_order,23,PASS
+split_half_sizes_seed9,"H1=50, H2=50",PASS
