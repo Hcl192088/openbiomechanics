@@ -1,0 +1,2 @@
+pitches,median_ms,q1_ms,q3_ms,glove_leads,ties,throwing_leads,fp_br_transfer_validation_r,fp_br_transfer_validation_mae_J,prior_glove_work_matches,glove_peak_at_fp,glove_peak_at_br,throwing_peak_at_fp,throwing_peak_at_br
+411,22.299999999999986,11.099999999999888,36.10000000000002,379,12,20,0.9987053743048366,0.45057265960029486,403,3,0,0,0
