@@ -1,0 +1,30 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_complete_and_range_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+height_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+landmarks_header_pelvis_and_rear_foot_cols,"pelvis=[]; rear_foot=['rear_ankle_jc_x', 'rear_ankle_jc_y', 'rear_ankle_jc_z']",PASS
+landmarks_unique_pitch_time,True,PASS
+landmarks_pitches_match_poi,411/411,PASS
+event_fp_lm_matches_poi,max|diff|=0.000000 s,PASS
+event_order_pkh_lt_fp_lt_br,bad_order=0,PASS
+event_lm_nearest_dt_ms,max=0.000 ms,PASS
+landmark_values_all_finite,nonfinite_pitches=0,PASS
+telescoping_identity_E1_to_E4_eq_extension_m,max|sum(E)-ext|=4.44e-16 m,PASS
+telescoping_identity_E1_to_E4_over_height,max|sum(E/H)-ext/H|=2.22e-16,PASS
+e1_over_height_vs_poi_stride_length,"r=0.9843, med(E1/H - stride_length)=-0.0065",PASS
+handedness_consistency_extension_m,"n=411/411, R=+1.738, L=+1.635, range=[+1.329, +2.095]",PASS
+handedness_consistency_extension_over_height,"n=411/411, R=+0.936, L=+0.897, range=[+0.698, +1.130]",PASS
+handedness_consistency_E1_stride_m,"n=411/411, R=+1.536, L=+1.520, range=[+1.218, +1.838]",PASS
+handedness_consistency_E2_pelvis_to_lead_ankle_m,"n=411/411, R=-0.460, L=-0.462, range=[-0.608, -0.299]",PASS
+handedness_consistency_E3_trunk_lean_m,"n=411/411, R=+0.319, L=+0.280, range=[+0.133, +0.518]",PASS
+handedness_consistency_E4_arm_reach_m,"n=411/411, R=+0.330, L=+0.314, range=[+0.208, +0.451]",PASS
+desc_pitches_med_iqr,"ext=1.726[0.224]m (5.66ft), ext/H=0.921[0.115], E1=+1.535[0.140]m, E2=-0.461[0.074]m, E3=+0.313[0.102]m, E4=+0.327[0.069]m, btw r(ext,H)=+0.313[+0.136,+0.470]",PASS
+split_half_sizes_seed55,"H1=50, H2=50",PASS
+ols_normal_eq_orthogonality,max|X^T r|=7.49e-15,PASS
+variance_share_sum_equals_one,max|sum(share)-1|=3.33e-16 across 15 blocks,PASS
