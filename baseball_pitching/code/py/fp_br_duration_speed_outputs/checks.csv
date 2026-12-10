@@ -1,0 +1,36 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_complete_and_range_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+height_constant_within_session,True,PASS
+mass_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+joint_angles_unique_pitch_time,True,PASS
+joint_angles_pitches_match_poi,411/411,PASS
+ja_fp_matches_poi,max|diff|=0.000000 s,PASS
+ja_nearest_event_dt_ms,max=0.000 ms,PASS
+ja_fp_br_windows_valid,invalid=0,PASS
+ja_shoulder_z_no_nans,n_pitches_with_nan=0,PASS
+event_order_fp_lt_mer_lt_br,"all_strict=True, mer_at_boundary=0",PASS
+subphase_duration_additive,max|diff|=2.84e-14 ms,PASS
+mer_max_shoulder_z_vs_poi_er,"r(all/R/L)=1.00000/1.00000/1.00000, med|diff|=0.0000 deg, max|diff|=0.0000 deg",PASS
+mer_time_ja_vs_official_mer_time,"exact=411/411, >1frame=0, med|diff|=0.000 ms, max|diff|=0.000 ms",PASS
+mer_share_vs_agents_anchor,"med=77.12%, IQR=74.46-78.96% (anchor 77.1%, 74.5-79.0%)",PASS
+landmarks_unique_pitch_time,True,PASS
+landmarks_pitches_match_poi,411/411,PASS
+landmarks_fp_br_match_poi_ja,"max|fp|=0.000000 s, max|br|=0.000000 s, nearest_dt=0.000 ms",PASS
+landmarks_frame_span_matches_event_dur,max|diff|=0.0000 ms,PASS
+landmarks_hand_no_nans,n_pitches_with_nan=0,PASS
+lh_arc_path_mirror_invariant,max|diff|=0.00e+00 m,PASS
+recomputed_arc_dur_matches_arc_outputs,"n=411, max|arc|=4.44e-16 m, max|dur|=2.84e-14 ms",PASS
+body_scaled_duration_additive,max|diff|=5.55e-17,PASS
+sample_sizes,"pitches=411, pitchers=100 (78R/22L)",PASS
+pitcher_ratio_aggregation_consistency,"r(mean_hs, ratio_hs)=0.999822, r(mean_share, ratio_share)=0.999796",PASS
+split_half_strongest_between_subphase,"selected=fp_mer_ms (r_fp_mer=-0.2235, r_mer_br=-0.0932)",PASS
+split_half_sizes_seed57,"H1=50, H2=50",PASS
+ols_normal_eq_orthogonality,max|X^T r|=3.24e-12,PASS
+artifact_hand_speed_verdict,"btw|H,M,HS retained=fp_mer,mer_share; wtn|HS retained=NONE (no effect beyond hand speed)",PASS
