@@ -1,0 +1,35 @@
+﻿check,value,status
+poi_session_pitch_unique,True,PASS
+session_prefix_matches_poi_session,True,PASS
+fp_poi_time_complete_and_range_zero,True,PASS
+meta_session_pitch_unique,True,PASS
+meta_mass_height_complete_positive,True,PASS
+session_prefix_matches_meta_session,True,PASS
+poi_speed_matches_meta_speed,True,PASS
+height_constant_within_session,True,PASS
+mass_constant_within_session,True,PASS
+p_throws_unique_per_session,True,PASS
+landmarks_unique_pitch_time,True,PASS
+landmarks_pitches_match_poi,411/411,PASS
+landmarks_fp_matches_poi,max|diff|=0.000000 s,PASS
+landmarks_nearest_event_dt_ms,"max=0.000 ms, med_step=2.800 ms",PASS
+fp_br_lm_windows_valid,invalid=0,PASS
+fp_br_lm_no_nans,n_pitches_with_nan=0,PASS
+arc_ge_straight_chord,n_fail=0,PASS
+lh_arc_path_mirror_invariant,max|diff|=0.00e+00 m,PASS
+arm_length_consistency_m,"full_vs_win=0.04978 m, pitch_vs_pooled=0.00780 m",FAIL
+joint_angles_pitches_match_poi,411/411,PASS
+event_br_ja_matches_lm,max|diff|=0.000000 s,PASS
+torso_anterior_tilt_br_matches_torso_angle_x_R_L,"r=1.00000, max|diff| R=0.000 L=0.000 deg, med R=+35.7 L=+30.4",PASS
+torso_rotation_fp_matches_torso_angle_z_R_L,max|diff| R=0.0000 L=0.0000 deg,PASS
+force_plate_unique_pitch_time,True,PASS
+force_plate_pitches_subset_poi,403/411 (missing=8),PASS
+force_plate_events_match_poi_lm,"max|diff|=0.000000 s, nearest_dt=0.000 ms",PASS
+force_plate_fp_br_no_nans,n_pitches_with_nan=0,PASS
+poi_grf_valid_counts,"lead>0:403, rear>0:403, nonpos=(0,0)",PASS
+grf_poi_vs_force_plate_corr,"lead_full r=1.00000, lead_fp_br r=0.86754, rear_full r=1.00000",PASS
+arc_vs_wrist_arc_corr,"r(ARC,WRIST)=0.9339, r(ARC_H,WRIST_H)=0.9172",FAIL
+sample_sizes,"pitches=411, pitchers=100 (78R/22L), grf_pitchers=100 (fp_br=100)",PASS
+high_velo_pitchers_context,"mean>=95mph: n=0; mean>=90mph: n=13 (grf_n=13, r(ARC_H,leadGRF)=-0.103)",PASS
+split_half_sizes_seed56,"H1=50, H2=50",PASS
+ols_normal_eq_orthogonality,max|X^T r|=1.66e-12,PASS

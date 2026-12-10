@@ -1,0 +1,4 @@
+x,controls,partial_r,lo,hi
+fp_br_ms,session_height_m+session_mass_kg,-0.24349758487578824,-0.43648327940059123,-0.0010488532801835903
+arc_over_height,session_height_m+session_mass_kg+fp_br_ms,0.5085260556174056,0.3188979849657574,0.6654203259408433
+arc_over_height,session_height_m+session_mass_kg+fp_br_ms+max_shoulder_external_rotation,0.3812893069391821,0.16878687777954954,0.5612150094398491
