@@ -1,0 +1,12 @@
+﻿analysis,session_pitch,reason,source
+q16_side_by_side,1371_2,"no torso_advance_ms row in v2_pitches.csv, so the original q16 half-peak window is undefined",q16_excluded.csv
+q16_side_by_side,1371_3,only pitch in the session with a v2 torso_advance_ms anchor; original q16 required another pitch for leave-one-pitch-out exported-load calibration,q16_excluded.csv
+PKH_to_FP_batchV_comparison,1370_1,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,1371_2,missing hip force or moment samples,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2857_4,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2919_2,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2919_3,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2919_4,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2919_5,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2923_1,missing official lumbar power in PKH to FP,v5_excluded.csv
+PKH_to_FP_batchV_comparison,2923_2,missing official lumbar power in PKH to FP,v5_excluded.csv
