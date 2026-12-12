@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS labels;
 DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS analysis_cache;
 DROP TABLE IF EXISTS label_tasks;
 DROP TABLE IF EXISTS coaches;
 
@@ -46,6 +47,7 @@ CREATE TABLE poi_metrics (
   lead_hip_absorption_fp_br REAL,
   lead_knee_extension_from_fp_to_br REAL,
   lead_knee_extension_angular_velo_fp REAL,
+  lead_knee_extension_angular_velo_max REAL,
   lead_grf_x_max REAL,
   lead_grf_y_max REAL,
   lead_grf_z_max REAL,
@@ -77,4 +79,13 @@ CREATE TABLE sessions (
   created_at TEXT NOT NULL,
   expires_at TEXT NOT NULL,
   FOREIGN KEY (coach_id) REFERENCES coaches(id)
+);
+
+CREATE TABLE analysis_cache (
+  scope TEXT PRIMARY KEY,
+  payload_json TEXT NOT NULL,
+  computed_at TEXT NOT NULL,
+  computed_by TEXT NOT NULL,
+  label_count INTEGER NOT NULL,
+  FOREIGN KEY (computed_by) REFERENCES coaches(id)
 );

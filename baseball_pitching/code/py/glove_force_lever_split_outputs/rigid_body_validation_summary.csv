@@ -1,0 +1,7 @@
+omega,hand,n,r_median,rmse_median,rel_rms_median
+frame_derived,L,83,0.97,0.36,1.542
+frame_derived,R,320,0.976,0.396,1.626
+torso_velo_asis,L,83,0.8,0.921,1.542
+torso_velo_asis,R,320,0.838,0.9,1.626
+torso_velo_mapped,L,83,0.88,0.737,1.542
+torso_velo_mapped,R,320,0.911,0.699,1.626

@@ -66,4 +66,5 @@ up: "[[高體能測試與球速分析]]"
 - 每筆 out-of-fold 預測：`baseball_pitching/data/hp_pitch_speed_prediction/oof_predictions_speed_over_40_sensitivity.csv`
 - CMJ 分層個案圖：`baseball_pitching/code/py/plot_cmj_level_user_prediction.py`
 - CMJ 分層個案數值：`baseball_pitching/data/hp_pitch_speed_prediction/cmj_level_user_prediction.csv`
+- 完整 5 項 VALD 報告個案預測：詳見 [[個人HP全套體測球速預測]]
 - 分析日期：2026-08-24

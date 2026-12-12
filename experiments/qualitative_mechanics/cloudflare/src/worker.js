@@ -7,6 +7,7 @@ const ACTIVE_LABEL_FIELDS = [
   "hip_extension",
   "heel_connection",
   "drift",
+  "lead_leg_block",
 ];
 
 const FIELD_ALLOWED_VALUES = {
@@ -18,6 +19,7 @@ const FIELD_ALLOWED_VALUES = {
   hip_extension: new Set(["good", "bad", "unclear"]),
   heel_connection: new Set(["connected", "early_extension", "unclear"]),
   drift: new Set(["good", "average", "bad", "unclear"]),
+  lead_leg_block: new Set(["good", "average", "bad", "unclear"]),
 };
 
 const FIELD_VALUE_ORDER = {
@@ -29,6 +31,7 @@ const FIELD_VALUE_ORDER = {
   hip_extension: ["good", "bad", "unclear"],
   heel_connection: ["connected", "early_extension", "unclear"],
   drift: ["good", "average", "bad", "unclear"],
+  lead_leg_block: ["good", "average", "bad", "unclear"],
 };
 
 const PILOT_FIELD_METRICS = {
@@ -77,6 +80,13 @@ const PILOT_FIELD_METRICS = {
     "lead_grf_z_max",
   ],
   drift: ["pitch_speed_mph", "cog_velo_pkh", "max_cog_velo_x", "stride_angle"],
+  lead_leg_block: [
+    "pitch_speed_mph",
+    "lead_knee_extension_from_fp_to_br",
+    "lead_knee_extension_angular_velo_fp",
+    "lead_grf_x_max",
+    "lead_grf_z_max",
+  ],
 };
 
 const PILOT_INTERPRETATION = {
@@ -87,6 +97,7 @@ const PILOT_INTERPRETATION = {
   direction: "Current good/bad rubric likely mixes open stride and cross-fire into one bad group; angle-based categories should be split before strong interpretation.",
   heel_connection: "Contested label: pitch-speed separation should not be treated as a clean mechanism until the rubric is tightened and matched to POI metrics.",
   drift: "More consistent with center-of-mass velocity at PKH than with max COM velocity or pitch speed.",
+  lead_leg_block: "Candidate broad lead-leg block label: compare visual groups against lead-knee extension and lead-leg force metrics.",
 };
 
 const MAX_WORKERS_PBKDF2_ITERATIONS = 100000;
@@ -95,13 +106,23 @@ const MAX_NAME_LENGTH = 64;
 const MAX_PASSWORD_LENGTH = 128;
 const MIN_PASSWORD_LENGTH = 4;
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const SESSION_COOKIE_NAME = "qm_session";
+const CONSENSUS_MIN_COACHES = 2;
+const CONSENSUS_MIN_AGREEMENT = 2 / 3;
+const CONSENSUS_MIN_AGREEMENT_LABEL = "2/3";
 
 export default {
   async fetch(request, env) {
     try {
       const url = new URL(request.url);
       if (url.pathname === "/api/login" && request.method === "POST") {
-        return json(await login(request, env));
+        const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+        const { success } = await env.LOGIN_RATE_LIMITER.limit({ key: clientIp });
+        if (!success) {
+          return json({ error: "Too many login attempts. Please try again later." }, 429);
+        }
+        const payload = await login(request, env);
+        return json(payload.body, 200, sessionCookie(request, payload.token));
       }
       if (url.pathname === "/api/password" && request.method === "POST") {
         const coachId = await requireSession(request, env);
@@ -123,6 +144,11 @@ export default {
         const coachId = await requireSession(request, env);
         return json(await analysis(env, coachId));
       }
+      if (url.pathname === "/api/analysis/recompute" && request.method === "POST") {
+        const coachId = await requireSession(request, env);
+        await requireAdmin(env, coachId);
+        return json(await recomputeAnalysis(env, coachId));
+      }
       if (url.pathname === "/api/motion" && request.method === "GET") {
         await requireSession(request, env);
         return motion(request, env);
@@ -130,13 +156,18 @@ export default {
       if (url.pathname.startsWith("/api/")) {
         return json({ error: "Not found." }, 404);
       }
-      if (url.pathname === "/dashboard") {
-        return env.ASSETS.fetch(new Request(new URL("/dashboard.html", request.url), request));
+      if (url.pathname.startsWith("/web_motion/")) {
+        await requireSession(request, env);
+        return withSecurityHeaders(await env.ASSETS.fetch(request));
       }
-      return env.ASSETS.fetch(request);
+      if (url.pathname === "/dashboard") {
+        return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL("/dashboard.html", request.url), request)));
+      }
+      return withSecurityHeaders(await env.ASSETS.fetch(request));
     } catch (error) {
       const status = error.status || 400;
-      return json({ error: error.message || String(error) }, status);
+      const message = error.expose ? error.message : defaultErrorMessage(status);
+      return json({ error: message }, status);
     }
   },
 };
@@ -161,26 +192,35 @@ async function login(request, env) {
   ).bind(token, coach.id, createdAt, expiresAt).run();
   return {
     token,
-    coach_id: coach.id,
-    coach_name: coach.name,
-    must_change_password: Boolean(coach.must_change_password),
+    body: {
+      coach_id: coach.id,
+      coach_name: coach.name,
+      must_change_password: Boolean(coach.must_change_password),
+    },
   };
 }
 
 async function requireSession(request, env) {
   const header = request.headers.get("Authorization") || "";
   const prefix = "Bearer ";
-  if (!header.startsWith(prefix)) throw httpError("Missing bearer token.", 401);
-  const token = header.slice(prefix.length).trim();
+  const token = header.startsWith(prefix)
+    ? header.slice(prefix.length).trim()
+    : cookieValue(request, SESSION_COOKIE_NAME);
+  if (!token) throw httpError("Authentication required.", 401);
   const row = await env.DB.prepare(
     "SELECT coach_id, expires_at FROM sessions WHERE token = ?"
   ).bind(token).first();
-  if (!row) throw httpError("Invalid bearer token.", 401);
+  if (!row) throw httpError("Authentication required.", 401);
   if (Date.parse(row.expires_at) <= Date.now()) {
     await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(token).run();
-    throw httpError("Expired bearer token.", 401);
+    throw httpError("Authentication required.", 401);
   }
   return row.coach_id;
+}
+
+async function requireAdmin(env, coachId) {
+  const row = await env.DB.prepare("SELECT is_admin FROM coaches WHERE id = ?").bind(coachId).first();
+  if (!row || Number(row.is_admin) !== 1) throw httpError("Admin access required.", 403);
 }
 
 async function changePassword(request, env, coachId) {
@@ -206,8 +246,18 @@ async function changePassword(request, env, coachId) {
 
 async function pendingTasks(env, coachId) {
   const rows = await env.DB.prepare(
-    `SELECT t.*
+    `SELECT t.*,
+            p.rotation_hip_shoulder_separation_fp,
+            p.max_rotation_hip_shoulder_separation,
+            p.shoulder_horizontal_abduction_fp,
+            p.max_shoulder_horizontal_abduction,
+            p.max_torso_rotational_velo,
+            p.cog_velo_pkh,
+            p.lead_knee_extension_from_fp_to_br,
+            p.lead_knee_extension_angular_velo_max
      FROM label_tasks t
+     LEFT JOIN poi_metrics p
+       ON p.session_pitch = t.session_pitch
      WHERE t.active = 1
        AND (
          SELECT COUNT(DISTINCT l.item_name)
@@ -222,17 +272,37 @@ async function pendingTasks(env, coachId) {
     display_order: row.display_order,
     session_pitch: row.session_pitch,
     p_throws: row.p_throws,
-    active_label_fields: String(row.active_label_fields).split(";"),
-  }));
+      active_label_fields: ACTIVE_LABEL_FIELDS,
+      poi: {
+        rotation_hip_shoulder_separation_fp: row.rotation_hip_shoulder_separation_fp,
+        max_rotation_hip_shoulder_separation: row.max_rotation_hip_shoulder_separation,
+        shoulder_horizontal_abduction_fp: row.shoulder_horizontal_abduction_fp,
+        max_shoulder_horizontal_abduction: row.max_shoulder_horizontal_abduction,
+        max_torso_rotational_velo: row.max_torso_rotational_velo,
+        cog_velo_pkh: row.cog_velo_pkh,
+        lead_knee_extension_from_fp_to_br: row.lead_knee_extension_from_fp_to_br,
+        lead_knee_extension_angular_velo_max: row.lead_knee_extension_angular_velo_max,
+      },
+    }));
 }
 
 async function completedTasks(env, coachId) {
   const rows = await env.DB.prepare(
-    `SELECT t.*, l.item_name, l.label_value, l.playback_speed
+      `SELECT t.*, l.item_name, l.label_value, l.playback_speed,
+            p.rotation_hip_shoulder_separation_fp,
+            p.max_rotation_hip_shoulder_separation,
+            p.shoulder_horizontal_abduction_fp,
+            p.max_shoulder_horizontal_abduction,
+            p.max_torso_rotational_velo,
+            p.cog_velo_pkh,
+            p.lead_knee_extension_from_fp_to_br,
+            p.lead_knee_extension_angular_velo_max
      FROM label_tasks t
      JOIN labels l
        ON l.session_pitch = t.session_pitch
       AND l.coach_id = ?
+     LEFT JOIN poi_metrics p
+       ON p.session_pitch = t.session_pitch
      WHERE t.active = 1
        AND t.session_pitch IN (
          SELECT session_pitch
@@ -252,8 +322,18 @@ async function completedTasks(env, coachId) {
           display_order: row.display_order,
           session_pitch: row.session_pitch,
           p_throws: row.p_throws,
-          active_label_fields: String(row.active_label_fields).split(";"),
-        },
+            active_label_fields: ACTIVE_LABEL_FIELDS,
+            poi: {
+              rotation_hip_shoulder_separation_fp: row.rotation_hip_shoulder_separation_fp,
+              max_rotation_hip_shoulder_separation: row.max_rotation_hip_shoulder_separation,
+              shoulder_horizontal_abduction_fp: row.shoulder_horizontal_abduction_fp,
+              max_shoulder_horizontal_abduction: row.max_shoulder_horizontal_abduction,
+              max_torso_rotational_velo: row.max_torso_rotational_velo,
+              cog_velo_pkh: row.cog_velo_pkh,
+              lead_knee_extension_from_fp_to_br: row.lead_knee_extension_from_fp_to_br,
+              lead_knee_extension_angular_velo_max: row.lead_knee_extension_angular_velo_max,
+            },
+          },
         labels: {},
         playbackSpeed: row.playback_speed,
       });
@@ -281,7 +361,7 @@ async function saveLabels(request, env, coachId) {
   const task = await env.DB.prepare(
     "SELECT session_pitch FROM label_tasks WHERE session_pitch = ? AND active = 1"
   ).bind(sessionPitch).first();
-  if (!task) throw httpError(`No active task for session_pitch=${sessionPitch}.`, 404);
+  if (!task) throw httpError("Requested task is unavailable.", 404);
   for (const itemName of ACTIVE_LABEL_FIELDS) {
     const value = String(labels[itemName] || "").trim();
     if (!FIELD_ALLOWED_VALUES[itemName].has(value)) {
@@ -318,7 +398,7 @@ async function saveLabels(request, env, coachId) {
   try {
     await env.DB.batch(statements);
   } catch (error) {
-    throw httpError(`Invalid label save: ${error.message}`, 409);
+    throw httpError("Label save failed.", 409);
   }
   const afterPending = (await pendingTasks(env, coachId)).length;
   return {
@@ -336,24 +416,90 @@ async function motion(request, env) {
   const task = await env.DB.prepare(
     "SELECT session_pitch FROM label_tasks WHERE session_pitch = ? AND active = 1"
   ).bind(sessionPitch).first();
-  if (!task) return json({ error: `No active task for ${sessionPitch}.` }, 404);
+  if (!task) return json({ error: "Requested task is unavailable." }, 404);
   const assetUrl = new URL(`/web_motion/${sessionPitch}.json`, request.url);
   const assetRequest = new Request(assetUrl.toString(), request);
   const response = await env.ASSETS.fetch(assetRequest);
-  if (!response.ok) return json({ error: `Missing static motion JSON for ${sessionPitch}.` }, 404);
-  return new Response(response.body, {
+  if (!response.ok) return json({ error: "Motion data is unavailable." }, 404);
+  return withSecurityHeaders(new Response(response.body, {
     status: response.status,
     headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
+  }));
 }
 
 async function analysis(env, coachId) {
+  const coachAnalysis = await cachedAnalysis(env, `coach:${coachId}`);
+  const allStats = await cachedAnalysis(env, "all");
+  const allPayload = allStats.payload.stats ? allStats.payload : { stats: allStats.payload, agreement: [] };
   return {
-    dashboard: await dashboardStats(env, coachId),
+    dashboard: coachAnalysis.payload.dashboard,
     metric_columns: [],
-    my_stats: await pilotStats(env, coachId),
-    all_stats: await pilotStats(env),
+    my_stats: coachAnalysis.payload.my_stats,
+    my_stats_computed_at: coachAnalysis.computed_at,
+    all_stats: allPayload.raw_stats ?? null,
+    consensus_stats: allPayload.stats,
+    all_agreement: allPayload.agreement,
+    all_stats_computed_at: allStats.computed_at,
   };
+}
+
+async function cachedAnalysis(env, scope) {
+  const row = await env.DB.prepare(
+    "SELECT payload_json, computed_at FROM analysis_cache WHERE scope = ?"
+  ).bind(scope).first();
+  if (!row) {
+    throw httpError("Analysis cache is empty. Ask an admin to recompute analysis.", 409);
+  }
+  return {
+    payload: JSON.parse(row.payload_json),
+    computed_at: row.computed_at,
+  };
+}
+
+async function recomputeAnalysis(env, computedBy) {
+  const computedAt = new Date().toISOString();
+  const labelCount = await currentLabelCount(env);
+  const coachRows = await env.DB.prepare("SELECT id FROM coaches ORDER BY id").all();
+  const statements = [
+    cacheStatement(env, "all", {
+      raw_stats: await allCoachPilotStats(env),
+      stats: await consensusPilotStats(env),
+      agreement: await agreementDiagnostics(env),
+    }, computedAt, computedBy, labelCount),
+  ];
+  for (const coach of coachRows.results) {
+    const payload = {
+      dashboard: await dashboardStats(env, coach.id),
+      my_stats: await pilotStats(env, coach.id),
+    };
+    statements.push(
+      cacheStatement(env, `coach:${coach.id}`, payload, computedAt, computedBy, labelCount)
+    );
+  }
+  await env.DB.batch(statements);
+  return {
+    ok: true,
+    computed_at: computedAt,
+    cached_scopes: statements.length,
+    label_count: labelCount,
+  };
+}
+
+async function currentLabelCount(env) {
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM labels").first();
+  return Number(row.n);
+}
+
+function cacheStatement(env, scope, payload, computedAt, computedBy, labelCount) {
+  return env.DB.prepare(
+    `INSERT INTO analysis_cache (scope, payload_json, computed_at, computed_by, label_count)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(scope) DO UPDATE SET
+       payload_json = excluded.payload_json,
+       computed_at = excluded.computed_at,
+       computed_by = excluded.computed_by,
+       label_count = excluded.label_count`
+  ).bind(scope, JSON.stringify(payload), computedAt, computedBy, labelCount);
 }
 
 async function pilotStats(env, coachId = null) {
@@ -365,6 +511,29 @@ async function pilotStats(env, coachId = null) {
       metrics: [],
     };
     for (const metric of metrics) fieldOut.metrics.push(await groupedMetric(env, field, metric, coachId));
+    out.push(fieldOut);
+  }
+  return out;
+}
+
+async function allCoachPilotStats(env) {
+  const stats = await pilotStats(env);
+  return stats.map((field) => ({
+    ...field,
+    interpretation: `${field.interpretation} Descriptive only: each coach rating is shown, so the same pitch may appear more than once.`,
+    metrics: field.metrics.map((metric) => ({ ...metric, tests: [] })),
+  }));
+}
+
+async function consensusPilotStats(env) {
+  const out = [];
+  for (const [field, metrics] of Object.entries(PILOT_FIELD_METRICS)) {
+    const fieldOut = {
+      field,
+      interpretation: `${PILOT_INTERPRETATION[field] || ""} Consensus filter: at least ${CONSENSUS_MIN_COACHES} coaches and top label agreement >= ${CONSENSUS_MIN_AGREEMENT_LABEL}.`,
+      metrics: [],
+    };
+    for (const metric of metrics) fieldOut.metrics.push(await groupedConsensusMetric(env, field, metric));
     out.push(fieldOut);
   }
   return out;
@@ -409,6 +578,98 @@ async function groupedMetric(env, field, metric, coachId = null) {
     groups: groups.map((group) => group.summary),
     tests: pairwiseWelch(groups),
   };
+}
+
+async function groupedConsensusMetric(env, field, metric) {
+  const rows = await env.DB.prepare(
+    `SELECT l.session_pitch, l.coach_id, l.label_value AS value, p.${metric} AS metric_value
+     FROM labels l
+     JOIN poi_metrics p ON p.session_pitch = l.session_pitch
+     WHERE l.item_name = ?
+       AND l.skipped = 0
+       AND l.label_value <> 'unclear'
+       AND p.${metric} IS NOT NULL`
+  ).bind(field).all();
+  const byPitch = new Map();
+  for (const row of rows.results) {
+    if (!byPitch.has(row.session_pitch)) {
+      byPitch.set(row.session_pitch, { metricValue: Number(row.metric_value), coaches: new Map() });
+    }
+    byPitch.get(row.session_pitch).coaches.set(row.coach_id, row.value);
+  }
+  const grouped = new Map();
+  for (const pitch of byPitch.values()) {
+    const consensus = consensusValue([...pitch.coaches.values()]);
+    if (!consensus) continue;
+    if (!grouped.has(consensus.value)) grouped.set(consensus.value, []);
+    grouped.get(consensus.value).push(pitch.metricValue);
+  }
+  const orderedValues = orderedFieldValues(field, [...grouped.keys()]);
+  const groups = orderedValues.map((value) => {
+    const values = grouped.get(value);
+    return {
+      value,
+      values,
+      summary: {
+        value,
+        n: values.length,
+        mean: round(mean(values), 4),
+        sd: values.length > 1 ? round(sd(values), 4) : null,
+      },
+    };
+  });
+  return {
+    metric,
+    groups: groups.map((group) => group.summary),
+    tests: pairwiseWelch(groups),
+  };
+}
+
+async function agreementDiagnostics(env) {
+  const rows = await env.DB.prepare(
+    `SELECT session_pitch, item_name, coach_id, label_value
+     FROM labels
+     WHERE skipped = 0
+       AND label_value <> 'unclear'`
+  ).all();
+  const byItem = new Map();
+  for (const row of rows.results) {
+    const key = `${row.session_pitch}\n${row.item_name}`;
+    if (!byItem.has(key)) byItem.set(key, { field: row.item_name, coaches: new Map() });
+    byItem.get(key).coaches.set(row.coach_id, row.label_value);
+  }
+  const byField = new Map();
+  for (const field of ACTIVE_LABEL_FIELDS) {
+    byField.set(field, { field, reviewed_items: 0, consensus_items: 0, label_counts: {} });
+  }
+  for (const item of byItem.values()) {
+    const fieldOut = byField.get(item.field);
+    if (!fieldOut) continue;
+    const labels = [...item.coaches.values()];
+    if (labels.length < CONSENSUS_MIN_COACHES) continue;
+    fieldOut.reviewed_items += 1;
+    const consensus = consensusValue(labels);
+    if (!consensus) continue;
+    fieldOut.consensus_items += 1;
+    fieldOut.label_counts[consensus.value] = (fieldOut.label_counts[consensus.value] || 0) + 1;
+  }
+  return [...byField.values()].map((fieldOut) => ({
+    ...fieldOut,
+    consensus_rate: fieldOut.reviewed_items > 0 ? round(fieldOut.consensus_items / fieldOut.reviewed_items, 4) : null,
+    min_coaches: CONSENSUS_MIN_COACHES,
+    min_agreement: CONSENSUS_MIN_AGREEMENT,
+  }));
+}
+
+function consensusValue(values) {
+  if (values.length < CONSENSUS_MIN_COACHES) return null;
+  const counts = new Map();
+  for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
+  const sorted = [...counts.entries()].sort((left, right) => right[1] - left[1]);
+  if (sorted.length > 1 && sorted[0][1] === sorted[1][1]) return null;
+  const agreement = sorted[0][1] / values.length;
+  if (agreement < CONSENSUS_MIN_AGREEMENT) return null;
+  return { value: sorted[0][0], agreement, n: values.length };
 }
 
 async function dashboardStats(env, coachId) {
@@ -621,25 +882,72 @@ function validatePasswordInput(password, fieldName) {
   }
 }
 
-function json(payload, status = 200) {
+function json(payload, status = 200, setCookie = "") {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    ...securityHeaders(),
+  };
+  if (setCookie) headers["Set-Cookie"] = setCookie;
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers,
   });
 }
 
-function httpError(message, status) {
+function httpError(message, status, expose = true) {
   const error = new Error(message);
   error.status = status;
+  error.expose = expose;
   return error;
+}
+
+function defaultErrorMessage(status) {
+  if (status === 401) return "Authentication required.";
+  if (status === 404) return "Not found.";
+  if (status === 429) return "Too many requests. Please try again later.";
+  if (status >= 500) return "Server error.";
+  return "Request failed.";
+}
+
+function cookieValue(request, name) {
+  const cookies = request.headers.get("Cookie") || "";
+  for (const cookie of cookies.split(";")) {
+    const [rawName, ...rawValue] = cookie.trim().split("=");
+    if (rawName === name) return rawValue.join("=");
+  }
+  return "";
+}
+
+function sessionCookie(request, token) {
+  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  return `${SESSION_COOKIE_NAME}=${token}; Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}; Path=/; HttpOnly; SameSite=Strict${secure}`;
+}
+
+function securityHeaders() {
+  return {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+  };
+}
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(securityHeaders())) headers.set(name, value);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 async function verifyPassword(password, storedHash) {
   const [algorithm, iterationsRaw, salt, expectedHex] = String(storedHash).split("$");
-  if (algorithm !== "pbkdf2_sha256") throw httpError(`Unsupported password hash algorithm: ${algorithm}`, 400);
+  if (algorithm !== "pbkdf2_sha256") throw httpError("Invalid password configuration.", 400);
   const iterations = Number(iterationsRaw);
   if (!Number.isInteger(iterations) || iterations < 1 || iterations > MAX_WORKERS_PBKDF2_ITERATIONS) {
-    throw httpError(`Unsupported PBKDF2 iteration count: ${iterationsRaw}`, 400);
+    throw httpError("Invalid password configuration.", 400);
   }
   const keyMaterial = await crypto.subtle.importKey(
     "raw",

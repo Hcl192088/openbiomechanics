@@ -15,6 +15,10 @@
     button.secondary { background: #52616f; }
     button:disabled { background: #9aa5b1; cursor: not-allowed; }
     .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+    .section-tabs { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0; padding: 8px; background: rgba(246, 247, 249, 0.96); border: 1px solid #d9dee5; border-radius: 8px; }
+    .section-tab { background: #e5e9ef; color: #344150; font-weight: 700; }
+    .section-tab[aria-selected="true"] { background: #1f6feb; color: #fff; }
+    .section-panel[hidden] { display: none; }
     .muted { color: #64707d; font-size: 13px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 16px 0; }
     .stat { background: #fff; border: 1px solid #d9dee5; border-radius: 6px; padding: 10px; }
@@ -30,20 +34,35 @@
 <body>
 <main>
   <h1>Qualitative Mechanics Pilot Dashboard</h1>
-  <div class="muted">Exploratory screen only. Click refresh after a labeling batch to recompute.</div>
+  <div class="muted">Exploratory screen only. Reload reads cached analysis. Recompute is an explicit admin action.</div>
   <div class="actions">
-    <button id="refreshBtn">Refresh results</button>
+    <button id="refreshBtn">Reload cached results</button>
+    <button id="recomputeBtn" class="secondary">Recompute analysis</button>
     <button id="labelingBtn" class="secondary">Back to labeling</button>
     <span id="status" class="muted">Not loaded yet.</span>
   </div>
-  <div id="progress" class="grid"></div>
-  <h2>My Statistics</h2>
-  <div id="myFields"></div>
-  <h2>All Coaches Statistics</h2>
-  <div id="allFields"></div>
+  <nav class="section-tabs" aria-label="Statistics sections">
+    <button class="section-tab" type="button" data-panel="myPanel" aria-selected="true">My Statistics</button>
+    <button class="section-tab" type="button" data-panel="allPanel" aria-selected="false">All Coach Ratings</button>
+    <button class="section-tab" type="button" data-panel="consensusPanel" aria-selected="false">Consensus Ratings</button>
+  </nav>
+  <section id="myPanel" class="section-panel">
+    <div id="progress" class="grid"></div>
+    <div id="myFields"></div>
+  </section>
+  <section id="allPanel" class="section-panel" hidden>
+    <h2>All Coach Ratings</h2>
+    <div class="muted">All non-unclear coach ratings are shown. Descriptive only; the same pitch may appear once per coach.</div>
+    <div id="allFields"></div>
+  </section>
+  <section id="consensusPanel" class="section-panel" hidden>
+    <h2>Consensus Ratings</h2>
+    <div class="muted">Only pitch-label items with at least 2 coaches and top-label agreement >= 2/3 are included.</div>
+    <div id="agreement"></div>
+    <div id="consensusFields"></div>
+  </section>
 </main>
 <script>
-let token = localStorage.getItem("qm_token") || "";
 const fieldLabels = {
   hip_extension: "Hip Extension Direction",
   direction: "Stride Direction",
@@ -54,8 +73,8 @@ function fmt(value) {
   if (value === null || value === undefined) return "";
   return typeof value === "number" ? value.toFixed(4).replace(/\.?0+$/, "") : String(value);
 }
-async function api(path) {
-  const response = await fetch(path, {headers: {"Accept": "application/json", "Authorization": `Bearer ${token}`}});
+async function api(path, options = {}) {
+  const response = await fetch(path, {...options, headers: {"Accept": "application/json"}, credentials: "same-origin"});
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
   return payload;
@@ -71,6 +90,10 @@ function renderProgress(dashboard) {
 function renderFields(containerId, fields) {
   const container = document.getElementById(containerId);
   container.innerHTML = "";
+  if (fields === null) {
+    container.innerHTML = '<div class="field muted">This section is not available in the current cache. Click Recompute analysis.</div>';
+    return;
+  }
   fields.forEach((field) => {
     const section = document.createElement("section");
     section.className = "field";
@@ -102,21 +125,66 @@ function renderFields(containerId, fields) {
     container.appendChild(section);
   });
 }
+function activatePanel(panelId) {
+  document.querySelectorAll(".section-panel").forEach((panel) => {
+    panel.hidden = panel.id !== panelId;
+  });
+  document.querySelectorAll(".section-tab").forEach((tab) => {
+    tab.setAttribute("aria-selected", String(tab.dataset.panel === panelId));
+  });
+}
+function renderAgreement(rows) {
+  const container = document.getElementById("agreement");
+  container.innerHTML = "";
+  if (!rows || rows.length === 0) return;
+  const body = rows.map((row) => {
+    const counts = Object.entries(row.label_counts || {})
+      .map(([label, count]) => `${label}: ${count}`)
+      .join(", ");
+    return `<tr><td>${labelField(row.field)}</td><td>${row.reviewed_items}</td><td>${row.consensus_items}</td><td>${fmt(row.consensus_rate)}</td><td>${counts}</td></tr>`;
+  }).join("");
+  const table = document.createElement("div");
+  table.innerHTML = `<table><thead><tr><th>Field</th><th>multi-coach items</th><th>consensus items</th><th>rate</th><th>consensus labels</th></tr></thead><tbody>${body}</tbody></table>`;
+  container.appendChild(table);
+}
 async function refresh() {
   const status = document.getElementById("status");
   try {
-    text(status, "Refreshing...");
+    text(status, "Loading cached results...");
     const payload = await api("/api/analysis");
     renderProgress(payload.dashboard);
     renderFields("myFields", payload.my_stats);
     renderFields("allFields", payload.all_stats);
-    text(status, `Last updated ${new Date().toLocaleTimeString()}`);
+    renderAgreement(payload.all_agreement);
+    renderFields("consensusFields", payload.consensus_stats);
+    const myTime = payload.my_stats_computed_at ? new Date(payload.my_stats_computed_at).toLocaleString() : "unknown";
+    const allTime = payload.all_stats_computed_at ? new Date(payload.all_stats_computed_at).toLocaleString() : "unknown";
+    text(status, `Cache loaded. My stats: ${myTime}; consensus: ${allTime}.`);
   } catch (error) {
     text(status, error.message);
   }
 }
+async function recompute() {
+  const status = document.getElementById("status");
+  const button = document.getElementById("recomputeBtn");
+  try {
+    button.disabled = true;
+    text(status, "Recomputing analysis...");
+    const payload = await api("/api/analysis/recompute", {method: "POST"});
+    text(status, `Recomputed ${payload.cached_scopes} cache entries at ${new Date(payload.computed_at).toLocaleString()}.`);
+    await refresh();
+  } catch (error) {
+    text(status, error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
 document.getElementById("refreshBtn").addEventListener("click", refresh);
+document.getElementById("recomputeBtn").addEventListener("click", recompute);
 document.getElementById("labelingBtn").addEventListener("click", () => window.location.href = "/");
+document.querySelectorAll(".section-tab").forEach((tab) => {
+  tab.addEventListener("click", () => activatePanel(tab.dataset.panel));
+});
 refresh();
 </script>
 </body>

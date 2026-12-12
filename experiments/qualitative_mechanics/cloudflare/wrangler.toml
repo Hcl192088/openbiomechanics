@@ -2,9 +2,17 @@ name = "qualitative-mechanics-labeling"
 main = "src/worker.js"
 compatibility_date = "2026-06-29"
 
-assets = { directory = "./public", binding = "ASSETS" }
+assets = { directory = "./public", binding = "ASSETS", run_worker_first = ["/web_motion/*"] }
+
+[[ratelimits]]
+name = "LOGIN_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
 
 [[d1_databases]]
 binding = "DB"
 database_name = "qualitative-mechanics-labeling"
-database_id = "replace-with-cloudflare-d1-database-id"
+database_id = "1f9496c4-e842-47b5-b4ed-55c9aa3bc250"

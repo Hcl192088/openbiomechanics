@@ -2,3 +2,77 @@
 .Rhistory
 .RData
 .Ruserdata
+baseball_pitching/.interactive_cache/
+.local_archive/
+
+# Local Codex/editor state
+.agent/
+.cursor/
+.codex/
+
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+baseball_pitching_env/
+
+# Obsidian local workspace state
+baseball_pitching/.obsidian/
+baseball_pitching/imgs/.obsidian/
+
+# Generated logs and temp files
+*.log
+*.err.log
+*.out
+*.tmp
+
+# Root-level exploratory analysis artifacts
+/*.py
+/*.csv
+/*.txt
+/*.json
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/code/
+/tmp_angles/
+/tmp_velos/
+
+# Project generated analysis outputs
+baseball_pitching/*.py
+baseball_pitching/*.png
+baseball_pitching/*.csv
+baseball_pitching/*.txt
+baseball_pitching/*.json
+baseball_pitching/*.pdf
+baseball_pitching/*.html
+baseball_pitching/*.md
+baseball_pitching/code/py/*.csv
+baseball_pitching/code/py/*.txt
+baseball_pitching/code/py/*.html
+baseball_pitching/code/py/*.log
+baseball_pitching/code/py/*.ipynb
+
+# Large/generated data exports
+baseball_pitching/data/full_sig/*.csv
+baseball_pitching/data/*.csv
+baseball_pitching/data/*.txt
+baseball_pitching/data/poi/*.txt
+
+# Keep formal notes, analysis scripts, and note-facing figures visible.
+!baseball_pitching/結論/
+!baseball_pitching/結論/*.md
+!baseball_pitching/code/py/*.py
+!baseball_pitching/imgs/
+!baseball_pitching/imgs/*.png
+!baseball_pitching/imgs/*.jpg
+!baseball_pitching/imgs/*.jpeg
+!baseball_pitching/imgs/*.gif
+
+# Local-only scratch and tool state (not shared to cloud)
+tmp/
+tmp_mineru_paper_pipeline/
+.wrangler/
+.obsidian/
+experiments/qualitative_mechanics/history_scan/

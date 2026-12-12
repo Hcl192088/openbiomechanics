@@ -1,0 +1,13 @@
+﻿mode,fp_column,value_column,n_high,n_low,mean_speed_high,mean_speed_low,zstar,n_clusters,min_cluster_p,figure
+90mph,fp_poi_time,pelvis_angle_z,53,358,91.45660377358492,83.70391061452514,2.24954669699916,0,,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_90mph.png
+quartile,fp_poi_time,pelvis_angle_z,104,104,90.23076923076923,78.36249999999998,2.2870748689415805,1,0.0013099188402581063,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_quartile.png
+tertile,fp_poi_time,pelvis_angle_z,138,138,89.58260869565216,79.33623188405797,2.2668621183287865,1,0.0029969056054219845,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_tertile.png
+p55_p45,fp_poi_time,pelvis_angle_z,195,186,88.64461538461536,80.49569892473117,2.2528641770111424,1,0.0064475164727211265,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_p55_p45.png
+90mph,fp_100_time,pelvis_angle_z,53,350,91.45660377358492,83.7662857142857,2.247461302600758,0,,baseball_pitching\imgs\pelvis_angle_spm_fp_100_90mph.png
+quartile,fp_100_time,pelvis_angle_z,104,101,90.23076923076923,78.43069306930693,2.267147461850572,1,0.020853007350983166,baseball_pitching\imgs\pelvis_angle_spm_fp_100_quartile.png
+tertile,fp_100_time,pelvis_angle_z,135,139,89.6311111111111,79.53237410071942,2.260804460453774,1,0.033563325701142066,baseball_pitching\imgs\pelvis_angle_spm_fp_100_tertile.png
+p55_p45,fp_100_time,pelvis_angle_z,181,183,88.853591160221,80.60819672131149,2.251404994586621,1,0.03257917949250322,baseball_pitching\imgs\pelvis_angle_spm_fp_100_p55_p45.png
+90mph,fp_10_time,pelvis_angle_z,53,350,91.45660377358492,83.7662857142857,2.266727287730375,0,,baseball_pitching\imgs\pelvis_angle_spm_fp_10_90mph.png
+quartile,fp_10_time,pelvis_angle_z,104,101,90.23076923076923,78.43069306930693,2.2977064438797044,1,0.018830130308194137,baseball_pitching\imgs\pelvis_angle_spm_fp_10_quartile.png
+tertile,fp_10_time,pelvis_angle_z,135,139,89.6311111111111,79.53237410071942,2.2816457804742445,1,0.047971451874219584,baseball_pitching\imgs\pelvis_angle_spm_fp_10_tertile.png
+p55_p45,fp_10_time,pelvis_angle_z,181,183,88.853591160221,80.60819672131149,2.2710729733920716,1,0.039663017362322694,baseball_pitching\imgs\pelvis_angle_spm_fp_10_p55_p45.png

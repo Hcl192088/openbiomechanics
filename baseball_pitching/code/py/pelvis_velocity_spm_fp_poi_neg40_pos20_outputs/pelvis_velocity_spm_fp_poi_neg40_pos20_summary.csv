@@ -1,0 +1,4 @@
+﻿mode,fp_column,value_column,n_high,n_low,mean_speed_high,mean_speed_low,zstar,n_clusters,min_cluster_p,figure
+90mph,fp_poi_time,pelvis_velo_z,53,358,91.45660377358492,83.70391061452514,2.676710613708872,0,,baseball_pitching\imgs\pelvis_velocity_spm_fp_poi_neg40_pos20_90mph.png
+quartile,fp_poi_time,pelvis_velo_z,104,104,90.23076923076923,78.36249999999998,2.6834173864875246,1,1.3353959162687445e-05,baseball_pitching\imgs\pelvis_velocity_spm_fp_poi_neg40_pos20_quartile.png
+p55_p45,fp_poi_time,pelvis_velo_z,195,186,88.64461538461536,80.49569892473117,2.67584403270487,1,4.061722027315362e-05,baseball_pitching\imgs\pelvis_velocity_spm_fp_poi_neg40_pos20_p55_p45.png

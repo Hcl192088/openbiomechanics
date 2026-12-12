@@ -1,0 +1,3 @@
+﻿mode,fp_column,value_column,n_high,n_low,mean_speed_high,mean_speed_low,zstar,n_clusters,min_cluster_p,figure
+90mph,fp_poi_time,pelvis_angle_z,53,358,91.45660377358492,83.70391061452514,2.24954669699916,0,,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_90mph.png
+quartile,fp_poi_time,pelvis_angle_z,104,104,90.23076923076923,78.36249999999998,2.2870748689415805,1,0.0013099188402581063,baseball_pitching\imgs\pelvis_angle_spm_fp_poi_quartile.png

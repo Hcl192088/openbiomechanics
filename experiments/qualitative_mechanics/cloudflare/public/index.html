@@ -20,6 +20,12 @@
     button.secondary { background: #52616f; }
     button:disabled { background: #9aa5b1; cursor: not-allowed; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .label-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .label-heading label { margin-bottom: 6px; }
+    .label-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .definition-help { width: 18px; height: 18px; border: 1px solid #b8c2cc; border-radius: 50%; background: #fff; color: #52616f; font-size: 12px; font-weight: 700; line-height: 16px; padding: 0; cursor: help; flex: 0 0 auto; }
+    .definition-help:hover, .definition-help:focus { border-color: #1f6feb; color: #1f6feb; outline: none; }
+    .poi-reference { color: #52616f; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .muted { color: #64707d; font-size: 13px; }
     .status { font-size: 13px; min-height: 20px; }
@@ -112,18 +118,77 @@ const allowedValues = {
   torso_velo_z: ["fast", "slow", "unclear"],
   hip_extension: ["good", "bad", "unclear"],
   heel_connection: ["connected", "early_extension", "unclear"],
-  drift: ["good", "average", "bad", "unclear"]
+  drift: ["good", "average", "bad", "unclear"],
+  lead_leg_block: ["good", "average", "bad", "unclear"]
 };
 const fieldLabels = {
   hip_extension: "Hip Extension Direction",
   direction: "Stride Direction",
 };
-let token = localStorage.getItem("qm_token") || "", tasks = [], currentTask = null, previousTasks = [], nextTasks = [];
+const fieldDefinitions = {
+  hip_shoulder_separation: "Judge the visible amount of pelvis-to-torso separation during the delivery.",
+  lower_body_dominance: "Judge whether the lower-body move visually appears posterior-chain dominant or front-knee/quadriceps dominant.",
+  direction: "Current good/bad split likely mixes stride-direction patterns such as open stride and crossfire; use unclear when the pattern cannot be judged.",
+  shoulder_horizontal_abduction: "Judge the visible amount of throwing-arm horizontal abduction during the delivery.",
+  torso_velo_z: "Judge whether the torso visually rotates quickly or slowly during the main rotation phase.",
+  hip_extension: "Hard-to-judge label that may be closer to a hip-version early extension cue than a clean hip extension angle judgment.",
+  heel_connection: "Judge whether the rear heel appears to stay connected long enough during early drive/stride, or extends/lifts early.",
+  drift: "Judge the visible forward drift of the body toward home plate during the early move.",
+  lead_leg_block: "Judge how clearly the lead leg firms up or blocks after foot plant instead of continuing to collapse forward."
+};
+const postSubmitPoi = {
+  hip_shoulder_separation: {
+    metrics: [
+      { label: "max", metric: "max_rotation_hip_shoulder_separation", digits: 1 },
+      { label: "fp", metric: "rotation_hip_shoulder_separation_fp", digits: 1 }
+    ]
+  },
+  shoulder_horizontal_abduction: {
+    metrics: [
+      { label: "max", metric: "max_shoulder_horizontal_abduction", digits: 1 },
+      { label: "fp", metric: "shoulder_horizontal_abduction_fp", digits: 1 }
+    ]
+  },
+  torso_velo_z: {
+    metrics: [{ metric: "max_torso_rotational_velo", digits: 0 }]
+  },
+  drift: {
+    metrics: [{ metric: "cog_velo_pkh", digits: 2 }]
+  },
+  lead_leg_block: {
+    metrics: [
+      { label: "Δ angle FP→BR", metric: "lead_knee_extension_from_fp_to_br", digits: 1, unit: "°", signed: true },
+      { label: "max velo", metric: "lead_knee_extension_angular_velo_max", digits: 0, unit: "°/s", signed: true }
+    ]
+  }
+};
+let tasks = [], currentTask = null, previousTasks = [], nextTasks = [];
+let currentSubmitted = false, currentSaved = null;
 let scene, camera, renderer, controls, lines = [], motion = null;
 let currentFrame = 0, playing = true, lastTime = 0, currentView = "home", threeReady = false;
 function text(el, value) { el.textContent = value; }
 function labelField(field) { return fieldLabels[field] || field; }
+function definitionText(field) { return fieldDefinitions[field] || ""; }
 function show(el, visible) { el.classList.toggle("hidden", !visible); }
+function formatPoi(field, task) {
+  const config = postSubmitPoi[field];
+  if (!config || !task?.poi) return "";
+  const values = [];
+  for (const item of config.metrics) {
+    if (task.poi[item.metric] === null || task.poi[item.metric] === undefined) continue;
+    const value = Number(task.poi[item.metric]);
+    if (!Number.isFinite(value)) continue;
+    const sign = item.signed && value > 0 ? "+" : "";
+    const formatted = `${sign}${value.toFixed(item.digits)}${item.unit || ""}`;
+    values.push(item.label ? `${item.label}: ${formatted}` : formatted);
+  }
+  return values.join("  ");
+}
+function poiTitle(field) {
+  const config = postSubmitPoi[field];
+  if (!config) return "";
+  return config.metrics.map((item) => item.metric).join(", ");
+}
 function initThree() {
   if (threeReady) return;
   const el = document.getElementById("viewer");
@@ -193,8 +258,7 @@ function setView(view) {
 async function api(path, options = {}) {
   const headers = {"Accept": "application/json"};
   if (options.body) headers["Content-Type"] = "application/json";
-  if (token) headers["Authorization"] = `Bearer ${token}`;
-  const response = await fetch(path, {...options, headers});
+  const response = await fetch(path, {...options, headers, credentials: "same-origin"});
   const payload = await response.json();
   if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
   return payload;
@@ -239,6 +303,8 @@ function updateNavButtons() {
 }
 function renderTask(task, saved = null) {
   currentTask = task || null;
+  currentSubmitted = !!saved?.submitted;
+  currentSaved = currentSubmitted ? saved : null;
   const meta = document.getElementById("taskMeta"), fields = document.getElementById("labelFields");
   meta.replaceChildren();
   fields.replaceChildren();
@@ -250,18 +316,45 @@ function renderTask(task, saved = null) {
     updateNavButtons();
     return;
   }
-  document.getElementById("submitBtn").disabled = false;
+  document.getElementById("submitBtn").disabled = currentSubmitted;
   updateNavButtons();
   const box = document.createElement("div");
   text(box, `Task: ${task.display_order}`);
   meta.appendChild(box);
   task.active_label_fields.forEach((field) => {
     const wrap = document.createElement("div");
+    const heading = document.createElement("div");
+    heading.className = "label-heading";
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "label-title";
     const label = document.createElement("label");
     label.setAttribute("for", `field_${field}`);
     text(label, labelField(field));
+    titleWrap.appendChild(label);
+    const definition = definitionText(field);
+    if (definition) {
+      const help = document.createElement("button");
+      help.type = "button";
+      help.className = "definition-help";
+      help.title = definition;
+      help.setAttribute("aria-label", `${labelField(field)} definition: ${definition}`);
+      text(help, "?");
+      titleWrap.appendChild(help);
+    }
+    heading.appendChild(titleWrap);
+    if (currentSubmitted) {
+      const poi = formatPoi(field, task);
+        if (poi) {
+          const reference = document.createElement("span");
+          reference.className = "poi-reference";
+          reference.title = poiTitle(field);
+          text(reference, poi);
+          heading.appendChild(reference);
+        }
+    }
     const select = document.createElement("select");
     select.id = `field_${field}`;
+    select.disabled = currentSubmitted;
     allowedValues[field].forEach((value) => {
       const option = document.createElement("option");
       option.value = value;
@@ -269,7 +362,7 @@ function renderTask(task, saved = null) {
       select.appendChild(option);
     });
     if (saved?.labels?.[field]) select.value = saved.labels[field];
-    wrap.appendChild(label);
+    wrap.appendChild(heading);
     wrap.appendChild(select);
     fields.appendChild(wrap);
   });
@@ -280,7 +373,7 @@ async function loadTasks() {
   const [pendingPayload, completedPayload] = await Promise.all([api("/api/pending"), api("/api/completed")]);
   tasks = pendingPayload.tasks;
   previousTasks = completedPayload.tasks;
-  nextTasks = [];
+  nextTasks = tasks.slice(1).reverse().map((task) => ({ task }));
   renderTask(tasks[0]);
   setStatus("taskStatus", `${tasks.length} pending tasks. ${previousTasks.length} completed tasks available in Previous.`);
 }
@@ -290,11 +383,12 @@ function readCurrentSaved() {
   currentTask.active_label_fields.forEach((field) => { labels[field] = document.getElementById(`field_${field}`).value; });
   return { task: currentTask, labels, playbackSpeed: document.getElementById("playbackSpeed").value };
 }
+function currentSnapshot() {
+  return currentSubmitted && currentSaved ? currentSaved : readCurrentSaved();
+}
 document.getElementById("loginBtn").addEventListener("click", async () => {
   try {
     const payload = await api("/api/login", {method: "POST", body: JSON.stringify({name: document.getElementById("name").value, password: document.getElementById("password").value})});
-    token = payload.token;
-    localStorage.setItem("qm_token", token);
     setStatus("loginStatus", `Logged in as ${payload.coach_name}.`);
     show(document.getElementById("loginSection"), false);
     show(document.getElementById("passwordSection"), payload.must_change_password);
@@ -327,7 +421,7 @@ document.getElementById("dashboardBtn").addEventListener("click", () => window.o
 document.getElementById("previousBtn").addEventListener("click", () => {
   const previous = previousTasks.pop();
   if (!previous) return;
-  const current = readCurrentSaved();
+  const current = currentSnapshot();
   if (current) nextTasks.push(current);
   renderTask(previous.task, previous);
   setStatus("taskStatus", "Loaded previous task. Submit again to overwrite your saved labels.");
@@ -335,7 +429,7 @@ document.getElementById("previousBtn").addEventListener("click", () => {
 document.getElementById("nextBtn").addEventListener("click", () => {
   const next = nextTasks.pop();
   if (!next) return;
-  const current = readCurrentSaved();
+  const current = currentSnapshot();
   if (current) previousTasks.push(current);
   renderTask(next.task, next);
   setStatus("taskStatus", "Loaded next task.");
@@ -356,25 +450,21 @@ document.getElementById("labelForm").addEventListener("submit", async (event) =>
   const playbackSpeed = document.getElementById("playbackSpeed").value;
   try {
     const payload = await api("/api/labels", {method: "POST", body: JSON.stringify({session_pitch: currentTask.session_pitch, playback_speed: playbackSpeed, labels})});
-    previousTasks.push({ task: currentTask, labels: {...labels}, playbackSpeed });
-    nextTasks = [];
-    await loadTasks();
-    setStatus("taskStatus", `Saved ${payload.saved_labels} labels. Pending: ${payload.pending_after}.`);
+    currentSubmitted = true;
+    currentSaved = { task: currentTask, labels: {...labels}, playbackSpeed, submitted: true };
+    nextTasks = tasks.slice(1).reverse().map((task) => ({ task }));
+    renderTask(currentTask, currentSaved);
+    setStatus("taskStatus", `Saved ${payload.saved_labels} labels. ${payload.pending_after} tasks remaining. Click Next task to continue.`);
   } catch (error) {
     setStatus("taskStatus", error.message, false);
   }
 });
-if (token) {
-  show(document.getElementById("loginSection"), false);
-  show(document.getElementById("taskSection"), true);
-  loadTasks().catch((error) => {
-    localStorage.removeItem("qm_token");
-    token = "";
-    show(document.getElementById("loginSection"), true);
-    show(document.getElementById("taskSection"), false);
-    setStatus("loginStatus", error.message, false);
-  });
-}
+show(document.getElementById("loginSection"), false);
+show(document.getElementById("taskSection"), true);
+loadTasks().catch(() => {
+  show(document.getElementById("loginSection"), true);
+  show(document.getElementById("taskSection"), false);
+});
 </script>
 </body>
 </html>

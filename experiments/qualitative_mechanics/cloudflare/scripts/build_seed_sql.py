@@ -38,6 +38,7 @@ POI_METRICS = [
     "lead_hip_absorption_fp_br",
     "lead_knee_extension_from_fp_to_br",
     "lead_knee_extension_angular_velo_fp",
+    "lead_knee_extension_angular_velo_max",
     "lead_grf_x_max",
     "lead_grf_y_max",
     "lead_grf_z_max",
@@ -77,6 +78,16 @@ def insert(table: str, columns: list[str], values: list[str]) -> str:
     cols = ", ".join(columns)
     vals = ", ".join(values)
     return f"INSERT OR IGNORE INTO {table} ({cols}) VALUES ({vals});"
+
+
+def upsert_poi(row: dict[str, str]) -> str:
+    columns = ["session_pitch", *POI_METRICS]
+    values = [sql_string(row["session_pitch"]), *[sql_real(row[metric]) for metric in POI_METRICS]]
+    assignments = ", ".join(f"{metric} = excluded.{metric}" for metric in POI_METRICS)
+    return (
+        f"INSERT INTO poi_metrics ({', '.join(columns)}) VALUES ({', '.join(values)}) "
+        f"ON CONFLICT(session_pitch) DO UPDATE SET {assignments};"
+    )
 
 
 def build_seed() -> str:
@@ -137,11 +148,7 @@ def build_seed() -> str:
         if row["session_pitch"] not in task_session_pitches:
             continue
         lines.append(
-            insert(
-                "poi_metrics",
-                ["session_pitch", *POI_METRICS],
-                [sql_string(row["session_pitch"]), *[sql_real(row[metric]) for metric in POI_METRICS]],
-            )
+            upsert_poi(row)
         )
     for row in label_rows:
         lines.append(

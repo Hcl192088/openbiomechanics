@@ -1,0 +1,13 @@
+﻿mode,group_label,signal,n_high,n_low,n_nodes_used,first_frame_used,last_frame_used,zstar,n_clusters,min_cluster_p
+90mph,>90 mph vs <=90 mph,raw_angle,53,358,41,-20,20,2.24954669699916,0,
+90mph,>90 mph vs <=90 mph,window_baseline_angle,53,358,40,-19,20,2.6410540863302794,0,
+90mph,>90 mph vs <=90 mph,pkh_baseline_angle,53,358,41,-20,20,2.1818799258186363,0,
+90mph,>90 mph vs <=90 mph,velocity,53,358,41,-20,20,2.5870357646779016,0,
+quartile,top quartile >= 87.9 vs bottom <= 81.4,raw_angle,104,104,41,-20,20,2.2870748689415805,1,0.0013099188402581063
+quartile,top quartile >= 87.9 vs bottom <= 81.4,window_baseline_angle,104,104,40,-19,20,2.6527855262890805,1,6.195044477408373e-14
+quartile,top quartile >= 87.9 vs bottom <= 81.4,pkh_baseline_angle,104,104,41,-20,20,2.1924620461246658,1,0.03883417135399303
+quartile,top quartile >= 87.9 vs bottom <= 81.4,velocity,104,104,41,-20,20,2.583441069802097,1,0.007777472120651163
+p55_p45,>=55th pct 85.8 vs <=45th pct 84.6,raw_angle,195,186,41,-20,20,2.2528641770111424,1,0.0064475164727211265
+p55_p45,>=55th pct 85.8 vs <=45th pct 84.6,window_baseline_angle,195,186,40,-19,20,2.640306630268322,1,2.441945785580657e-07
+p55_p45,>=55th pct 85.8 vs <=45th pct 84.6,pkh_baseline_angle,195,186,41,-20,20,2.1782360438440644,0,
+p55_p45,>=55th pct 85.8 vs <=45th pct 84.6,velocity,195,186,41,-20,20,2.581194340660862,1,0.013657553723383176

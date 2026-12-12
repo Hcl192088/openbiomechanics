@@ -1,0 +1,49 @@
+{
+  "rows_used": 1086,
+  "athletes_used": 734,
+  "rsi_outliers_cleaned": 1,
+  "ken_bw_kg_mean": 66.475,
+  "ken_bw_lbs_mean": 146.55,
+  "ken_relative_strength": 4.426,
+  "ken_actual_max_kmh": 116.0,
+  "ken_actual_max_mph": 72.08,
+  "primary_model": {
+    "panel": "vald_22_full",
+    "n_features": 22,
+    "model": "extra_trees",
+    "complete_n": 400,
+    "all_mae_mph": 4.136767488003208,
+    "all_rmse_mph": 5.437696753581207,
+    "all_r2": 0.7482658202100834,
+    "comp_mae_mph": 3.6163882312597497,
+    "comp_rmse_mph": 4.697768882218919,
+    "comp_r2": 0.43201959727048633,
+    "comp_p80_ae_mph": 5.618724444074505,
+    "comp_p90_ae_mph": 7.051962384074297,
+    "ken_pred_mph": 82.18347988631743,
+    "ken_pred_kmh": 132.26149025416564,
+    "ken_pi50_low_kmh": 128.9723923345188,
+    "ken_pi50_high_kmh": 137.59445783348437,
+    "ken_pi80_low_kmh": 122.83928395159813,
+    "ken_pi80_high_kmh": 141.13931235081213
+  },
+  "nearest_15_speed_summary": {
+    "n": 15,
+    "median_mph": 84.8,
+    "median_kmh": 136.4723712,
+    "mean_kmh": 134.1656448,
+    "min_kmh": 120.05706239999999,
+    "max_kmh": 145.0018944,
+    "level_counts": {
+      "College": 10,
+      "High School": 5
+    }
+  },
+  "top5_et_features_vald15": {
+    "peak_power_[w]_mean_cmj": 0.2198,
+    "concentric_peak_force_[n]_mean_cmj": 0.1775,
+    "body_weight_[lbs]": 0.0769,
+    "peak_power_[w]_mean_sj": 0.0612,
+    "rsi-modified_[m/s]_mean_cmj": 0.0482
+  }
+}

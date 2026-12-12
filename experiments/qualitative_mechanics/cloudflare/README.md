@@ -42,6 +42,20 @@ npx wrangler d1 execute qualitative-mechanics-labeling --remote --file .\schema.
 npx wrangler d1 execute qualitative-mechanics-labeling --remote --file .\seed.sql
 ```
 
+For an existing database that already has labels, add the dashboard cache table without dropping data:
+
+```powershell
+npx wrangler d1 execute qualitative-mechanics-labeling --remote --file .\migrations\0001_analysis_cache.sql
+```
+
+For the lead-leg-block max angular velocity reference, add the new POI column and rerun the generated seed to upsert POI metrics without replacing labels:
+
+```powershell
+npx wrangler d1 execute qualitative-mechanics-labeling --remote --file .\migrations\0002_add_lead_knee_extension_max.sql
+& 'D:\baseball\pitching\obp\baseball_pitching_env\Scripts\python.exe' .\scripts\build_seed_sql.py --write
+npx wrangler d1 execute qualitative-mechanics-labeling --remote --file .\seed.sql
+```
+
 Run a preview:
 
 ```powershell
@@ -67,6 +81,8 @@ Both preview accounts are marked as requiring a password reset after login. This
 ## Dashboard scope
 
 The `Pilot Dashboard` mirrors the original local `/dashboard` intent: qualitative label groups are joined to selected POI metrics and shown as group `n`, `mean`, and `sd`. For metrics with exactly two label groups, the Worker also reports Welch p-value, t, df, mean difference, and Cohen d.
+
+`Reload cached results` only reads the stored analysis JSON. `Recompute analysis` is an explicit admin action that recalculates the pilot statistics and writes one cache entry for all coaches plus one entry per coach. If the cache has not been computed yet, `/api/analysis` returns an error instead of silently doing an on-demand calculation.
 
 Pooled metric tables are shown only for items that pass the coach-agreement gate. Items below the agreement threshold remain listed with the gate reason.
 

@@ -16,9 +16,6 @@ with definitions and post-submit reference metrics:
 - `shoulder_horizontal_abduction`
 - `torso_velo_z`
 - `drift`
-
-Candidate add-on after discussion:
-
 - `lead_leg_block`
 
 ## Post-submit POI display
@@ -29,6 +26,21 @@ after that item has been submitted.
 
 If an item has no explicit primary POI mapping, do not show a substitute metric.
 Do not silently fall back to a related metric.
+
+## Dashboard consensus statistics
+
+`My Statistics` uses the current coach's labels directly.
+
+`Consensus Statistics` must not pool raw labels from all coaches. For each
+`session_pitch` and label item, include the item only when:
+
+- at least 2 coaches submitted a non-`unclear` label
+- the top label has agreement >= 2/3
+- there is no top-label tie
+
+The consensus label then contributes one metric value for that pitch/item.
+Dashboard agreement diagnostics should show multi-coach coverage, consensus
+coverage, consensus rate, and consensus-label counts by field.
 
 ## hip_shoulder_separation
 
@@ -42,16 +54,14 @@ Current options:
 Draft definition:
 
 Judge the visible amount of pelvis-to-torso separation during the delivery.
-Do not infer from pitch speed or other metrics.
+Post-submit POI metrics:
 
-Post-submit primary POI metric:
-
+- `max_rotation_hip_shoulder_separation`
 - `rotation_hip_shoulder_separation_fp`
 
 Open decision:
 
-- The first UI pass uses the FP value only because the item row has room for
-  one POI value.
+- The Cloudflare UI shows `max:` and `fp:` on one line after submit.
 
 ## lower_body_dominance
 
@@ -130,18 +140,17 @@ Current options:
 
 Draft definition:
 
-Judge the visible amount of throwing-arm horizontal abduction during the arm
-cocking phase.
+Judge the visible amount of throwing-arm horizontal abduction during the
+delivery.
 
-Post-submit reference metric candidates:
+Post-submit POI metrics:
 
-- `shoulder_horizontal_abduction_fp`
 - `max_shoulder_horizontal_abduction`
+- `shoulder_horizontal_abduction_fp`
 
 Open decision:
 
-- Decide whether the visual target is foot plant, maximum layback/arm-cocking
-  phase, or another explicit timing window.
+- The Cloudflare UI shows `max:` and `fp:` on one line after submit.
 
 ## torso_velo_z
 
@@ -165,7 +174,7 @@ Draft definition:
 Judge whether the torso visually rotates quickly or slowly during the main
 rotation phase.
 
-Post-submit reference metric candidate:
+Post-submit primary POI metric:
 
 - `max_torso_rotational_velo`
 
@@ -251,22 +260,19 @@ Draft definition:
 Judge the visible forward drift of the body toward home plate during the early
 move.
 
-Post-submit reference metric candidates:
+Post-submit primary POI metric:
 
 - `cog_velo_pkh`
-- `max_cog_velo_x`
-- `stride_angle`
 
 Open decision:
 
-- Decide whether this label targets early COM movement speed, smoothness of
-  forward move, or total forward displacement.
+- This is still an indirect representative value for the visible drift label.
 
 ## lead_leg_block
 
 Status:
 
-- Candidate new label.
+- Active Cloudflare label.
 
 Draft options:
 
