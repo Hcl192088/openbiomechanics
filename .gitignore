@@ -76,3 +76,4 @@ tmp_mineru_paper_pipeline/
 .wrangler/
 .obsidian/
 experiments/qualitative_mechanics/history_scan/
+!/requirements.txt
