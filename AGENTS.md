@@ -54,6 +54,21 @@ For Python analysis, set UTF-8 and activate the environment first:
 . 'D:\baseball\pitching\obp\baseball_pitching_env\Scripts\Activate.ps1'
 ```
 
+### Cloud / Linux Sessions
+
+Cloud agents (Claude Code on the web, Codex cloud, etc.) clone this repo from GitHub and have no local venv, no full-signal CSVs, and no local-only tools (Edge CDP bridge, Gemini MCP, Qwen CLI). Setup:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+export PYTHONIOENCODING=utf-8
+python baseball_pitching/code/py/setup_full_sig.py   # rebuilds data/full_sig/*.csv (~1 GB) from the tracked zips
+```
+
+`setup_full_sig.py` appends `fp_poi_time`, `fp_poi_range_ms`, `fp_poi_n` from `poi/poi_metrics.csv` and regenerates `linear_kinematics.csv`; it was verified equal to the local CSVs (2026-12-12). Never commit `full_sig/*.csv`; they exceed GitHub's 100 MB file limit.
+
+When several agents work on the repo, each task uses its own branch; do not push to another agent's branch.
+
 ## Data Policy
 
 - Do not silently use fallback definitions.
@@ -63,21 +78,6 @@ For Python analysis, set UTF-8 and activate the environment first:
 - When updating large CSV files, verify the updated columns directly after the write.
 - Do not update zip copies of CSV files unless the task explicitly requires zip synchronization.
 
-## Foot Plant Policy
-
-Official FP event columns are not trusted as analysis time points:
-
-```text
-fp_10_time
-fp_100_time
-```
-
-They may be logged or compared for debugging only.
-
-The project analysis FP is:
-
-```text
-fp_poi_time
 ## Known Data Facts
 
 - `fp_poi_time`, `fp_poi_range_ms`, and `fp_poi_n` have been added to POI and full-signal CSV files.
@@ -137,6 +137,21 @@ shoulder_angle_x -> Shoulder Angle X (Horizontal Ab (+)/Adduction (-))
 torso_angle_x -> Torso Angle X (Flexion (+)/Extension (-))
 ```
 
+## Foot Plant Policy
+
+Official FP event columns are not trusted as analysis time points:
+
+```text
+fp_10_time
+fp_100_time
+```
+
+They may be logged or compared for debugging only.
+
+The project analysis FP is:
+
+```text
+fp_poi_time
 ```
 
 `fp_poi_time` is reconstructed from POI FP angle values by matching these POI fields back to full-signal joint-angle columns within the PKH-to-BR window:
@@ -177,6 +192,7 @@ and explicitly state this in any result summary or mechanism note.
 - For time-series analyses, normalize phases only after event definitions are fixed.
 - For exploratory findings, report effect size and uncertainty before mechanism claims.
 - For SPM or time-series correlation, first inspect pointwise relationships, then apply appropriate multiple-comparison or cluster correction.
+- For SPM/time-series figures over an FP-to-BR normalized phase, mark MER timing on the plot when MER is inside the analyzed interval. Use the project-level MER median line and IQR band unless the figure is pitch-specific, in which case mark that pitch's MER.
 - Do not treat weak correlations as primary mechanisms.
 - If a final figure, note, or table is wrong, fix the upstream analysis workflow rather than patching only the final artifact.
 
@@ -191,6 +207,12 @@ and explicitly state this in any result summary or mechanism note.
 - Do not put algorithms, raw data dumps, long validation tables, or detailed calculation trails directly in conclusion notes.
 - Put algorithms, data definitions, validation details, and reproducibility trails in separate supporting notes or scripts, then link them from the concise conclusion with Obsidian links.
 - It is acceptable and preferred to connect concise mechanism conclusions to supporting material with Obsidian links, for example `[[fp_poi_time reconstruction]]` or `[[pelvis vertical displacement analysis]]`.
+- Store note-facing figures under `baseball_pitching/imgs/` and reference them from conclusion notes with standard Markdown image syntax such as `![Pelvis vertical displacement r curve](../imgs/pelvis_vertical_displacement_r_curve.png)`.
+- Prefer stable, descriptive English filenames for figures so notes can link to them without absolute `file:///` paths.
+- Before adding a new conclusion, search existing conclusion and supporting notes for prior research on the same definition, event window, or exclusion claim. Reuse prior findings by reference instead of duplicating claims.
+- Use normal Obsidian links such as `[[骨盆旋轉速度時序分析]]` for related supporting details.
+- Use Obsidian block references for foundational conclusions that should have one maintained source of truth. Put a stable block id on the source paragraph, for example `^pkh-fp-duration-speed`, and embed it from dependent notes with `![[下沉or跨步#^pkh-fp-duration-speed]]`.
+- Do not duplicate numeric foundation claims across multiple notes unless the duplicated sentence is intentionally historical or marked as needing recalculation.
 - Put phase-specific findings in the relevant phase note:
   - `抬腳.md`
   - `下沉or跨步.md`
@@ -198,26 +220,12 @@ and explicitly state this in any result summary or mechanism note.
   - `前腳煞車.md`
   - `軀幹.md`
   - `投球手.md`
-- For SPM/time-series figures over an FP-to-BR normalized phase, mark MER timing on the plot when MER is inside the analyzed interval. Use the project-level MER median line and IQR band unless the figure is pitch-specific, in which case mark that pitch's MER.
   - `手套手.md`
   - `體能.md`
 - Keep numeric findings traceable to a script, data source, and date.
 - Use mechanism-status language such as `假說`, `初步支持`, `弱支持`, `不支持`, or `需重算`.
 - Do not manually rewrite final note conclusions as a substitute for updating the calculation path.
 
-## Git And Verification Policy
-
-- Store note-facing figures under `baseball_pitching/imgs/` and reference them from conclusion notes with standard Markdown image syntax such as `![Pelvis vertical displacement r curve](../imgs/pelvis_vertical_displacement_r_curve.png)`.
-- Prefer stable, descriptive English filenames for figures so notes can link to them without absolute `file:///` paths.
-- Before adding a new conclusion, search existing conclusion and supporting notes for prior research on the same definition, event window, or exclusion claim. Reuse prior findings by reference instead of duplicating claims.
-- Use normal Obsidian links such as `[[骨盆旋轉速度時序分析]]` for related supporting details.
-- Use Obsidian block references for foundational conclusions that should have one maintained source of truth. Put a stable block id on the source paragraph, for example `^pkh-fp-duration-speed`, and embed it from dependent notes with `![[下沉or跨步#^pkh-fp-duration-speed]]`.
-- Do not duplicate numeric foundation claims across multiple notes unless the duplicated sentence is intentionally historical or marked as needing recalculation.
-- After edits, run `git status --short`.
-- Run a task-scoped `git diff` or equivalent verification.
-- Do not stage or commit unrelated dirty files.
-- Do not commit when task files have mixed ownership, large generated rewrites, or ambiguous provenance.
-- If the worktree is already dirty, identify the task-owned files clearly and leave unrelated changes alone.
 ### Textbook-Style Note Writing
 
 - Write mechanism notes like textbook chapters, not analysis logs. The reader should understand the mechanism before seeing method details.
@@ -240,7 +248,14 @@ and explicitly state this in any result summary or mechanism note.
 - Time-series cluster screen for pelvis vertical displacement: 42-100% FP-BR, cluster p = 0.019, mean r = 0.144, max r = 0.162.
 - MER timing in FP-BR normalized time: median 77.1%, IQR 74.5-79.0%.
 
+## Git And Verification Policy
+
 - `origin` is the user's fork: `https://github.com/Hcl192088/openbiomechanics.git`.
 - `upstream` is the source repo: `https://github.com/drivelineresearch/openbiomechanics`.
 - Do not push to `upstream`.
 - Personal/project-specific instructions are on branch `personal/agents-md`.
+- After edits, run `git status --short`.
+- Run a task-scoped `git diff` or equivalent verification.
+- Do not stage or commit unrelated dirty files.
+- Do not commit when task files have mixed ownership, large generated rewrites, or ambiguous provenance.
+- If the worktree is already dirty, identify the task-owned files clearly and leave unrelated changes alone.
