@@ -1,0 +1,10 @@
+check,value
+ER(MER) vs POI max_shoulder_external_rotation r,1.0
+ER(MER) vs POI max abs diff deg,0.0
+max(ER FP..BR) - ER(MER) max deg,0.0
+torso_angle_x(MER) vs POI torso_anterior_tilt_mer r,0.9999999999999999
+torso_angle_x(BR) vs POI torso_anterior_tilt_br r,1.0
+torso_angle_x(BR) vs POI max abs diff deg,0.0
+dflex_mer_br vs dsag_mer_br r,0.7193178581697096
+extension_m median,1.7256
+n pitches / pitchers,411 / 100
