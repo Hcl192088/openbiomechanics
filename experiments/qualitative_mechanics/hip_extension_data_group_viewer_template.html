@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>後髖伸展：資料分組 vs 肉眼</title>
+<style>
+  :root { --bg:#f6f6f4; --fg:#1d1d1b; --mut:#6b6b66; --card:#ffffff; --line:#dcdcd6; --acc:#c2571a; --acc2:#2a6fb0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe6; --mut:#9a9992; --card:#1e1e1c; --line:#34332f; } }
+  * { box-sizing:border-box; }
+  html, body { overflow-x:hidden; max-width:100vw; }
+  .bar, .pane, details, .ph, .row { min-width:0; }
+  .info { overflow-wrap:anywhere; }
+  body { margin:0; font:15px/1.45 -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:12px 14px 4px; }
+  h1 { font-size:17px; margin:0 0 2px; }
+  .sub { color:var(--mut); font-size:12.5px; }
+  .bar { position:sticky; top:0; z-index:5; background:var(--bg); padding:6px 10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:6px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:var(--card); color:var(--fg); padding:6px 9px; font-size:13px; }
+  .seg button.on { background:var(--fg); color:var(--bg); }
+  button.b { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:8px; padding:6px 10px; font-size:13px; }
+  label.ck { font-size:12.5px; color:var(--mut); display:inline-flex; gap:4px; align-items:center; }
+  .pane { margin:8px 8px 0; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .ph { padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
+  .gname { font-weight:600; font-size:14px; }
+  .gname .tag { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:baseline; }
+  .info { font-size:12.5px; color:var(--mut); }
+  select { font-size:13px; padding:4px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--fg); max-width:62vw; }
+  canvas { display:block; width:100%; max-width:100%; height:34vh; min-height:220px; background:#101012; touch-action:pan-y; }
+  .badge { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; font-weight:600; margin-left:6px; }
+  .good { background:#1f7a3a; color:#fff; } .bad { background:#a3291f; color:#fff; }
+  input[type=range] { flex:1; min-width:120px; }
+  .time { font-variant-numeric:tabular-nums; font-size:13px; min-width:92px; }
+  details { margin:10px 8px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  summary { font-weight:600; font-size:14px; }
+  table { border-collapse:collapse; font-size:13px; margin:6px 0; }
+  td, th { border-bottom:1px solid var(--line); padding:3px 8px; text-align:right; }
+  td:first-child, th:first-child { text-align:left; }
+  .legend { font-size:12px; color:var(--mut); padding:4px 10px; }
+  .legend span { display:inline-block; width:14px; height:3px; vertical-align:middle; margin:0 3px 0 10px; }
+  footer { height:30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>後髖伸展：只用資料分組，再看骨架</h1>
+  <div class="sub">上下兩格是資料分出的兩端組別，全部以前腳落地（FP = fp_poi_time）對齊同步播放。左投已鏡像成右投。左右滑動畫面可轉視角。</div>
+</header>
+
+<div class="bar">
+  <div class="row">
+    <div class="seg" id="metricSeg">
+      <button data-v="A" class="on">A 後髖開始伸展時間</button>
+      <button data-v="B">B 跨步中段骨盆側移</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="seg" id="srcSeg">
+      <button data-v="lab" class="on">我標過的 30 球</button>
+      <button data-v="proto">資料兩端典型球</button>
+    </div>
+    <label class="ck"><input type="checkbox" id="showLabel">顯示我的肉眼標記</label>
+  </div>
+  <div class="row">
+    <button class="b" id="play">⏸</button>
+    <div class="seg" id="speedSeg">
+      <button data-v="0.15">0.15×</button><button data-v="0.3" class="on">0.3×</button><button data-v="1">1×</button>
+    </div>
+    <span class="time" id="tread"></span>
+  </div>
+  <div class="row"><input type="range" id="scrub" min="0" max="1000" value="0"></div>
+  <div class="row">
+    <div class="seg" id="viewSeg">
+      <button data-v="chest" class="on">面向胸口</button><button data-v="back">背後</button><button data-v="home">本壘看</button><button data-v="top">正上方</button>
+    </div>
+  </div>
+  <div class="row">
+    <label class="ck"><input type="checkbox" id="follow">鏡頭跟著骨盆</label>
+    <label class="ck"><input type="checkbox" id="trail" checked>骨盆軌跡</label>
+    <label class="ck"><input type="checkbox" id="mark" checked>標出後髖開始伸展</label>
+  </div>
+</div>
+
+<div class="legend"><span style="background:#f08a3c"></span>後腳<span style="background:#4f9be0"></span>前腳<span style="background:#5cc98a"></span>骨盆<span style="background:#e05a5a"></span>投球手<span style="background:#b59be8"></span>手套手<span style="background:#e8d36a"></span>骨盆中心軌跡</div>
+
+<div id="panes"></div>
+
+<details id="agreeBox" open>
+  <summary>資料分組 vs 我的肉眼標記（30 球）</summary>
+  <div id="agree"></div>
+</details>
+
+<details>
+  <summary>分組怎麼來的</summary>
+  <div class="info" id="defs" style="color:var(--fg)"></div>
+</details>
+<footer></footer>
+
+<script>
+const D = /*__DATA__*/null;
+const CL = Object.fromEntries(D.clips.map(c => [c.sp, c]));
+const st = { metric:"A", src:"lab", speed:0.3, playing:true, view:"chest", az:Math.PI/2, el:0.12, t:0, sel:[0,0] };
+const GROUPS = {
+  A: { col:"gA", lo:"early", hi:"late", name:{early:"較早開始伸展", mid:"中間", late:"較晚開始伸展"}, color:["#f08a3c","#4f9be0"] },
+  B: { col:"gB", lo:"lateral", hi:"straight", name:{lateral:"跨步中段骨盆偏手套側較多", mid:"中間", straight:"跨步中段骨盆較直往本壘"}, color:["#f08a3c","#4f9be0"] },
+};
+const PRE_COLOR = { rear:"#f08a3c", lead:"#4f9be0", pelvis:"#5cc98a", arm:"#e05a5a", glove:"#b59be8", trunk:"#c8c8c2" };
+const PEL = ["LASI","RASI","LPSI","RPSI"];
+const REAR_LEG = new Set(["RTHI","RKNE","RMKNE","RTIB","RANK","RMANK","RHEE","RTOE"]);
+const LEAD_LEG = new Set(["LTHI","LKNE","LMKNE","LTIB","LANK","LMANK","LHEE","LTOE"]);
+const ARM = new Set(["RSHO","RUPA","RELB","RMELB","RFRM","RWRA","RWRB","RFIN"]);
+const GLOVE = new Set(["LSHO","LUPA","LELB","LMELB","LFRM","LWRA","LWRB","LFIN"]);
+
+for (const c of D.clips) {
+  c.mi = Object.fromEntries(c.m.map((n,i)=>[n,i]));
+  c.pc = c.t.map((_,f) => {
+    const ps = PEL.map(n => c.p[c.mi[n]]?.[f]).filter(Boolean);
+    if (!ps.length) return null;
+    return [0,1,2].map(k => ps.reduce((s,p)=>s+p[k],0)/ps.length);
+  });
+  const f0 = nearest(c, 0); c.fpc = c.pc[f0] || c.pc.find(Boolean);
+}
+function nearest(c, t) {
+  let lo=0, hi=c.t.length-1;
+  if (t<=c.t[0]) return 0; if (t>=c.t[hi]) return hi;
+  while (hi-lo>1) { const m=(lo+hi)>>1; if (c.t[m]<=t) lo=m; else hi=m; }
+  return (t-c.t[lo] < c.t[hi]-t) ? lo : hi;
+}
+function segColor(a,b) {
+  const has = s => s.has(a) || s.has(b);
+  if (PEL.includes(a) && PEL.includes(b)) return "pelvis";
+  if ((a==="RASI"&&b==="RTHI")||has(REAR_LEG)) return "rear";
+  if ((a==="LASI"&&b==="LTHI")||has(LEAD_LEG)) return "lead";
+  if (has(ARM) && !(a==="CLAV"||b==="CLAV") && !(a==="LSHO"||b==="LSHO")) return "arm";
+  if (has(GLOVE) && !(a==="CLAV"||b==="CLAV") && !(a==="RSHO"||b==="RSHO")) return "glove";
+  return "trunk";
+}
+const CONN = D.conn.map(([a,b]) => ({a,b,k:segColor(a,b),thigh:(a==="RASI"&&b==="RTHI")||(a==="RTHI"&&b==="RKNE")}));
+
+function lists() {
+  const g = GROUPS[st.metric];
+  if (st.src === "lab") {
+    const lab = D.clips.filter(c => c.label);
+    return [g.lo, g.hi].map(k => lab.filter(c => c[g.col]===k).sort((x,y)=>metricVal(x)-metricVal(y)).map(c=>c.sp));
+  }
+  return [g.lo, g.hi].map(k => D.proto.filter(r => r.metric===st.metric && r.end===k).map(r=>r.session_pitch));
+}
+function metricVal(c) { return st.metric==="A" ? c.ext : c.lat; }
+function fmtInfo(c) {
+  const lat = c.lat < 0 ? `往手套側 ${(-c.lat).toFixed(1)} cm` : `往投球手側 ${c.lat.toFixed(1)} cm`;
+  return `後髖開始伸展：FP 前 ${-c.ext} ms · 跨步中段骨盆${lat} · ${c.mph.toFixed(1)} mph · ${c.hand==="L"?"左投（已鏡像）":"右投"} · 投手 ${c.pitcher.slice(-4)}`;
+}
+
+const panesEl = document.getElementById("panes");
+const panes = [0,1].map(i => {
+  const el = document.createElement("div"); el.className = "pane";
+  el.innerHTML = `<div class="ph"><div class="gname"><span class="tag"></span><span class="gt"></span><span class="lb"></span></div>
+    <div class="row"><button class="b prev">◀</button><select></select><button class="b next">▶</button></div>
+    <div class="info"></div></div><canvas></canvas>`;
+  panesEl.appendChild(el);
+  const p = { el, cv: el.querySelector("canvas"), sel: el.querySelector("select"), info: el.querySelector(".info"),
+              gt: el.querySelector(".gt"), lb: el.querySelector(".lb"), tag: el.querySelector(".tag"), list: [] };
+  p.sel.onchange = () => { st.sel[i] = p.sel.selectedIndex; refreshPane(i); };
+  el.querySelector(".prev").onclick = () => { st.sel[i] = (st.sel[i]-1+p.list.length)%p.list.length; refreshPane(i); };
+  el.querySelector(".next").onclick = () => { st.sel[i] = (st.sel[i]+1)%p.list.length; refreshPane(i); };
+  return p;
+});
+
+function rebuild() {
+  const L = lists(), g = GROUPS[st.metric];
+  [0,1].forEach(i => {
+    const p = panes[i]; p.list = L[i]; st.sel[i] = Math.min(st.sel[i], Math.max(0,p.list.length-1));
+    p.gt.textContent = `${g.name[i?g.hi:g.lo]}（${p.list.length} 球）`;
+    p.tag.style.background = g.color[i];
+    p.sel.innerHTML = p.list.map((sp,j) => { const c = CL[sp];
+      const v = st.metric==="A" ? `FP前 ${-c.ext} ms` : `${c.lat.toFixed(1)} cm`;
+      return `<option>${j+1}. ${v} · ${c.mph.toFixed(1)} mph</option>`; }).join("");
+    refreshPane(i);
+  });
+  timeRange();
+}
+function refreshPane(i) {
+  const p = panes[i]; const sp = p.list[st.sel[i]]; p.clip = sp ? CL[sp] : null;
+  if (p.sel.options.length) p.sel.selectedIndex = st.sel[i];
+  p.info.textContent = p.clip ? fmtInfo(p.clip) : "（這組沒有球）";
+  p.lb.innerHTML = (p.clip && p.clip.label && document.getElementById("showLabel").checked)
+    ? `<span class="badge ${p.clip.label}">我標：${p.clip.label}</span>` : "";
+  timeRange();
+}
+let T0 = -700, T1 = 400;
+function timeRange() {
+  const cs = panes.map(p=>p.clip).filter(Boolean);
+  if (!cs.length) return;
+  T0 = Math.min(...cs.map(c=>c.pkh)) - 100; T1 = Math.max(...cs.map(c=>c.br)) + 150;
+  if (st.t < T0 || st.t > T1) st.t = T0;
+}
+
+function basis() {
+  const ca=Math.cos(st.az), sa=Math.sin(st.az), ce=Math.cos(st.el), se=Math.sin(st.el);
+  const d=[ce*ca, se, ce*sa];
+  let R=[d[2],0,-d[0]]; const n=Math.hypot(...R)||1; R=R.map(v=>v/n);
+  const U=[d[1]*R[2]-d[2]*R[1], d[2]*R[0]-d[0]*R[2], d[0]*R[1]-d[1]*R[0]];
+  return {R,U};
+}
+function draw(p) {
+  const cv=p.cv, dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  if (cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)) { cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const c=p.clip; if (!c) return;
+  const f=nearest(c, st.t), {R,U}=basis();
+  const top = st.view==="top";
+  const s = top ? Math.min(W/2600, H/1500) : Math.min(W/2600, H/2300);
+  const tgt = (document.getElementById("follow").checked && c.pc[f]) ? [c.pc[f][0], 900, c.pc[f][2]] : [c.fpc[0]-150, 900, c.fpc[2]];
+  if (top) tgt[1]=0;
+  const pr = q => { const v=[q[0]-tgt[0], q[1]-tgt[1], q[2]-tgt[2]];
+    return [W/2 + s*(v[0]*R[0]+v[1]*R[1]+v[2]*R[2]), H*(top?0.5:0.55) - s*(v[0]*U[0]+v[1]*U[1]+v[2]*U[2])]; };
+  // floor grid
+  g.strokeStyle="#2b2b30"; g.lineWidth=1;
+  for (let x=-2000;x<=2000;x+=500) { const a=pr([tgt[0]+x,0,tgt[2]-1200]), b=pr([tgt[0]+x,0,tgt[2]+1200]); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  for (let z=-1000;z<=1000;z+=500) { const a=pr([tgt[0]-2000,0,tgt[2]+z]), b=pr([tgt[0]+2000,0,tgt[2]+z]); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  // home arrow
+  const ha=pr([tgt[0]+1300,0,tgt[2]]), hb=pr([tgt[0]+1900,0,tgt[2]]);
+  if (Math.hypot(hb[0]-ha[0],hb[1]-ha[1])>8) { g.strokeStyle="#77776f"; g.lineWidth=2; g.beginPath(); g.moveTo(...ha); g.lineTo(...hb); g.stroke();
+    g.fillStyle="#9a9992"; g.font="11px sans-serif"; g.fillText("本壘", hb[0]+4, hb[1]+4); }
+  // pelvis trail (floor shadow + body height)
+  if (document.getElementById("trail").checked) {
+    const fk=nearest(c,c.pkh);
+    for (const floor of [true,false]) {
+      g.strokeStyle = floor ? "rgba(232,211,106,0.35)" : "#e8d36a"; g.lineWidth = floor?2:1.5; g.beginPath(); let started=false;
+      for (let k=fk;k<=f;k++) { const q=c.pc[k]; if(!q) continue; const xy=pr(floor?[q[0],0,q[2]]:q); if(!started){g.moveTo(...xy);started=true;} else g.lineTo(...xy); }
+      g.stroke();
+    }
+  }
+  const extOn = document.getElementById("mark").checked && st.t >= c.ext;
+  for (const e of CONN) {
+    const A=c.p[c.mi[e.a]]?.[f], B=c.p[c.mi[e.b]]?.[f]; if(!A||!B) continue;
+    const a=pr(A), b=pr(B);
+    g.strokeStyle = PRE_COLOR[e.k]; g.lineWidth = e.k==="trunk"?2:3;
+    if (e.thigh && document.getElementById("mark").checked) { g.lineWidth = extOn?6:3; if (!extOn) g.strokeStyle="#8a6a52"; }
+    g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke();
+  }
+  // overlay text
+  g.fillStyle="#ecebe6"; g.font="600 13px sans-serif";
+  const rel = Math.round(c.t[f]);
+  g.fillText(rel<0?`FP 前 ${-rel} ms`:`FP 後 ${rel} ms`, 8, 18);
+  const ev = [["抬腳最高點",c.pkh],["前腳落地",0],["放球",c.br]].find(([,t])=>Math.abs(st.t-t)<=30);
+  if (ev) { g.fillStyle="#ffd166"; g.font="700 15px sans-serif"; g.fillText(ev[0], 8, 38); }
+  if (document.getElementById("mark").checked) {
+    g.font="12px sans-serif"; g.fillStyle = extOn ? "#f08a3c" : "#8a8a84";
+    g.fillText(extOn ? `▲ 後髖已開始伸展（FP 前 ${-c.ext} ms）` : `後髖還在屈曲`, 8, H-10);
+  }
+}
+
+let last = performance.now(), hold = 0;
+function tick(now) {
+  const dt = Math.min(50, now-last); last=now;
+  if (st.playing) {
+    if (hold>0) { hold-=dt; if (hold<=0) st.t=T0; }
+    else { st.t += dt*st.speed; if (st.t>T1) { st.t=T1; hold=800; } }
+  }
+  document.getElementById("scrub").value = Math.round((st.t-T0)/(T1-T0)*1000);
+  document.getElementById("tread").textContent = st.t<0?`FP 前 ${Math.round(-st.t)} ms`:`FP 後 ${Math.round(st.t)} ms`;
+  panes.forEach(draw);
+  requestAnimationFrame(tick);
+}
+
+function seg(id, fn) { const el=document.getElementById(id);
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { el.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); fn(b.dataset.v); }); }
+seg("metricSeg", v => { st.metric=v; st.sel=[0,0]; rebuild(); });
+seg("srcSeg", v => { st.src=v; st.sel=[0,0]; rebuild(); });
+seg("speedSeg", v => st.speed=+v);
+const VIEWS = { chest:[Math.PI/2,0.12], back:[-Math.PI/2,0.12], home:[0,0.12], top:[Math.PI/2,1.5] };
+seg("viewSeg", v => { st.view=v; [st.az,st.el]=VIEWS[v]; });
+document.getElementById("play").onclick = e => { st.playing=!st.playing; e.target.textContent = st.playing?"⏸":"▶"; };
+document.getElementById("scrub").oninput = e => { st.playing=false; document.getElementById("play").textContent="▶"; st.t = T0 + (T1-T0)*e.target.value/1000; };
+document.getElementById("showLabel").onchange = () => [0,1].forEach(refreshPane);
+panes.forEach(p => {
+  let x0=null;
+  p.cv.addEventListener("pointerdown", e => { x0=e.clientX; p.cv.setPointerCapture(e.pointerId); });
+  p.cv.addEventListener("pointermove", e => { if(x0===null) return; st.az += (e.clientX-x0)*0.01; x0=e.clientX; });
+  p.cv.addEventListener("pointerup", () => x0=null); p.cv.addEventListener("pointercancel", () => x0=null);
+});
+
+// agreement table
+(function(){
+  const nm = { t_max_flex:["A 後髖開始伸展時間", {early:"較早（前 1/3）", mid:"中間", late:"較晚（後 1/3）"}],
+               pelvis_lat_50:["B 跨步中段骨盆側移", {lateral:"偏手套側多（前 1/3）", mid:"中間", straight:"較直（後 1/3）"}] };
+  const order = { t_max_flex:["early","mid","late"], pelvis_lat_50:["lateral","mid","straight"] };
+  let h = "";
+  for (const m of ["t_max_flex","pelvis_lat_50"]) {
+    h += `<div style="margin-top:6px;font-weight:600">${nm[m][0]}</div><table><tr><th>資料組別</th><th>我標 good</th><th>我標 bad</th><th>good 比例</th></tr>`;
+    for (const k of order[m]) { const r = D.agree.find(a=>a.metric===m && a.data_group===k) || {good:0,bad:0};
+      const n=r.good+r.bad; h += `<tr><td>${nm[m][1][k]}</td><td>${r.good}</td><td>${r.bad}</td><td>${n?Math.round(100*r.good/n)+"%":"–"}</td></tr>`; }
+    h += "</table>";
+  }
+  h += `<div class="info">組別界線用全部 ${D.n_all} 球的三等分：A ${Math.round(D.q.A[0])} / ${Math.round(D.q.A[1])} ms（相對 FP），B ${D.q.B[0].toFixed(1)} / ${D.q.B[1].toFixed(1)} cm。30 球、1 位評分者、同投手多球，只能當探索。</div>`;
+  document.getElementById("agree").innerHTML = h;
+  document.getElementById("defs").innerHTML = `
+  <p><b>A 後髖開始伸展時間</b>：後髖屈曲最深（rear_hip_angle_x 最小，伸展 + / 屈曲 −）的時間，相對前腳落地 fp_poi_time；搜尋範圍 PKH→BR。數字越負＝越早開始伸展。畫面上後腳大腿變粗、變亮的那一刻就是這個時間點。</p>
+  <p><b>B 跨步中段骨盆側移</b>：骨盆中心（兩髖關節中心中點）在 PKH→FP 一半時，相對 PKH 的左右位移；負＝往手套側（右投的腳尖側），正＝往投球手側。黃線是骨盆中心從抬腳最高點開始的軌跡，淡黃是它在地面的投影，用「正上方」視角最容易看。</p>
+  <p><b>兩種片段來源</b>：「我標過的 30 球」照資料分到前 1/3 與後 1/3 兩組，中間 1/3 不顯示；「資料兩端典型球」是全部 411 球裡第 3–15 與第 85–97 百分位、每位投手最多一球的例子，避開最極端的可能是量測問題的球。</p>
+  <p>骨架來自 C3D 標記點（120 fps），時間軸已核對與 full_sig 對齊。左投鏡像成右投，後腳一律是橘色。</p>
+  <p>之前的分析：標 good 的球後髖平均較早開始伸展（FP 前 230 對 201 ms），跨步中段骨盆偏手套側較少（4.4 對 7.8 cm）。建議先關著「顯示我的肉眼標記」自己看一輪，再打開對答案。</p>`;
+})();
+
+rebuild();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

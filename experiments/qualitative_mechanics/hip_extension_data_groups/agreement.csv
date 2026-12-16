@@ -1,0 +1,7 @@
+metric,data_group,good,bad
+t_max_flex,early,9,2
+t_max_flex,late,3,5
+t_max_flex,mid,9,2
+pelvis_lat_50,lateral,3,4
+pelvis_lat_50,mid,12,5
+pelvis_lat_50,straight,6,0
