@@ -92,6 +92,7 @@ When several agents work on the repo, each task uses its own branch; do not push
 - `force_plate.csv` `lead_force_y` is already mirrored for left-handers (single-support Newton check against COM acceleration). `rear_force_y` mirroring is unverified; check before use.
 - `force_plate.csv` `time` is stored to 4 decimals, so the median frame step reads 0.9 ms; use the mean step (about 0.926 ms, 1,080 Hz) for rates and integration.
 - `wrist_angle_x` is Extension (+)/Flexion (-) (validated). `glove_shoulder_angle_y` is abduction (+), matching POI; `README.md` states the opposite.
+- `torso_pelvis_angle_y` (+) = thorax bends toward the glove side relative to the pelvis, both hands (per-pitch r >= 0.97 against the landmark thorax axis projected on the rear-to-lead hip line, PKH-BR; `code/py/analyze_hss_y_vs_z_peak_order.py`). Pelvis hip-line tilt from landmarks equals `pelvis_angle_y` in sign and size (+ = throwing-side hip higher).
 - Exported shoulder moments: a thorax-balance polarity fit is unstable for left-handed throwing shoulders and right-handed glove shoulders. Cross-check shoulder-on-thorax torque with a kinematic estimate before interpreting (see `結論/細節/肩髖分離大小的來源.md`).
 
 ## Joint Angle Axis Mapping
@@ -107,6 +108,7 @@ torso_angle_z          -> torso rotation
 pelvis_angle_x         -> pelvis anterior tilt
 pelvis_angle_y         -> pelvis lateral tilt
 pelvis_angle_z         -> pelvis rotation
+torso_pelvis_angle_y   -> thorax lateral bend relative to pelvis (+ toward glove side; validated)
 torso_pelvis_angle_z   -> hip-shoulder separation
 shoulder_angle_x       -> shoulder horizontal abduction/adduction
 shoulder_angle_y       -> shoulder abduction/adduction
