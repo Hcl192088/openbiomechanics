@@ -1,0 +1,5 @@
+x,control,pr
+I_arms_wsep_norm,shoulder_ha_fp,-0.14248560675718372
+shoulder_ha_fp,I_arms_wsep_norm,0.03454930661049953
+I_arms_wsep_norm,height,-0.13621926578635699
+rear_zwork_wsep,I_arms_wsep_norm,0.15194887472826005

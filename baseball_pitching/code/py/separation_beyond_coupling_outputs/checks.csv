@@ -1,0 +1,12 @@
+,value
+lead_R_r,0.9963
+lead_L_r,0.997
+rear_R_r,0.9988
+rear_L_r,0.999
+slope_between,0.885
+slope_within,0.858
+r_resid_sep_between,0.947
+len_throw_upper,0.335
+len_throw_fore,0.267
+len_glove_upper,0.337
+len_glove_fore,0.263
