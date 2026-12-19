@@ -100,7 +100,7 @@ def std_beta(df, y, xs):
 
 BODY = ["session_mass_kg", "session_height_m"]
 METRICS = ["w_sep", "gain_overtake", "w_peak", "share_carried", "t_sep_ms",
-           "t_onset_ms", "pelvis_w_sep"]
+           "t_onset_ms", "pelvis_w_sep", "max_sep"]
 sess = d.groupby("session")[METRICS + BODY + ["pitch_speed_mph"]].mean().reset_index()
 wd = d.copy()
 for c in METRICS + ["pitch_speed_mph"]:
@@ -112,6 +112,10 @@ models = {
     "w_peak": ["w_peak"],
     "w_sep+gain_overtake": ["w_sep", "gain_overtake"],
     "share_carried|w_peak": ["share_carried", "w_peak"],
+    "w_sep|w_peak": ["w_sep", "w_peak"],
+    "pelvis_w_sep": ["pelvis_w_sep"],
+    "w_sep|max_sep": ["w_sep", "max_sep"],
+    "max_sep": ["max_sep"],
 }
 out = []
 for lvl, data, extra, grp in [("between", sess, BODY, sess["session"]),
@@ -140,3 +144,7 @@ print("median:", desc.round(1).to_dict())
 print(f"share_carried between-SD={sess['share_carried'].std():.3f}, "
       f"within-SD={wd['share_carried'].std():.3f}, var-ratio={icc_like:.2f}")
 print(res.round(2).to_string(index=False))
+print(f"r(w_sep,w_peak) between={sess['w_sep'].corr(sess['w_peak']):+.2f}, "
+      f"within={wd['w_sep'].corr(wd['w_peak']):+.2f}; "
+      f"r(w_sep,max_sep) between={sess['w_sep'].corr(sess['max_sep']):+.2f}, "
+      f"within={wd['w_sep'].corr(wd['max_sep']):+.2f}")
