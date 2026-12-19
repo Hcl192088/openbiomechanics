@@ -1,6 +1,8 @@
 """(A) Use foot plant as an external anchor: is larger max separation carried by an earlier
 pelvis onset ("pelvis leaves early") or a later thorax onset ("thorax waits")?
 (B) Does separation already present at pelvis onset (or at fixed early times) set the total?
+(C) Pitch speed vs that early separation, alone and at equal max separation
+    (between: pitcher means + mass/height; within: centred), mph per SD, pitcher bootstrap CI.
 
 Inputs: separation_stage_outputs/per_pitch.csv (analyze_separation_stage_decomposition.py):
   {d10,v200}_tP / _tT = pelvis / thorax onset, ms relative to fp_poi_time; S_max; {tag}_s0..s2.
@@ -92,7 +94,28 @@ for m in ["S_pkh", "S_fpm300", "S_fpm200"]:
                       r_s0_later=df[m].corr(df["S_max"] - df[m]), mean=d[m].mean()))
 B = pd.DataFrame(B)
 
+C = []
+d["pitch_speed_mph"] = d["pitch_speed_mph"].astype(float)
+for m in ["d10_s0", "d20_s0", "v200_s0", "S_pkh", "S_fpm300", "S_fpm200", "S_max"]:
+    sub = d.dropna(subset=[m, "S_max"])
+    for model, xs in [("alone", [m]), ("given_S_max", [m, "S_max"])]:
+        if m == "S_max" and model == "given_S_max":
+            continue
+        cols = list(dict.fromkeys(xs + ["S_max"]))
+        sess = sub.groupby("session")[["pitch_speed_mph"] + cols + BODY].mean().reset_index()
+        wd = sub[["session", "pitch_speed_mph"] + cols].copy()
+        for c in ["pitch_speed_mph"] + cols:
+            wd[c] = wd[c] - sub.groupby("session")[c].transform("mean")
+        for lvl, df, xx, grp in [("between", sess, xs + BODY, None), ("within", wd, xs, "session")]:
+            f = lambda q: zfit(q, "pitch_speed_mph", xx) * q["pitch_speed_mph"].std()
+            b = f(df)
+            bs = boot(df, f, grp)
+            C.append(dict(measure=m, model=model, level=lvl, mph_per_sd=b[0],
+                          lo=np.percentile(bs[:, 0], 2.5), hi=np.percentile(bs[:, 0], 97.5)))
+C = pd.DataFrame(C)
+C.to_csv(OUT / "speed.csv", index=False)
 A.to_csv(OUT / "anchor_models.csv", index=False)
 B.to_csv(OUT / "preset.csv", index=False)
 print(A.round(2).to_string(index=False))
 print(B.round(2).to_string(index=False))
+print(C.round(2).to_string(index=False))
